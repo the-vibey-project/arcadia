@@ -1,7 +1,7 @@
 // The pages outside the courses, with the description search engines and shared links show
 // (SEO spec). The page metadata (lib/seo.ts) and the build's sitemap and llms.txt
 // (scripts/search-files.ts) both read it, so the two never disagree.
-import { SITE_NAME } from './site';
+import { SITE, SITE_NAME } from './site';
 
 export const STATIC_PAGES: readonly {
   readonly path: string;
@@ -11,8 +11,7 @@ export const STATIC_PAGES: readonly {
   {
     path: '/',
     title: SITE_NAME,
-    description:
-      "Short, practical courses built from an author's books and code. The first chapter of every course is free.",
+    description: SITE.description,
   },
   {
     path: '/pricing',
@@ -23,19 +22,18 @@ export const STATIC_PAGES: readonly {
   {
     path: '/terms',
     title: 'Terms',
-    description: 'The terms for using Arcadia and its Pro plan.',
+    description: `The terms for using ${SITE_NAME} and its paid plans.`,
   },
   {
     path: '/privacy',
     title: 'Privacy',
-    description: 'What Arcadia keeps about you, why, and who helps run the site.',
+    description: `What ${SITE_NAME} keeps about you, why, and who helps run the site.`,
   },
   { path: '/refunds', title: 'Refunds', description: 'When and how a Pro payment is refunded.' },
   {
     path: '/help',
     title: 'How it works',
-    description:
-      'How streaks, freezes, XP, the daily review, quizzes, grades and certificates work on Arcadia.',
+    description: `How streaks, freezes, XP, the daily review, quizzes, grades and certificates work on ${SITE_NAME}.`,
   },
   {
     path: '/contact',

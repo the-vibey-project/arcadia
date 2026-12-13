@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { SiteBook, SiteChapter, SiteLesson } from '../lib/catalog-types';
+import { SITE } from '../lib/site';
 import {
   NOINDEX,
   SITE_ORIGIN,
@@ -217,7 +218,7 @@ describe('structured data', () => {
       name: 'Own Book',
       isAccessibleForFree: false,
       provider: { '@type': 'Organization', name: 'Example Learning LLC' },
-      author: { '@type': 'Person', name: 'Example Author' },
+      author: { '@type': 'Person', name: SITE.owner.name },
       hasCourseInstance: {
         '@type': 'CourseInstance',
         courseMode: 'online',
@@ -284,11 +285,12 @@ describe('structured data', () => {
       'Person',
       'WebSite',
     ]);
+    // The author is `owner` in arcadia.config.ts; its home page appears only when it names one.
     expect(graph[1]).toEqual({
       '@context': 'https://schema.org',
       '@type': 'Person',
-      name: 'Example Author',
-      url: 'https://blog.example.com',
+      name: SITE.owner.name,
+      ...(SITE.owner.url ? { url: SITE.owner.url } : {}),
     });
   });
 

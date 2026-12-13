@@ -134,13 +134,15 @@ export default function PricingPage() {
         Prices are in {currencyName()}, plus sales tax where it applies. Payments are handled by
         Stripe; this site never sees your card.
       </p>
-      <p className="mt-3 max-w-2xl text-sm text-faint">
-        Questions before you start? Ask the author and other learners in{' '}
-        <a href={COMMUNITY.href} rel="noopener" className="underline hover:text-ink">
-          {COMMUNITY.name}
-        </a>
-        .
-      </p>
+      {COMMUNITY && (
+        <p className="mt-3 max-w-2xl text-sm text-faint">
+          Questions before you start? Ask the author and other learners in{' '}
+          <a href={COMMUNITY.href} rel="noopener" className="underline hover:text-ink">
+            {COMMUNITY.name}
+          </a>
+          .
+        </p>
+      )}
     </section>
   );
 }

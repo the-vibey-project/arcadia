@@ -1,6 +1,7 @@
 // Draws a certificate on a canvas for download as a PNG. Loaded only when the learner asks for
 // the image (import() on the button), so none of this is in the page's own bundle.
 import type { PublicCertificate } from '@arcadia/application';
+import { SITE } from '../lib/site';
 
 export const CERTIFICATE_WIDTH = 1600;
 export const CERTIFICATE_HEIGHT = 1130;
@@ -25,7 +26,7 @@ export function drawCertificate(
   g.textAlign = 'center';
   g.fillStyle = '#1f3a5f';
   g.font = '500 34px Georgia, serif';
-  g.fillText('arcadia', mid, 190);
+  g.fillText(SITE.wordmark.join(''), mid, 190);
   g.font = '400 30px Georgia, serif';
   g.fillText('This certifies that', mid, 330);
   g.fillStyle = '#111';

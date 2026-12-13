@@ -17,13 +17,15 @@ export default function ContactPage() {
           working: every message is read, and the reply comes by email.
         </p>
       </header>
-      <p className="rise mt-4 text-muted">
-        To talk with the author and other learners, join{' '}
-        <a href={COMMUNITY.href} rel="noopener" className="underline hover:text-ink">
-          {COMMUNITY.name}
-        </a>
-        . For anything about your account or a payment, use the form below.
-      </p>
+      {COMMUNITY && (
+        <p className="rise mt-4 text-muted">
+          To talk with the author and other learners, join{' '}
+          <a href={COMMUNITY.href} rel="noopener" className="underline hover:text-ink">
+            {COMMUNITY.name}
+          </a>
+          . For anything about your account or a payment, use the form below.
+        </p>
+      )}
       <ContactForm topics={CONTACT_TOPICS} maxMessage={MAX_CONTACT_MESSAGE} />
     </section>
   );

@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage } from '../../components/legal-page';
+import { COMMUNITY } from '../../lib/community';
 import { MINIMUM_AGE, SELLER } from '../../lib/legal';
 import { staticMeta } from '../../lib/seo';
+import { SITE } from '../../lib/site';
 
 export const metadata: Metadata = staticMeta('/privacy');
 
@@ -10,8 +12,8 @@ export default function PrivacyPage() {
   return (
     <LegalPage kicker="Privacy" title="Privacy policy">
       <p>
-        Arcadia is run by {SELLER}. This page says what the site keeps about you, why, and who helps
-        us run it. We do not sell your information or show advertising. We count visits with
+        {SITE.name} is run by {SELLER}. This page says what the site keeps about you, why, and who
+        helps us run it. We do not sell your information or show advertising. We count visits with
         Cloudflare Web Analytics, which sets no cookies and does not identify you.
       </p>
 
@@ -115,13 +117,17 @@ export default function PrivacyPage() {
         directories not to list them.
       </p>
 
-      <h2>The Discord</h2>
-      <p>
-        We link to a community chat, where learners can talk with the author and each other. Discord
-        is run by Discord Inc., under its own terms and privacy policy. Joining is up to you; we
-        never tell Discord who you are on this site, and nothing you write there reaches your
-        account here.
-      </p>
+      {COMMUNITY && (
+        <>
+          <h2>The community</h2>
+          <p>
+            We link to {COMMUNITY.name}, where learners can talk with the author and each other. It
+            is a separate service, under its own terms and privacy policy. Joining is up to you; we
+            never tell it who you are on this site, and nothing you write there reaches your account
+            here.
+          </p>
+        </>
+      )}
 
       <h2>Who helps us run the site</h2>
       <ul>

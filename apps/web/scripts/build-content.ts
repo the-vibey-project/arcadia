@@ -614,7 +614,7 @@ const ogDrawn: Record<string, string> = existsSync(ogTexts)
   ? (JSON.parse(await readFile(ogTexts, 'utf8')) as Record<string, string>)
   : {};
 const cards = [
-  { slug: 'site', title: 'Arcadia', subtitle: 'Courses from books and code' },
+  { slug: 'site', title: SITE.name, subtitle: SITE.tagline },
   ...books
     .filter((b) => b.listed)
     .map((b) => ({

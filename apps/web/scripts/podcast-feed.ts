@@ -4,13 +4,15 @@
 // a feed costs no XML building per request. Episode notes carry titles only, never lesson text.
 import type { MediaEntry } from '@arcadia/application';
 import type { SiteBook } from '../lib/catalog-types';
+import { SITE } from '../lib/site';
 
 export const TOKEN = '@@TOKEN@@';
 export const ORIGIN = '@@ORIGIN@@';
 /** Episode n is dated n-1 days after this, so date order is lesson order in every app. */
 const FIRST_EPISODE = Date.UTC(2026, 0, 1);
 const DAY_MS = 86_400_000;
-const AUTHOR = 'Example Author';
+/** The feed's author line: `owner.name` in arcadia.config.ts. */
+const AUTHOR = SITE.owner.name;
 
 export const esc = (text: string) =>
   text
@@ -54,7 +56,7 @@ export function feedTemplate(book: SiteBook, media: readonly MediaEntry[]): stri
     `<link>${course}</link>`,
     `<description>${esc(`A ${String(book.lessonCount)}-lesson course from ${book.title}.`)}</description>`,
     '<language>en</language>',
-    `<itunes:author>${AUTHOR}</itunes:author>`,
+    `<itunes:author>${esc(AUTHOR)}</itunes:author>`,
     `<itunes:image href="${ORIGIN}/podcast/${book.slug}.jpg"/>`,
     '<itunes:type>serial</itunes:type>',
     '<itunes:explicit>false</itunes:explicit>',

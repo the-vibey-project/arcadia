@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { WEB_ANALYTICS_TOKEN } from '../lib/flags';
 import { SITE_ORIGIN } from '../lib/seo';
-import { SITE_NAME } from '../lib/site';
+import { SITE, SITE_NAME } from '../lib/site';
 import { COMMUNITY } from '../lib/community';
 import { LEGAL_LINKS } from '../lib/legal';
 import { BEACON_SRC, beaconConfig } from '../lib/web-analytics';
@@ -13,8 +13,8 @@ import { PreviewBanner } from '../components/preview-banner';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Arcadia', template: '%s · Arcadia' },
-  description: 'Short, practical courses, free to start.',
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+  description: SITE.description,
   icons: { icon: '/favicon.svg' },
   // Relative card paths resolve against production in every build (lib/seo.ts).
   metadataBase: new URL(SITE_ORIGIN),
@@ -41,7 +41,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <PreviewBanner />
         <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
           <Link href="/" className="font-display text-xl font-semibold tracking-tight">
-            arc<span className="glow-text">adia</span>
+            {SITE.wordmark[0]}
+            <span className="glow-text">{SITE.wordmark[1]}</span>
           </Link>
           <nav aria-label="Main" className="flex items-center gap-6 text-sm text-muted">
             <Link href="/#courses" className="hover:text-ink">
@@ -59,8 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-baseline justify-between gap-4 px-6 py-10 text-sm text-faint">
           <p>
-            Built from the books and the code. Progress is saved on this device, and in your account
-            once you sign in.
+            {SITE.tagline} Progress is saved on this device, and in your account once you sign in.
           </p>
           <nav aria-label="About this site" className="flex flex-wrap gap-x-5 gap-y-2">
             {LEGAL_LINKS.map((link) => (
@@ -68,9 +68,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 {link.label}
               </Link>
             ))}
-            <a href={COMMUNITY.href} rel="noopener" className="hover:text-ink">
-              Discord
-            </a>
+            {COMMUNITY && (
+              <a href={COMMUNITY.href} rel="noopener" className="hover:text-ink">
+                Community
+              </a>
+            )}
           </nav>
         </footer>
         <AchievementCelebration />

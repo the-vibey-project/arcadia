@@ -110,8 +110,7 @@ export function LessonPlayer(props: LessonPlayerProps) {
         {tab === 'listen' && props.audio && (
           <div className="max-w-[68ch] rounded-3xl border border-line bg-surface p-6">
             <p className="mb-4 text-muted">
-              Narrated by the author. {Math.max(1, Math.round(props.audio.seconds / 60))} min of the
-              audiobook, from where this lesson begins.
+              This lesson, read aloud: {Math.max(1, Math.round(props.audio.seconds / 60))} min.
             </p>
             <audio controls preload="none" src={props.audio.src} className="w-full">
               Your browser cannot play this audio.

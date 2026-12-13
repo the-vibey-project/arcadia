@@ -59,7 +59,7 @@ describe('the smoke script', () => {
     expect(text).toContain('status_is 200 GET /robots.txt');
     expect(text).toContain('status_is 200 GET /sitemap.xml');
     expect(text).toContain('status_is 200 GET /llms.txt');
-    expect(text).toContain('"${BASE}" = "https://arcadia.example.com"');
+    expect(text).toContain('case "${SMOKE_EXPECT_INDEXABLE:-}" in');
     expect(text).toContain('production may be indexed');
     expect(text).toContain('preview tells search engines to stay away');
   });

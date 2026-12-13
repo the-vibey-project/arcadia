@@ -13,7 +13,6 @@ import { SITE, SITE_NAME, SITE_ORIGIN } from './site';
 import { STATIC_PAGES } from './static-pages';
 
 export { SITE_ORIGIN };
-const PORTFOLIO = 'https://blog.example.com';
 
 /** App screens, private pages, locked lessons and the demo: prerendered, never listed. */
 export const NOINDEX = { robots: { index: false, follow: true } } satisfies Metadata;
@@ -124,7 +123,12 @@ export function groupMeta(book: SiteBook, session?: SiteSession): Metadata {
 
 const CONTEXT = 'https://schema.org';
 const organization = { '@type': 'Organization', name: SELLER, url: `${SITE_ORIGIN}/` };
-const person = { '@type': 'Person', name: 'Example Author', url: PORTFOLIO };
+/** The author of the courses: `owner` in arcadia.config.ts, with a home page if it names one. */
+const person = {
+  '@type': 'Person',
+  name: SITE.owner.name,
+  ...(SITE.owner.url ? { url: SITE.owner.url } : {}),
+};
 
 const crumbs = (items: readonly { name: string; item?: string }[]) => ({
   '@context': CONTEXT,

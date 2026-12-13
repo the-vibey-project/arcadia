@@ -7,6 +7,9 @@
 #
 # usage:  scripts/smoke-test.sh <base-url>
 #         SMOKE_ATTEMPTS=3 SMOKE_DELAY=2 scripts/smoke-test.sh http://127.0.0.1:8799
+#         SMOKE_EXPECT_INDEXABLE=1 scripts/smoke-test.sh https://courses.example.org
+# SMOKE_EXPECT_INDEXABLE says which site this is: 1, production, which search engines may
+# index; 0, preview, which must tell them to stay away. Unset, that check is skipped.
 set -u
 
 BASE="${1:?usage: smoke-test.sh <base-url>}"
@@ -142,11 +145,11 @@ robots_header() { curl -fsS --max-time 20 -o /dev/null -D - "${BASE}/" | grep -i
 # Fetched first and checked apart: a fetch that fails must fail this check, not pass it.
 no_robots_header() { local h; h="$(curl -fsS --max-time 20 -o /dev/null -D - "${BASE}/")" && ! grep -qi '^x-robots-tag:' <<<"$h"; }
 noindex_header() { robots_header | grep -qi noindex; }
-if [ "${BASE}" = "https://arcadia.example.com" ]; then
-  retry "production may be indexed (no x-robots-tag)" no_robots_header
-else
-  retry "preview tells search engines to stay away (x-robots-tag: noindex)" noindex_header
-fi
+case "${SMOKE_EXPECT_INDEXABLE:-}" in
+  1) retry "production may be indexed (no x-robots-tag)" no_robots_header ;;
+  0) retry "preview tells search engines to stay away (x-robots-tag: noindex)" noindex_header ;;
+  *) echo "skip  indexing (set SMOKE_EXPECT_INDEXABLE=1 for production, 0 for preview)" ;;
+esac
 
 course="$(first_link / '/courses/[a-z0-9-]+"' | tr -d '"')"
 if [ -z "${course}" ]; then
