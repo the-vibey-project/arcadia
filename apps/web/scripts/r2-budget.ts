@@ -8,6 +8,7 @@
 // wrangler reads sizes from the analytics API, so the token needs Account Analytics read as well
 // as R2. Without it every bucket reads empty: that is reported as a warning, not a pass.
 import { execFile } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -15,6 +16,16 @@ import { budgetReport, parseSize, type BucketSize } from '../lib/r2-budget';
 
 const run = promisify(execFile);
 const web = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+// A site that keeps its private files in the Worker (storage.privateFiles: worker) has no bucket
+// to watch, and its deploy token may have no R2 permission at all. Needs `npm run content` first.
+const site = JSON.parse(await readFile(resolve(web, '.content/site.json'), 'utf8')) as {
+  storage: { privateFiles: 'worker' | 'r2' };
+};
+if (site.storage.privateFiles !== 'r2') {
+  console.log('r2:budget: private files are bundled into the Worker; no bucket to check');
+  process.exit(0);
+}
 const wrangler = async (...args: string[]) =>
   (await run('npx', ['wrangler', ...args], { cwd: web, maxBuffer: 8 * 1024 * 1024 })).stdout;
 

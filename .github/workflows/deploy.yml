@@ -1,6 +1,6 @@
 name: Deploy production
 
-# main, live at https://arcadia.example.com.
+# main, live at the address in the SITE_URL repository variable (e.g. https://courses.example.org).
 #
 # Runs only after CI has passed on main (all seven gates), on the commit CI tested, so a
 # red build never ships. workflow_dispatch redeploys the branch it is run on.
@@ -8,10 +8,11 @@ name: Deploy production
 # Secrets of the `production` environment (Settings → Environments → production), not
 # repository secrets: an environment secret wins over a repository secret of the same name.
 #   CLOUDFLARE_API_TOKEN   an API token with: Account · Workers Scripts: Edit,
-#                          Account · D1: Edit, Account · Workers R2 Storage: Edit,
+#                          Account · D1: Edit, Account · Workers R2 Storage: Edit (only with
+#                          storage.privateFiles: r2),
 #                          Account · Account Settings: Read,
 #                          Account · Account Analytics: Read (the R2 budget reads sizes),
-#                          Zone (example.com) · Workers Routes: Edit
+#                          Zone (your domain) · Workers Routes: Edit
 #                          (Account Resources must include the account below)
 #   CLOUDFLARE_ACCOUNT_ID  the account that owns the Worker, D1 and R2
 # The Worker's own secrets (R2 signing keys, auth, Stripe) are set once with
@@ -48,7 +49,7 @@ jobs:
     timeout-minutes: 20
     environment:
       name: production
-      url: https://arcadia.example.com
+      url: ${{ vars.SITE_URL }}
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -70,18 +71,23 @@ jobs:
       # Before the deploy, so new code never meets an old schema. Migrations only add.
       - name: Apply D1 migrations (arcadia)
         run: npm run db:migrate:remote -w @arcadia/web
-      # Every bucket on the account together under 8 GB, inside R2's 10 GB free plan
-      # (scripts/r2-budget.ts). Fails only when over; a size it cannot read is a warning.
+      - name: Build the content (and check arcadia.config.ts)
+        run: npm run content -w @arcadia/web
+      # Only with storage.privateFiles: r2. With the default, worker, this step and the next say
+      # so and pass. Every bucket on the account together under 8 GB, inside R2's 10 GB free
+      # plan (scripts/r2-budget.ts). Fails only when over; a size it cannot read is a warning.
       - name: Check the R2 storage budget
         run: npm run r2:budget -w @arcadia/web
       # Premium lesson bodies go to the private bucket before the pages that ask for them.
       # Needs R2 edit permission on CLOUDFLARE_API_TOKEN; uploads only what changed.
       - name: Publish premium lessons (arcadia-premium)
-        run: npm run content -w @arcadia/web && npm run premium:publish -w @arcadia/web -- --production
+        run: npm run premium:publish -w @arcadia/web -- --production
       - name: Build and deploy
         run: npm run deploy -w @arcadia/web
       - name: Smoke test
-        run: scripts/smoke-test.sh https://arcadia.example.com
+        run: scripts/smoke-test.sh "${{ vars.SITE_URL }}"
+        env:
+          SMOKE_EXPECT_INDEXABLE: '1'
       # Tells search engines what changed. Warns and passes when IndexNow is down: the site is live.
       - name: Notify IndexNow
         run: npm run indexnow -w @arcadia/web

@@ -63,6 +63,11 @@ export interface SiteConfig {
     readonly refundWindowDays: number;
     /** When the legal pages last changed, as shown on them. */
     readonly updated: string;
+    /**
+     * Set true once someone qualified has read the terms, privacy and refunds pages for your
+     * site. Until then each says, at its top, that it is a template not yet reviewed.
+     */
+    readonly reviewed: boolean;
   };
   /** A chat or forum for learners; leave it out and every link to it disappears. */
   readonly community?: { readonly name: string; readonly href: string };

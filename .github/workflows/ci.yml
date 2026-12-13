@@ -16,6 +16,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # A live key in any tracked file fails the build before anything else runs.
+      - run: npm run secrets
       # The site imports JSON compiled from content/generated (.content, git-ignored), so
       # lint and the type check need it generated first, as on a laptop after `npm run dev`.
       - run: npm run content -w @arcadia/web

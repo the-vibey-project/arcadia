@@ -42,6 +42,7 @@ const SiteConfigInputSchema = z
         minimumAge: z.number().int().min(13),
         refundWindowDays: Days,
         updated: Text,
+        reviewed: z.boolean(),
       })
       .partial(),
     community: z.strictObject({ name: Text, href: z.url() }),

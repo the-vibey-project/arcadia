@@ -10,6 +10,8 @@ export const SELLER = SITE.legal.seller;
 /** Whose law governs the terms, e.g. "Delaware" or "England and Wales". */
 export const GOVERNING_STATE = SITE.legal.governingLaw;
 export const LEGAL_UPDATED = SITE.legal.updated;
+/** False until the operator says a lawyer has read the pages (`legal.reviewed`). */
+export const LEGAL_REVIEWED = SITE.legal.reviewed;
 /** The first payment of a yearly plan or the lifetime plan is refundable for this long. */
 export const REFUND_WINDOW_DAYS = SITE.legal.refundWindowDays;
 /** Free days before a first subscription's first charge (lib/plans.ts, `trialDaysOf`). */

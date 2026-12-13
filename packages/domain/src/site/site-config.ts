@@ -21,6 +21,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     minimumAge: 13,
     refundWindowDays: 14,
     updated: '13 December 2026',
+    reviewed: false,
   },
   theme: {
     accents: ['#f5b552', '#46d9c8', '#b3a1ff'],
