@@ -21,12 +21,11 @@ export interface SourceCatalog {
   readonly books: Readonly<Record<string, CatalogBook>>;
 }
 
-export type Wing = 'faith_culture' | 'code_ai' | 'bridge';
-
 /** `content/sources/<book>/book.yaml`, written by hand and reviewed like code. */
 export interface BookConfig {
   readonly title: string;
-  readonly wing: Wing;
+  /** A category id from the site's config; the first category when left out. */
+  readonly category?: string;
   readonly rights: BookRights;
   readonly audioKeyPattern?: RegExp;
   readonly segmentation?: { readonly minWords?: number; readonly maxWords?: number };

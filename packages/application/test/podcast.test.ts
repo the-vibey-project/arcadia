@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { isoDate, type Entitlement } from '@arcadia/domain';
 import { PodcastAccess } from '../src';
 
-const LIFETIME: Entitlement = { plan: 'founding_lifetime', activeThrough: null };
+const LIFETIME: Entitlement = { plan: 'lifetime', activeThrough: null };
 const LAPSED: Entitlement = { plan: 'pro_monthly', activeThrough: isoDate('2026-12-11') };
 
 const setup = (opts: { version?: number; entitlement?: Entitlement | null } = {}) => {

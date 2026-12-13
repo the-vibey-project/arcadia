@@ -58,7 +58,9 @@ const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'must be a YYYY-MM-DD date')
 const BookFile = z
   .strictObject({
     title: z.string().min(1),
-    wing: z.enum(['faith_culture', 'code_ai', 'bridge']),
+    // Which shelf of the home page the course sits on: a category id from arcadia.config.ts.
+    // Left out, the course goes on the first category.
+    category: Slug.optional(),
     rights: z.strictObject({
       text: z.enum(['excerpt', 'full']),
       audio: z.enum(['none', 'excerpt', 'full']),
@@ -215,7 +217,7 @@ export class CatalogLoader implements CatalogLoaderInterface {
     };
     return {
       title: file.title,
-      wing: file.wing,
+      ...(file.category === undefined ? {} : { category: file.category }),
       rights,
       // eslint-disable-next-line security/detect-non-literal-regexp -- from a reviewed, committed book.yaml.
       ...(file.audio === undefined ? {} : { audioKeyPattern: new RegExp(file.audio.keyPattern) }),

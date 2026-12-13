@@ -63,6 +63,13 @@ const escapeXml = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export class SearchText implements SearchTextInterface {
+  readonly #blockTraining: boolean;
+
+  /** blockTraining: refuse TRAINING_CRAWLERS in robots.txt (crawlers.blockTraining). */
+  constructor(options: { readonly blockTraining?: boolean } = {}) {
+    this.#blockTraining = options.blockTraining ?? true;
+  }
+
   /** Whole sentences up to `max` characters; an ellipsis only when no sentence fits. */
   description(text: string, max = 155): string {
     const clean = plain(text);
@@ -79,8 +86,10 @@ export class SearchText implements SearchTextInterface {
   }
 
   robots(origin: string): string {
-    const blocked = TRAINING_CRAWLERS.map((bot) => `User-agent: ${bot}\nDisallow: /\n`).join('\n');
-    return `${blocked}\nUser-agent: *\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`;
+    const blocked = this.#blockTraining
+      ? `${TRAINING_CRAWLERS.map((bot) => `User-agent: ${bot}\nDisallow: /\n`).join('\n')}\n`
+      : '';
+    return `${blocked}User-agent: *\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`;
   }
 
   /** A page's address as the page declares it: vinext writes a root canonical as the bare origin. */

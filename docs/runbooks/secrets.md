@@ -26,8 +26,7 @@ picks it up from `.dev.vars`; check the generated `worker-configuration.d.ts` li
 ```bash
 gh secret set CLOUDFLARE_API_TOKEN --env production    # and --env preview
 gh secret set CLOUDFLARE_ACCOUNT_ID --env production
-gh variable set FOUNDING_MEMBER --body on               # repository variables
-gh variable set WEB_ANALYTICS_TOKEN
+gh variable set WEB_ANALYTICS_TOKEN                     # repository variables
 gh variable set INDEXNOW_KEY
 ```
 

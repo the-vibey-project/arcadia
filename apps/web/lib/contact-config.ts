@@ -6,6 +6,7 @@ import { env } from 'cloudflare:workers';
 import { SendContactMessage } from '@arcadia/application';
 import { D1ContactQuota, SystemClock, TurnstileVerifier } from '@arcadia/infrastructure/edge';
 import { emailSender } from './sign-in-config';
+import { EMAIL_BUDGET, emailKit } from './email-brand';
 
 interface ContactSettings {
   readonly TURNSTILE_SITE_KEY?: string;
@@ -36,6 +37,8 @@ export function openContact(): OpenContact | undefined {
       sender,
       e.CONTACT_TO,
       report,
+      emailKit,
+      EMAIL_BUDGET.contactPerDay,
     ),
   };
 }

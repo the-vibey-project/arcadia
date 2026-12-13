@@ -1,4 +1,4 @@
-// Daily sign-in-link counters in D1's `sign_in_link_day` (migrations/0007). Each key is one
+// Daily sign-in-link counters in D1's `sign_in_link_day` (migrations/0001_baseline.sql). Each key is one
 // atomic statement: the first link of a day inserts the row, later ones raise it only while
 // it is under the limit, and RETURNING says which happened. Keys are taken in order and the
 // first refusal stops, so a refused request counts only up to the key that refused it.

@@ -21,7 +21,10 @@ describe('resolveSiteConfig', () => {
     });
     expect(site.name).toBe('Olympus');
     expect(site.legal).toEqual({ ...DEFAULT_SITE_CONFIG.legal, seller: 'Olympus Ltd' });
-    expect(site.billing.lifetime).toEqual({ ...DEFAULT_SITE_CONFIG.billing.lifetime, enabled: true });
+    expect(site.billing.lifetime).toEqual({
+      ...DEFAULT_SITE_CONFIG.billing.lifetime,
+      enabled: true,
+    });
     expect(site.billing.monthly).toEqual(DEFAULT_SITE_CONFIG.billing.monthly);
   });
 
@@ -30,8 +33,11 @@ describe('resolveSiteConfig', () => {
   });
 
   it('replaces lists whole instead of merging them', () => {
-    const site = resolveSiteConfig({ contactTopics: ['Hello'], theme: { accents: ['#000', '#111', '#222'] } });
-    expect(site.contactTopics).toEqual(['Hello']);
+    const site = resolveSiteConfig({
+      sources: { deniedFolders: ['Drafts'] },
+      theme: { accents: ['#000', '#111', '#222'] },
+    });
+    expect(site.sources.deniedFolders).toEqual(['Drafts']);
     expect(site.theme.accents).toEqual(['#000', '#111', '#222']);
   });
 
@@ -64,7 +70,11 @@ describe('emailBudget', () => {
   });
 
   it('never goes negative or fractional', () => {
-    expect(emailBudget(-5)).toEqual({ signInLinksPerDay: 0, contactPerDay: 0, dailyEmailsPerDay: 0 });
+    expect(emailBudget(-5)).toEqual({
+      signInLinksPerDay: 0,
+      contactPerDay: 0,
+      dailyEmailsPerDay: 0,
+    });
     expect(emailBudget(100.9)).toEqual({
       signInLinksPerDay: 50,
       contactPerDay: 13,

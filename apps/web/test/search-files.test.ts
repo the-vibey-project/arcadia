@@ -20,7 +20,7 @@ const book = (over: Partial<SiteBook>): SiteBook => ({
   slug: 'own',
   title: 'Own Book',
   generatedOn: '2026-12-10',
-  wing: 'faith_culture',
+  category: 'general',
   listed: true,
   assignments: [],
   textRights: 'full',

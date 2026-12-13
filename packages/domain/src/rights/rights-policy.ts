@@ -1,6 +1,8 @@
-// While a book is still in KDP Select, Amazon allows at most a ~10% sample of the text
-// anywhere else, free or paid. This policy is the single place that rule lives, so the
-// importer and the content-integrity test enforce the same cap.
+// A book whose text is `excerpt` (an exclusive retail deal often allows only a ~10% sample
+// anywhere else, free or paid) publishes at most a share of its words, and an excerpted
+// audiobook only a short sample. This policy is the single place that rule lives, so the
+// importer and the content-integrity test enforce the same cap. The site's config
+// (rights.excerptFraction, rights.audioSampleSeconds) can change both.
 import { onOrAfter, type IsoDate } from '../shared/iso-date';
 import type {
   BookRights,
@@ -25,9 +27,16 @@ export class EvenSpreadExcerpts implements ExcerptStrategy {
 
 export class RightsPolicy implements RightsPolicyInterface {
   readonly #excerpts: ExcerptStrategy;
+  readonly #fraction: number;
+  readonly #sampleSeconds: number;
 
-  constructor(excerpts: ExcerptStrategy = new EvenSpreadExcerpts()) {
+  constructor(
+    excerpts: ExcerptStrategy = new EvenSpreadExcerpts(),
+    limits: { readonly excerptFraction?: number; readonly audioSampleSeconds?: number } = {},
+  ) {
     this.#excerpts = excerpts;
+    this.#fraction = limits.excerptFraction ?? EXCERPT_FRACTION;
+    this.#sampleSeconds = limits.audioSampleSeconds ?? AUDIO_SAMPLE_SECONDS;
   }
 
   decide(rights: BookRights, lessons: readonly LessonWords[], today: IsoDate): RightsDecision {
@@ -46,14 +55,14 @@ export class RightsPolicy implements RightsPolicyInterface {
       lessonId: lesson.id,
       textWords: textWords[i] as number,
       audioSeconds:
-        audio === 'full' ? 'full' : audio === 'excerpt' && i === 0 ? AUDIO_SAMPLE_SECONDS : 0,
+        audio === 'full' ? 'full' : audio === 'excerpt' && i === 0 ? this.#sampleSeconds : 0,
     }));
     return { text, audio, lessons: decided };
   }
 
   #excerptWords(lessons: readonly LessonWords[]): number[] {
     const total = lessons.reduce((sum, l) => sum + l.words, 0);
-    const budget = Math.floor(total * EXCERPT_FRACTION);
+    const budget = Math.floor(total * this.#fraction);
     const allocation = this.#excerpts.allocate(lessons, budget);
     if (allocation.length !== lessons.length) {
       throw new RangeError('excerpt strategy must return one allocation per lesson');

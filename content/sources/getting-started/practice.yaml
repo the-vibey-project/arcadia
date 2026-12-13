@@ -18,7 +18,8 @@ lessons:
           - The chapters that hold the lessons
           - None; every feature must be set up first
         answer: 0
-        explain: Practice, quizzes, audio and payments each switch on when you add them, and the site
+        explain:
+          Practice, quizzes, audio and payments each switch on when you add them, and the site
           works without any of them.
       - prompt: Why does a request to an Arcadia site usually cost so little CPU?
         choices:
@@ -247,7 +248,8 @@ lessons:
           - Equal parts for every piece of work
           - Checks 45, quizzes 30, final 15, challenges 10 percent
         answer: 0
-        explain: The course grade weighs quizzes at 45 percent, the final at 30, the weekly challenges
+        explain:
+          The course grade weighs quizzes at 45 percent, the final at 30, the weekly challenges
           at 15 and the lesson checks at 10.
         quote: The course grade weighs quizzes at 45 percent, the final at 30, the weekly challenges at 15 and
       - prompt: When does the final assessment open?

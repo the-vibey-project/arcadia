@@ -6,6 +6,7 @@ import { HandleBillingEvent, type BillingEvent } from '@arcadia/application';
 import { env } from 'cloudflare:workers';
 import { webhookBucket } from '@arcadia/platform';
 import { billingStore, clock } from '../../../../lib/billing';
+import { billingPolicy } from '../../../../lib/plans';
 import { paymentsReady, stripeGateway, webhookReader } from '../../../../lib/stripe';
 
 export const dynamic = 'force-dynamic';
@@ -31,7 +32,8 @@ export async function POST(request: Request): Promise<Response> {
     return new Response(null, { status: 400 });
   }
   try {
-    const outcome = await new HandleBillingEvent(billingStore(), stripeGateway(), clock).run(event);
+    const handle = new HandleBillingEvent(billingStore(), stripeGateway(), clock, billingPolicy());
+    const outcome = await handle.run(event);
     if (REVIEW.has(event.type))
       console.warn(`stripe: ${event.type} ${event.id}: review it in the Dashboard`);
     return Response.json({ received: true, outcome });

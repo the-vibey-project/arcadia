@@ -4,9 +4,11 @@
 // account id) and a Brevo sender.
 import { env } from 'cloudflare:workers';
 import { CheckUsage } from '@arcadia/application';
+import { UsagePolicy } from '@arcadia/domain';
 import { CloudflareUsage, D1NoticeLog } from '@arcadia/infrastructure/edge';
 import { clock } from './billing';
 import { emailSender } from './sign-in-config';
+import { emailKit } from './email-brand';
 
 /** Secrets the operator sets in production with `wrangler secret put`; absent locally and on preview. */
 interface UsageSecrets {
@@ -27,5 +29,7 @@ export function usageAlarms(): CheckUsage | null {
     (message, error) => {
       console.error(message, error);
     },
+    new UsagePolicy(),
+    emailKit,
   );
 }

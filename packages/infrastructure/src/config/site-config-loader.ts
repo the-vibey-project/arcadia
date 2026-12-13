@@ -9,7 +9,9 @@ import { z } from 'zod';
 import type { SiteConfigLoaderInterface } from './interfaces/site-config-loader.interface';
 
 const Text = z.string().trim().min(1);
-const Hex = z.string().regex(/^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/, 'must be a #rgb or #rrggbb colour');
+const Hex = z
+  .string()
+  .regex(/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, 'must be a #rgb or #rrggbb colour');
 const Amount = z.number().int().nonnegative();
 const Days = z.number().int().nonnegative();
 
@@ -18,7 +20,7 @@ const Category = z.strictObject({
   label: Text,
   blurb: Text,
   accent: z.union([z.literal(0), z.literal(1), z.literal(2)]),
-  nouns: z.strictObject({ course: Text, chapter: Text, lesson: Text }),
+  kind: z.strictObject({ label: Text, chapter: Text, chapters: Text, lesson: Text, lessons: Text }),
 });
 
 const Subscription = z
@@ -43,7 +45,9 @@ const SiteConfigInputSchema = z
       })
       .partial(),
     community: z.strictObject({ name: Text, href: z.url() }),
-    theme: z.strictObject({ accents: z.tuple([Hex, Hex, Hex]) }).partial(),
+    theme: z
+      .strictObject({ accents: z.tuple([Hex, Hex, Hex]), accentsLight: z.tuple([Hex, Hex, Hex]) })
+      .partial(),
     categories: z.array(Category).min(1),
     billing: z
       .strictObject({
@@ -51,7 +55,9 @@ const SiteConfigInputSchema = z
         currency: z.string().regex(/^[a-z]{3}$/, 'must be a lower-case ISO 4217 code'),
         locale: Text,
         taxCode: Text,
-        lookupKeyPrefix: z.string().regex(/^[a-z0-9_]+$/, 'must be lower-case letters, digits or _'),
+        lookupKeyPrefix: z
+          .string()
+          .regex(/^[a-z0-9_]+$/, 'must be lower-case letters, digits or _'),
         monthly: Subscription,
         annual: Subscription,
         lifetime: z
@@ -64,8 +70,8 @@ const SiteConfigInputSchema = z
           .partial(),
       })
       .partial(),
+    storage: z.strictObject({ privateFiles: z.enum(['worker', 'r2']) }).partial(),
     email: z.strictObject({ dailyBudget: z.number().int().nonnegative() }).partial(),
-    contactTopics: z.array(Text).min(1),
     crawlers: z.strictObject({ blockTraining: z.boolean() }).partial(),
     rights: z
       .strictObject({

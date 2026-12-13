@@ -4,8 +4,8 @@
 
 ## Context
 
-Pro is sold through Stripe: monthly and annual subscriptions, and a Founding Member pass paid
-once (100 seats). A learner may close the tab before the success page loads, and Stripe can
+The paid tier is sold through Stripe: monthly and annual subscriptions, and a lifetime plan
+paid once (with an optional seat limit), each switched on in the site's `billing` settings. A learner may close the tab before the success page loads, and Stripe can
 deliver webhooks late, twice or out of order. Access must still end up right, and no request
 may grant more than was paid for.
 
@@ -23,9 +23,10 @@ may grant more than was paid for.
   which grants nothing.
 - **`BillingPolicy`** (`packages/domain/src/billing/billing-policy.ts`) decides what a payment
   is worth: access runs through the last day paid for, a cancellation takes effect at the
-  period's end, and whether a purchase may start (no Founding pass past 100 sold).
-- **Prices are found by lookup key** (`learn_pro_monthly`, `learn_pro_annual`,
-  `learn_founding_lifetime`, in `PLAN_OFFERS`), not by price ID.
+  period's end, and whether a purchase may start (no plan the site has off sale, and no lifetime
+  plan past its seat limit, if it has one).
+- **Prices are found by lookup key** (`<prefix>_monthly`, `<prefix>_annual`,
+  `<prefix>_lifetime`, from `billing.lookupKeyPrefix` through `planOffers`), not by price ID.
   `npm run stripe:setup -w @arcadia/web` creates the products and prices.
 - **A restricted key.** `STRIPE_RESTRICTED_KEY` is an `rk_` key; the webhook secret is
   `STRIPE_WEBHOOK_SECRET`. Without the key, the billing routes say payments are not open

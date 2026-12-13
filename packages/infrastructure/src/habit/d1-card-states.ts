@@ -1,4 +1,4 @@
-// Each learner's FSRS state per flashcard in D1's `card_state` (migrations/0008). A rating
+// Each learner's FSRS state per flashcard in D1's `card_state` (migrations/0001_baseline.sql). A rating
 // batch is one D1 batch. Instants are stored as full ISO strings (toISOString), so "due"
 // compares correctly as text and the (userId, due) index serves the due-card query.
 import type { CardStateStoreInterface, StoredCard } from '@arcadia/application';

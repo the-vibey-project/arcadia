@@ -3,10 +3,12 @@
 // email is sent at all.
 import { env } from 'cloudflare:workers';
 import { SendDailyEmails } from '@arcadia/application';
+import { DailyEmailPolicy, StreakCalculator } from '@arcadia/domain';
 import { D1DailyEmails } from '@arcadia/infrastructure/edge';
 import { clock } from './billing';
 import { emailSender } from './sign-in-config';
 import { unsubscribeLink } from './unsubscribe';
+import { EMAIL_BUDGET, emailKit } from './email-brand';
 
 export const dailyEmails = () => new D1DailyEmails(env.DB);
 
@@ -27,5 +29,8 @@ export function sendDailyEmails(): SendDailyEmails | null {
     (message, error) => {
       console.error(message, error);
     },
+    new DailyEmailPolicy(EMAIL_BUDGET.dailyEmailsPerDay),
+    new StreakCalculator(),
+    emailKit,
   );
 }

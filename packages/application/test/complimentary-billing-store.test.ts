@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  BillingPolicy,
   instant,
   isoDate,
   PaidAccessList,
@@ -14,7 +15,7 @@ import type {
 } from '../src';
 
 const MONTHLY: Entitlement = { plan: 'pro_monthly', activeThrough: isoDate('2027-01-12') };
-const COMP: Entitlement = { plan: 'founding_lifetime', activeThrough: null, complimentary: true };
+const COMP: Entitlement = { plan: 'lifetime', activeThrough: null, complimentary: true };
 const LIST = 'google:me@example.com,email:me@example.com,github:42';
 
 const identities = (known: Record<string, AccountIdentity>): AccountIdentityReaderInterface => ({
@@ -119,7 +120,12 @@ describe('ComplimentaryBillingStore', () => {
       today: () => isoDate('2026-12-12'),
       now: () => instant('2026-12-12T08:00:00.000Z'),
     };
-    const checkout = new StartCheckout(comp(PaidAccessList.parse(LIST)), gateway, clock);
+    const checkout = new StartCheckout(
+      comp(PaidAccessList.parse(LIST)),
+      gateway,
+      clock,
+      new BillingPolicy(),
+    );
     const user = { id: 'google', email: 'me@example.com', name: 'Me' };
     expect(await checkout.run({ user, plan: 'pro_monthly', origin: 'https://x' })).toEqual({
       status: 'already',

@@ -36,4 +36,14 @@ describe('SourceCatalogPolicy', () => {
       policy.assertAllowed(['/a/ok']);
     }).not.toThrow();
   });
+
+  it("adds the site's own private folders to the built-in list", () => {
+    const strict = new SourceCatalogPolicy(['Drafts', 'Old.Stuff']);
+    expect(strict.violations(['/drive/Drafts/book.md', '/drive/Old.Stuff/x.md'])).toEqual([
+      { path: '/drive/Drafts/book.md', reason: '"Drafts" is a private folder' },
+      { path: '/drive/Old.Stuff/x.md', reason: '"Old.Stuff" is a private folder' },
+    ]);
+    expect(strict.violations(['/drive/Taxes/a.md'])).toHaveLength(1);
+    expect(policy.violations(['/drive/Drafts/book.md', '/drive/OldXStuff/x.md'])).toEqual([]);
+  });
 });

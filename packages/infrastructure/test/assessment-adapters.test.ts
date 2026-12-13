@@ -98,10 +98,7 @@ describe('D1CourseRecord', () => {
 
 describe('D1CourseRecord quizzes', () => {
   it('gives each of the book’s quizzes its best percentage, and nothing else', async () => {
-    const { d1, attempts, record } = setup();
-    // Old written work never counts: only quizzes are graded.
-    d1.db.exec(`insert into submission values
-      ('s1', 'u1', 'b/essay', 'written', null, 'w', 'queued', '${T}')`);
+    const { attempts, record } = setup();
     await attempts.recordQuiz('u1', 'b/q2', 80, at(0), at(-24));
     await attempts.recordQuiz('u1', 'b/q1', 40, at(0), at(-24));
     await attempts.recordQuiz('u1', 'b/q1', 70, at(30), at(6));

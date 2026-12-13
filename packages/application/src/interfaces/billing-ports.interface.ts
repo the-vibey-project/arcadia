@@ -58,7 +58,7 @@ export interface BillingStoreInterface {
   /** Idempotent: the same payment granted twice is one pass. */
   grantLifetime(userId: string, paymentId: string, at: Instant): Promise<void>;
   revokeLifetime(paymentId: string, at: Instant): Promise<void>;
-  /** Founding passes sold and not refunded. */
+  /** Lifetime purchases sold and not refunded. */
   lifetimeSold(): Promise<number>;
   seen(eventId: string): Promise<boolean>;
   remember(eventId: string, type: string, at: Instant): Promise<void>;

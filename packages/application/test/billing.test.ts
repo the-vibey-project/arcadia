@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   BillingPolicy,
-  FOUNDING_SEATS,
   instant,
   isoDate,
+  resolveSiteConfig,
   type Entitlement,
   type Instant,
 } from '@arcadia/domain';
@@ -115,11 +115,21 @@ const sub = (over: Partial<GatewaySubscription>): GatewaySubscription => ({
 
 const origin = 'https://learn.example.test';
 
-const foundingOpen = new BillingPolicy({ foundingOpen: true });
+/** The default plans (monthly and yearly on sale, the lifetime plan off). */
+const defaults = new BillingPolicy();
+/** Every plan on sale, the lifetime one limited to 100 seats. */
+const lifetimeOpen = new BillingPolicy({
+  billing: resolveSiteConfig({ billing: { lifetime: { enabled: true } } }).billing,
+});
 
 describe('StartCheckout', () => {
   it('refuses a plan nobody sells', async () => {
-    const result = await new StartCheckout(new MemoryStore(), new FakeGateway(), clock).run({
+    const result = await new StartCheckout(
+      new MemoryStore(),
+      new FakeGateway(),
+      clock,
+      defaults,
+    ).run({
       user,
       plan: 'platinum',
       origin,
@@ -130,7 +140,7 @@ describe('StartCheckout', () => {
   it('creates the customer once and opens Checkout with the trial for a first subscription', async () => {
     const store = new MemoryStore();
     const gateway = new FakeGateway();
-    const checkout = new StartCheckout(store, gateway, clock);
+    const checkout = new StartCheckout(store, gateway, clock, defaults);
     const result = await checkout.run({ user, plan: 'pro_monthly', origin });
     expect(result).toEqual({ status: 'redirect', url: 'https://checkout.stripe.test/pro_monthly' });
     expect(store.customers.get('u1')).toBe('cus_u1_1');
@@ -148,7 +158,7 @@ describe('StartCheckout', () => {
   it('gives no second trial to someone who has subscribed before', async () => {
     const gateway = new FakeGateway();
     gateway.subs = [sub({ status: 'canceled' })];
-    await new StartCheckout(new MemoryStore(), gateway, clock).run({
+    await new StartCheckout(new MemoryStore(), gateway, clock, defaults).run({
       user,
       plan: 'pro_annual',
       origin,
@@ -156,38 +166,67 @@ describe('StartCheckout', () => {
     expect(gateway.checkouts[0]?.trialDays).toBe(0);
   });
 
-  it('refuses the lifetime pass while it is off sale', async () => {
+  it('refuses the lifetime plan while it is off sale', async () => {
     const gateway = new FakeGateway();
-    const result = await new StartCheckout(new MemoryStore(), gateway, clock).run({
+    const result = await new StartCheckout(new MemoryStore(), gateway, clock, defaults).run({
       user,
-      plan: 'founding_lifetime',
+      plan: 'lifetime',
       origin,
     });
     expect(result).toEqual({ status: 'unknown_plan' });
     expect(gateway.checkouts).toEqual([]);
   });
 
-  it('sells the lifetime pass as a one-time payment with no trial', async () => {
+  it('sells the lifetime plan as a one-time payment with no trial', async () => {
     const gateway = new FakeGateway();
     gateway.subs = [sub({})];
-    await new StartCheckout(new MemoryStore(), gateway, clock, foundingOpen).run({
+    await new StartCheckout(new MemoryStore(), gateway, clock, lifetimeOpen).run({
       user,
-      plan: 'founding_lifetime',
+      plan: 'lifetime',
       origin,
     });
     expect(gateway.checkouts[0]).toMatchObject({ trialDays: 0 });
     expect(gateway.checkouts[0]?.offer.mode).toBe('payment');
   });
 
-  it('sends a current subscriber away and stops at the Founding seat limit', async () => {
+  it('sends a current subscriber away and stops at the lifetime seat limit', async () => {
     const store = new MemoryStore();
     store.entitlements.set('u1', { plan: 'pro_monthly', activeThrough: isoDate('2027-01-01') });
-    const checkout = new StartCheckout(store, new FakeGateway(), clock, foundingOpen);
+    const checkout = new StartCheckout(store, new FakeGateway(), clock, lifetimeOpen);
     expect(await checkout.run({ user, plan: 'pro_annual', origin })).toEqual({ status: 'already' });
-    store.sold = FOUNDING_SEATS;
-    expect(await checkout.run({ user, plan: 'founding_lifetime', origin })).toEqual({
+    store.sold = 100;
+    expect(await checkout.run({ user, plan: 'lifetime', origin })).toEqual({
       status: 'sold_out',
     });
+  });
+
+  it('refuses a plan the site has taken off sale', async () => {
+    const yearlyOnly = new BillingPolicy({
+      billing: resolveSiteConfig({ billing: { monthly: { enabled: false } } }).billing,
+    });
+    const gateway = new FakeGateway();
+    const checkout = new StartCheckout(new MemoryStore(), gateway, clock, yearlyOnly);
+    expect(await checkout.run({ user, plan: 'pro_monthly', origin })).toEqual({
+      status: 'unknown_plan',
+    });
+    expect(await checkout.run({ user, plan: 'pro_annual', origin })).toMatchObject({
+      status: 'redirect',
+    });
+    expect(gateway.checkouts.map((c) => c.offer.plan)).toEqual(['pro_annual']);
+  });
+
+  it('never sells out a lifetime plan without a seat limit', async () => {
+    const unlimited = new BillingPolicy({
+      billing: resolveSiteConfig({ billing: { lifetime: { enabled: true, seats: null } } }).billing,
+    });
+    const store = new MemoryStore();
+    store.sold = 5000;
+    const result = await new StartCheckout(store, new FakeGateway(), clock, unlimited).run({
+      user,
+      plan: 'lifetime',
+      origin,
+    });
+    expect(result).toMatchObject({ status: 'redirect' });
   });
 
   it('uses the customer that won a race between two tabs', async () => {
@@ -197,7 +236,11 @@ describe('StartCheckout', () => {
       await original(userId, 'cus_other_tab', at);
     };
     const gateway = new FakeGateway();
-    await new StartCheckout(store, gateway, clock).run({ user, plan: 'pro_monthly', origin });
+    await new StartCheckout(store, gateway, clock, defaults).run({
+      user,
+      plan: 'pro_monthly',
+      origin,
+    });
     expect(gateway.checkouts[0]?.customerId).toBe('cus_other_tab');
   });
 
@@ -205,7 +248,11 @@ describe('StartCheckout', () => {
     const store = new MemoryStore();
     store.linkCustomer = () => Promise.resolve();
     const gateway = new FakeGateway();
-    await new StartCheckout(store, gateway, clock).run({ user, plan: 'pro_monthly', origin });
+    await new StartCheckout(store, gateway, clock, defaults).run({
+      user,
+      plan: 'pro_monthly',
+      origin,
+    });
     expect(gateway.checkouts[0]?.customerId).toBe('cus_u1_1');
   });
 });
@@ -283,7 +330,7 @@ describe('HandleBillingEvent', () => {
     expect(await handle.run(paid)).toBe('synced');
     expect(gateway.ended).toEqual(['sub_live']);
     expect(store.entitlements.get('u1')).toEqual({
-      plan: 'founding_lifetime',
+      plan: 'lifetime',
       activeThrough: null,
     });
   });
@@ -300,7 +347,7 @@ describe('HandleBillingEvent', () => {
       fully,
     });
     await handle.run(refund('evt_5', false));
-    expect(store.entitlements.get('u1')?.plan).toBe('founding_lifetime');
+    expect(store.entitlements.get('u1')?.plan).toBe('lifetime');
     await handle.run(refund('evt_6', true));
     expect(store.entitlements.get('u1')).toEqual({ plan: 'free', activeThrough: null });
   });
@@ -348,7 +395,7 @@ describe('ReadPremiumLesson', () => {
 
   it('opens the lesson for Pro, and only real lesson addresses', async () => {
     const store = new MemoryStore();
-    store.entitlements.set('u1', { plan: 'founding_lifetime', activeThrough: null });
+    store.entitlements.set('u1', { plan: 'lifetime', activeThrough: null });
     const read = new ReadPremiumLesson(store, bodies, clock);
     expect(await read.run({ lessonId: 'book/one/lesson', userId: 'u1' })).toEqual({
       status: 'ok',

@@ -4,6 +4,7 @@
 // site's private inbox with reply-to set to the visitor. The visitor's text is escaped in the HTML part and kept off the subject line.
 import type { EmailSenderInterface } from './interfaces/account-ports.interface';
 import { EmailKit } from './email/email-kit';
+import type { EmailKitInterface } from './email/interfaces/email-kit.interface';
 import type { ClockInterface } from './interfaces/import-ports.interface';
 import type {
   CaptchaInterface,
@@ -36,8 +37,6 @@ export const MAX_CONTACT_PER_DAY = 40;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const isTopic = (topic: string): topic is ContactTopic => Object.hasOwn(CONTACT_TOPICS, topic);
 const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim();
-const kit = new EmailKit();
-
 export class SendContactMessage {
   constructor(
     private readonly captcha: CaptchaInterface,
@@ -48,6 +47,10 @@ export class SendContactMessage {
     private readonly to: string,
     /** Hears why a message could not be sent: the visitor only sees "try again". */
     private readonly report: (error: unknown) => void = () => undefined,
+    /** The email design system, in the site's brand; its name starts the subject. */
+    private readonly kit: EmailKitInterface = new EmailKit(),
+    /** Messages a day, at most: this form's share of the site's email budget. */
+    private readonly perDay: number = MAX_CONTACT_PER_DAY,
   ) {}
 
   async run(input: ContactInput): Promise<ContactResult> {
@@ -60,26 +63,28 @@ export class SendContactMessage {
     try {
       if (!(await this.captcha.verify(input.token, input.ip))) return { status: 'bot' };
       // Counted only once a person sent a sound message, so junk and bots use none of it.
-      if (!(await this.quota.take(this.clock.today(), MAX_CONTACT_PER_DAY))) {
+      if (!(await this.quota.take(this.clock.today(), this.perDay))) {
         return { status: 'full' };
       }
       await this.sender.send({
         to: this.to,
         replyTo: email,
-        subject: `Arcadia: ${topic} from ${name}`,
+        subject: `${this.kit.siteName}: ${topic} from ${name}`,
         text: `From: ${name} <${email}>\nTopic: ${topic}\n\n${message}`,
-        html: kit.page({
+        html: this.kit.page({
           title: `${topic} from ${name}`,
           preheader: message.slice(0, 120),
           kicker: 'Contact form',
           body: [
-            kit.eyebrow('New message'),
-            kit.heading(`${name} wrote.`),
-            kit.chips([{ text: email }, { text: topic, accent: true }]),
-            kit.quote(message),
-            kit.button(`Reply to ${name.replace(/ .*/, '')}`, `mailto:${email}`),
+            this.kit.eyebrow('New message'),
+            this.kit.heading(`${name} wrote.`),
+            this.kit.chips([{ text: email }, { text: topic, accent: true }]),
+            this.kit.quote(message),
+            this.kit.button(`Reply to ${name.replace(/ .*/, '')}`, `mailto:${email}`),
           ].join('\n'),
-          footer: kit.footer(['Sent from the contact form. Reply goes straight to the sender.']),
+          footer: this.kit.footer([
+            'Sent from the contact form. Reply goes straight to the sender.',
+          ]),
         }),
       });
     } catch (error) {

@@ -5,12 +5,11 @@ import { CourseMap, type MapChapter } from '../../../components/course-map';
 import { assignmentHref } from '../../../lib/assignment-view';
 import {
   catalog,
-  COURSE_KIND,
+  categoryOf,
   findBook,
   freeOffer,
   groupHref,
   lessonHref,
-  WING_LABEL,
 } from '../../../lib/catalog';
 import { courseJsonLd, courseMeta } from '../../../lib/seo';
 import { JsonLd } from '../../../components/json-ld';
@@ -51,12 +50,12 @@ export default async function CoursePage({ params }: Params) {
       <JsonLd data={courseJsonLd(book)} />
       <header className="rise pt-8">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-faith">
-          {WING_LABEL[book.wing]} · {COURSE_KIND[book.wing].label}
+          {categoryOf(book).label} · {categoryOf(book).kind.label}
         </p>
         <h1 className="mt-3 font-display text-5xl leading-tight">{book.title}</h1>
         <p className="mt-4 text-muted">
-          {book.chapters.length} {COURSE_KIND[book.wing].chapters} · {book.lessonCount}{' '}
-          {COURSE_KIND[book.wing].lessons} · about {Math.round(book.minutes / 60) || 1} hour
+          {book.chapters.length} {categoryOf(book).kind.chapters} · {book.lessonCount}{' '}
+          {categoryOf(book).kind.lessons} · about {Math.round(book.minutes / 60) || 1} hour
           {Math.round(book.minutes / 60) > 1 ? 's' : ''} of reading
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -79,7 +78,7 @@ export default async function CoursePage({ params }: Params) {
         </div>
       </header>
       <section aria-label="Course map" className="mt-12">
-        <CourseMap chapters={chapters} units={COURSE_KIND[book.wing]} />
+        <CourseMap chapters={chapters} units={categoryOf(book).kind} />
       </section>
       {book.assignments.length > 0 && (
         <section aria-labelledby="assignments-heading" className="mt-14">
@@ -126,7 +125,7 @@ export default async function CoursePage({ params }: Params) {
         // A free track is read by choice, not in order: every title, theme by theme.
         <section aria-labelledby="index-heading" className="mt-14">
           <h2 id="index-heading" className="font-display text-3xl">
-            Every {COURSE_KIND[book.wing].lesson}
+            Every {categoryOf(book).kind.lesson}
           </h2>
           <div className="mt-5 space-y-3">
             {book.chapters.map((c) => (

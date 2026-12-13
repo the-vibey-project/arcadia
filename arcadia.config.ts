@@ -23,7 +23,13 @@ export default defineSite({
       label: 'Courses',
       blurb: 'Read a lesson in five minutes, practise what it taught, and come back tomorrow.',
       accent: 0,
-      nouns: { course: 'Course', chapter: 'Chapter', lesson: 'Lesson' },
+      kind: {
+        label: 'Course',
+        chapter: 'Chapter',
+        chapters: 'chapters',
+        lesson: 'lesson',
+        lessons: 'short lessons',
+      },
     },
   ],
   billing: {

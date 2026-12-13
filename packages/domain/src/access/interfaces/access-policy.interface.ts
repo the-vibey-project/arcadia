@@ -1,6 +1,6 @@
 import type { IsoDate } from '../../shared/iso-date';
 
-export type Plan = 'free' | 'pro_monthly' | 'pro_annual' | 'founding_lifetime';
+export type Plan = 'free' | 'pro_monthly' | 'pro_annual' | 'lifetime';
 
 /** Derived from Stripe webhooks and stored in D1's `entitlement` table. */
 export interface Entitlement {

@@ -10,7 +10,10 @@ export interface PlanOffer {
   /** The Stripe Price's lookup key, so no price ID lives in code or configuration. */
   readonly lookupKey: string;
   readonly mode: 'subscription' | 'payment';
-  /** US cents, for the pricing page. The Stripe Price is what is actually charged. */
+  /**
+   * In the smallest unit of the site's currency (`billing.currency`: cents for USD), for the
+   * pricing page and stripe:setup. The Stripe Price is what is actually charged.
+   */
   readonly cents: number;
   readonly interval: 'month' | 'year' | null;
   /** Days free before the first charge, for someone who has never subscribed. */
@@ -34,7 +37,7 @@ export type PurchaseVerdict = 'ok' | 'already' | 'sold_out';
 export interface BillingPolicyInterface {
   /** The offer for untrusted input (a form field), or undefined when there is none. */
   offer(plan: string): PlanOffer | undefined;
-  /** The access that a customer's subscriptions and Founding purchase add up to. */
+  /** The access that a customer's subscriptions and lifetime purchase add up to. */
   derive(subscriptions: readonly SubscriptionSnapshot[], lifetime: boolean): Entitlement;
   verdict(
     plan: PaidPlan,
@@ -44,5 +47,9 @@ export interface BillingPolicyInterface {
   ): PurchaseVerdict;
   /** Trial days for this checkout: none for anyone who has subscribed before. */
   trialDays(offer: PlanOffer, everSubscribed: boolean): number;
+  /**
+   * Lifetime purchases still on sale. `Infinity` when the site sets no limit
+   * (`billing.lifetime.seats: null`), so the lifetime plan never sells out.
+   */
   seatsLeft(lifetimeSold: number): number;
 }

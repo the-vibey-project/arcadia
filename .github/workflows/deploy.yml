@@ -53,8 +53,7 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       WRANGLER_SEND_METRICS: 'false'
-      # Feature flags (apps/web/lib/flags.ts): a GitHub variable set to "on" turns one on.
-      FOUNDING_MEMBER: ${{ vars.FOUNDING_MEMBER }}
+      # Build-time settings (apps/web/lib/flags.ts). What is on sale is arcadia.config.ts, not a variable.
       WEB_ANALYTICS_TOKEN: ${{ vars.WEB_ANALYTICS_TOKEN }}
       # IndexNow (scripts/indexnow.ts): any 8-128 letters, digits or dashes, public by design. Unset,
       # no key file is served and nothing is sent.

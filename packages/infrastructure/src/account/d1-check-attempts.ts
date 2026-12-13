@@ -1,4 +1,4 @@
-// A learner's first answer to each check, in D1's `check_attempt` table (migrations/0005).
+// A learner's first answer to each check, in D1's `check_attempt` table (migrations/0001_baseline.sql).
 // One statement per answer: the insert does nothing when an attempt is already stored, and
 // RETURNING says which happened, so a retry writes no row against D1's daily allowance.
 import type { CheckAttemptsInterface } from '@arcadia/application';

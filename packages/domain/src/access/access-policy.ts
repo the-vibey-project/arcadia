@@ -1,5 +1,5 @@
 // Free = the loss-leader sample (chapter 1 of every course, unless book.yaml says
-// otherwise). Everything else needs an active Pro or Founding entitlement.
+// otherwise). Everything else needs an active paid-tier or lifetime entitlement.
 import { onOrAfter, type IsoDate } from '../shared/iso-date';
 import type {
   AccessPolicyInterface,
@@ -14,7 +14,7 @@ export class AccessPolicy implements AccessPolicyInterface {
 
   hasPro(entitlement: Entitlement | null, today: IsoDate): boolean {
     switch (entitlement?.plan) {
-      case 'founding_lifetime':
+      case 'lifetime':
         return true;
       case 'pro_monthly':
       case 'pro_annual':

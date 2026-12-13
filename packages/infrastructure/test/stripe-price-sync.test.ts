@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PLAN_OFFERS, type PlanOffer } from '@arcadia/domain';
+import { planOffer, resolveSiteConfig, type PlanOffer } from '@arcadia/domain';
 import {
   StripePriceSync,
   type PriceCreate,
@@ -45,19 +45,22 @@ const price = (offer: PlanOffer, over: Partial<StripePriceLike> = {}): StripePri
   ...over,
 });
 
-const monthly = PLAN_OFFERS.pro_monthly;
-const lifetime = PLAN_OFFERS.founding_lifetime;
+const BILLING = resolveSiteConfig({ billing: { lifetime: { enabled: true } } }).billing;
+const monthly = planOffer(BILLING, 'pro_monthly');
+const lifetime = planOffer(BILLING, 'lifetime');
+/** The site's currency and tax behaviour (StripeCatalog's): dollars, tax added on top. */
+const USD = { currency: 'usd', taxBehavior: 'exclusive' } as const;
 
 describe('StripePriceSync', () => {
   it('creates a price when none has the lookup key', async () => {
     const stripe = new FakePrices();
-    expect(await new StripePriceSync(stripe).sync(monthly, 'learn_pro')).toBe('created');
+    expect(await new StripePriceSync(stripe, USD).sync(monthly, 'arcadia_pro')).toBe('created');
     expect(stripe.created).toEqual([
       {
-        product: 'learn_pro',
+        product: 'arcadia_pro',
         currency: 'usd',
-        unit_amount: 12000,
-        lookup_key: 'learn_pro_monthly',
+        unit_amount: 1200,
+        lookup_key: 'arcadia_pro_monthly',
         recurring: { interval: 'month' },
         tax_behavior: 'exclusive',
       },
@@ -66,9 +69,9 @@ describe('StripePriceSync', () => {
 
   it('replaces a price that does not add tax on top', async () => {
     const stripe = new FakePrices({
-      learn_pro_monthly: price(monthly, { tax_behavior: 'unspecified' }),
+      arcadia_pro_monthly: price(monthly, { tax_behavior: 'unspecified' }),
     });
-    expect(await new StripePriceSync(stripe).sync(monthly, 'learn_pro')).toBe('replaced');
+    expect(await new StripePriceSync(stripe, USD).sync(monthly, 'arcadia_pro')).toBe('replaced');
     expect(stripe.created[0]).toMatchObject({
       tax_behavior: 'exclusive',
       transfer_lookup_key: true,
@@ -76,63 +79,78 @@ describe('StripePriceSync', () => {
   });
 
   it('keeps a price whose amount and interval match', async () => {
-    const stripe = new FakePrices({ learn_pro_monthly: price(monthly) });
-    expect(await new StripePriceSync(stripe).sync(monthly, 'learn_pro')).toBe('kept');
+    const stripe = new FakePrices({ arcadia_pro_monthly: price(monthly) });
+    expect(await new StripePriceSync(stripe, USD).sync(monthly, 'arcadia_pro')).toBe('kept');
     expect(stripe.calls).toEqual([]);
   });
 
   it('replaces a price whose amount differs, creating before deactivating', async () => {
-    const stripe = new FakePrices({ learn_pro_monthly: price(monthly, { unit_amount: 1200 }) });
-    expect(await new StripePriceSync(stripe).sync(monthly, 'learn_pro')).toBe('replaced');
+    const stripe = new FakePrices({ arcadia_pro_monthly: price(monthly, { unit_amount: 999 }) });
+    expect(await new StripePriceSync(stripe, USD).sync(monthly, 'arcadia_pro')).toBe('replaced');
     expect(stripe.calls).toEqual(['create price_new_1', 'update price_old active=false']);
     expect(stripe.created[0]).toMatchObject({
-      unit_amount: 12000,
-      lookup_key: 'learn_pro_monthly',
+      unit_amount: 1200,
+      lookup_key: 'arcadia_pro_monthly',
       transfer_lookup_key: true,
     });
   });
 
   it('replaces a price whose interval differs', async () => {
     const stripe = new FakePrices({
-      learn_pro_monthly: price(monthly, { recurring: { interval: 'year' } }),
+      arcadia_pro_monthly: price(monthly, { recurring: { interval: 'year' } }),
     });
-    expect(await new StripePriceSync(stripe).sync(monthly, 'learn_pro')).toBe('replaced');
+    expect(await new StripePriceSync(stripe, USD).sync(monthly, 'arcadia_pro')).toBe('replaced');
   });
 
   it('replaces a price in another currency', async () => {
-    const stripe = new FakePrices({ learn_pro_monthly: price(monthly, { currency: 'eur' }) });
-    expect(await new StripePriceSync(stripe).sync(monthly, 'learn_pro')).toBe('replaced');
+    const stripe = new FakePrices({ arcadia_pro_monthly: price(monthly, { currency: 'eur' }) });
+    expect(await new StripePriceSync(stripe, USD).sync(monthly, 'arcadia_pro')).toBe('replaced');
+  });
+
+  it('prices in the site’s currency, with its tax behaviour', async () => {
+    const euros = { currency: 'eur', taxBehavior: 'inclusive' } as const;
+    const stripe = new FakePrices();
+    expect(await new StripePriceSync(stripe, euros).sync(monthly, 'arcadia_pro')).toBe('created');
+    expect(stripe.created[0]).toMatchObject({ currency: 'eur', tax_behavior: 'inclusive' });
+    const kept = new FakePrices({
+      arcadia_pro_monthly: price(monthly, { currency: 'eur', tax_behavior: 'inclusive' }),
+    });
+    expect(await new StripePriceSync(kept, euros).sync(monthly, 'arcadia_pro')).toBe('kept');
+    const dollars = new FakePrices({ arcadia_pro_monthly: price(monthly) });
+    expect(await new StripePriceSync(dollars, euros).sync(monthly, 'arcadia_pro')).toBe('replaced');
   });
 
   it('replaces an inactive price', async () => {
-    const stripe = new FakePrices({ learn_pro_monthly: price(monthly, { active: false }) });
-    expect(await new StripePriceSync(stripe).sync(monthly, 'learn_pro')).toBe('replaced');
+    const stripe = new FakePrices({ arcadia_pro_monthly: price(monthly, { active: false }) });
+    expect(await new StripePriceSync(stripe, USD).sync(monthly, 'arcadia_pro')).toBe('replaced');
     expect(stripe.calls).toEqual(['create price_new_1', 'update price_old active=false']);
   });
 
   it('creates a one-time price without `recurring`', async () => {
     const stripe = new FakePrices();
-    await new StripePriceSync(stripe).sync(lifetime, 'learn_founding_member');
+    await new StripePriceSync(stripe, USD).sync(lifetime, 'arcadia_pro_lifetime');
     expect(stripe.created[0]).toEqual({
-      product: 'learn_founding_member',
+      product: 'arcadia_pro_lifetime',
       currency: 'usd',
-      unit_amount: 480000,
-      lookup_key: 'learn_founding_lifetime',
+      unit_amount: 36000,
+      lookup_key: 'arcadia_pro_lifetime',
       tax_behavior: 'exclusive',
     });
   });
 
   it('keeps a one-time price that matches', async () => {
-    const stripe = new FakePrices({ learn_founding_lifetime: price(lifetime) });
-    expect(await new StripePriceSync(stripe).sync(lifetime, 'learn_founding_member')).toBe('kept');
+    const stripe = new FakePrices({ arcadia_pro_lifetime: price(lifetime) });
+    expect(await new StripePriceSync(stripe, USD).sync(lifetime, 'arcadia_pro_lifetime')).toBe(
+      'kept',
+    );
     expect(stripe.calls).toEqual([]);
   });
 
   it('replaces a one-time price that became recurring', async () => {
     const stripe = new FakePrices({
-      learn_founding_lifetime: price(lifetime, { recurring: { interval: 'month' } }),
+      arcadia_pro_lifetime: price(lifetime, { recurring: { interval: 'month' } }),
     });
-    expect(await new StripePriceSync(stripe).sync(lifetime, 'learn_founding_member')).toBe(
+    expect(await new StripePriceSync(stripe, USD).sync(lifetime, 'arcadia_pro_lifetime')).toBe(
       'replaced',
     );
   });

@@ -4,10 +4,12 @@
 // every tag is prerendered. Canonicals name production in every build: preview is kept out of
 // search by its noindex header, not by its URLs.
 import type { Metadata } from 'next';
-import { PLAN_OFFERS, SearchText } from '@arcadia/domain';
+import { SearchText } from '@arcadia/domain';
 import type { SiteBook, SiteChapter, SiteLesson, SiteSession } from './catalog-types';
 import { SELLER } from './legal';
-import { PRODUCTION_HOST, SITE_NAME, SITE_ORIGIN } from './site';
+import { minorDigits } from './money';
+import { OFFERS, planName } from './plans';
+import { SITE, SITE_NAME, SITE_ORIGIN } from './site';
 import { STATIC_PAGES } from './static-pages';
 
 export { SITE_ORIGIN };
@@ -15,6 +17,12 @@ const PORTFOLIO = 'https://blog.example.com';
 
 /** App screens, private pages, locked lessons and the demo: prerendered, never listed. */
 export const NOINDEX = { robots: { index: false, follow: true } } satisfies Metadata;
+
+/** Structured data's currency: the site's, as ISO 4217 writes it. */
+const CURRENCY = SITE.billing.currency.toUpperCase();
+/** The paid offer courses list: the first subscription on sale (monthly before yearly), if any. */
+const SUBSCRIPTION = OFFERS.filter((offer) => offer.mode === 'subscription').slice(0, 1);
+const MINOR_UNIT = 10 ** minorDigits(SITE.billing);
 
 const courseUrl = (book: SiteBook) => `${SITE_ORIGIN}/courses/${book.slug}`;
 const lessonUrl = (book: SiteBook, chapter: SiteChapter, lesson: SiteLesson) =>
@@ -161,17 +169,17 @@ export function courseJsonLd(book: SiteBook): object[] {
       {
         '@type': 'Offer',
         price: 0,
-        priceCurrency: 'USD',
+        priceCurrency: CURRENCY,
         category: 'Free',
         description: book.allFree ? 'Every lesson' : 'The first chapter',
       },
-      {
+      ...SUBSCRIPTION.map((offer) => ({
         '@type': 'Offer',
-        price: PLAN_OFFERS.pro_monthly.cents / 100,
-        priceCurrency: 'USD',
+        price: offer.cents / MINOR_UNIT,
+        priceCurrency: CURRENCY,
         category: 'Subscription',
-        description: 'Pro, every lesson and course, monthly',
-      },
+        description: `${planName(offer.plan)}, every lesson and course`,
+      })),
     ],
     ...about,
   };

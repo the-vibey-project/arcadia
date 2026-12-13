@@ -26,11 +26,16 @@ import type {
 const LIVE = new Set(['active', 'trialing', 'past_due']);
 
 export class StartCheckout {
+  /**
+   * `policy` decides what is on sale: build it from the site's settings
+   * (`new BillingPolicy({ billing: SITE.billing })`), so checkout sells exactly what the
+   * pricing page shows.
+   */
   constructor(
     private readonly store: BillingStoreInterface,
     private readonly gateway: PaymentGatewayInterface,
     private readonly clock: BillingClockInterface,
-    private readonly policy: BillingPolicyInterface = new BillingPolicy(),
+    private readonly policy: BillingPolicyInterface,
   ) {}
 
   /** `origin` is the site's own origin; Stripe sends the learner back there. */
@@ -38,7 +43,7 @@ export class StartCheckout {
     const offer = this.policy.offer(input.plan);
     if (!offer) return { status: 'unknown_plan' };
     const current = await this.store.entitlement(input.user.id);
-    const sold = offer.plan === 'founding_lifetime' ? await this.store.lifetimeSold() : 0;
+    const sold = offer.plan === 'lifetime' ? await this.store.lifetimeSold() : 0;
     const verdict = this.policy.verdict(offer.plan, current, this.clock.today(), sold);
     if (verdict !== 'ok') return { status: verdict };
 
@@ -111,7 +116,7 @@ export class HandleBillingEvent {
     return 'synced';
   }
 
-  /** A Founding Member pays once; any subscription they still have ends with its period. */
+  /** A lifetime member pays once; any subscription they still have ends with its period. */
   private async endSubscriptions(customerId: string): Promise<void> {
     for (const subscription of await this.gateway.subscriptions(customerId)) {
       if (LIVE.has(subscription.status) && !subscription.cancelAtPeriodEnd) {

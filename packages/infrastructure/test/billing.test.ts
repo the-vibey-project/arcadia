@@ -1,21 +1,23 @@
 import type Stripe from 'stripe';
 import { describe, expect, it } from 'vitest';
-import { instant, isoDate } from '@arcadia/domain';
+import { instant, isoDate, planOffer, resolveSiteConfig } from '@arcadia/domain';
 import type { CheckoutRequest } from '@arcadia/application';
-import { PLAN_OFFERS } from '@arcadia/domain';
 import { D1BillingStore, R2PremiumLessons } from '../src/edge';
 import {
   createStripeClient,
   createWebhookCrypto,
-  INTEGRATION_ID,
+  StripeCatalog,
   StripeEventReader,
-  STRIPE_PRODUCTS,
   StripeGateway,
   WEBHOOK_EVENTS,
   type StripeBillingLike,
   type StripeEventsLike,
 } from '../src/stripe';
 import { SqliteD1 } from './sqlite-d1';
+
+/** The default plans with the lifetime one on sale: products arcadia_pro, arcadia_pro_lifetime. */
+const BILLING = resolveSiteConfig({ billing: { lifetime: { enabled: true } } }).billing;
+const catalog = new StripeCatalog({ siteName: 'Arcadia', billing: BILLING });
 
 const at = instant('2026-12-10T12:00:00.000Z');
 const later = instant('2026-12-11T12:00:00.000Z');
@@ -48,7 +50,7 @@ describe('D1BillingStore', () => {
     expect(await store.entitlement('u1')).toEqual({ plan: 'free', activeThrough: null });
   });
 
-  it('counts Founding passes once per payment, and not once refunded', async () => {
+  it('counts lifetime purchases once per payment, and not once refunded', async () => {
     const store = new D1BillingStore(new SqliteD1());
     expect(await store.hasLifetime('u1')).toBe(false);
     await store.grantLifetime('u1', 'pi_1', at);
@@ -147,7 +149,7 @@ class FakeStripe implements StripeBillingLike {
 const request = (over: Partial<CheckoutRequest>): CheckoutRequest => ({
   customerId: 'cus_1',
   userId: 'u1',
-  offer: PLAN_OFFERS.pro_monthly,
+  offer: planOffer(BILLING, 'pro_monthly'),
   trialDays: 7,
   successUrl: 'https://site.test/account?checkout=success',
   cancelUrl: 'https://site.test/pricing?checkout=cancelled',
@@ -157,7 +159,7 @@ const request = (over: Partial<CheckoutRequest>): CheckoutRequest => ({
 describe('StripeGateway', () => {
   it('creates a customer with the learner’s email, and their name when they have one', async () => {
     const stripe = new FakeStripe();
-    const gateway = new StripeGateway(stripe);
+    const gateway = new StripeGateway(stripe, catalog);
     expect(await gateway.createCustomer({ id: 'u1', email: 'a@example.test', name: 'A' })).toBe(
       'cus_1',
     );
@@ -170,14 +172,14 @@ describe('StripeGateway', () => {
 
   it('opens a subscription Checkout with the trial, finding the price once by lookup key', async () => {
     const stripe = new FakeStripe();
-    const gateway = new StripeGateway(stripe);
+    const gateway = new StripeGateway(stripe, catalog);
     expect(await gateway.checkoutUrl(request({}))).toBe('https://checkout.stripe.test/s');
     await gateway.checkoutUrl(request({ trialDays: 0 }));
     const lookups = stripe.calls.filter((c) => c.method === 'prices.list');
     expect(lookups).toEqual([
       {
         method: 'prices.list',
-        params: { lookup_keys: ['learn_pro_monthly'], active: true, limit: 1 },
+        params: { lookup_keys: ['arcadia_pro_monthly'], active: true, limit: 1 },
       },
     ]);
     const sessions = stripe.calls
@@ -189,38 +191,32 @@ describe('StripeGateway', () => {
       line_items: [{ price: 'price_1', quantity: 1 }],
       success_url: 'https://site.test/account?checkout=success',
       cancel_url: 'https://site.test/pricing?checkout=cancelled',
-      integration_identifier: INTEGRATION_ID,
+      integration_identifier: 'arcadia-checkout',
       mode: 'subscription',
       subscription_data: { trial_period_days: 7 },
     });
     expect(sessions[1]).not.toHaveProperty('subscription_data');
     expect(JSON.stringify(sessions)).not.toContain('payment_method_types');
-    expect(INTEGRATION_ID).toMatch(/-[a-z]{8}$/);
   });
 
   it('turns on Stripe Tax and collects a billing address only when told to', async () => {
     const stripe = new FakeStripe();
-    await new StripeGateway(stripe, { automaticTax: true }).checkoutUrl(request({}));
+    await new StripeGateway(stripe, catalog, { automaticTax: true }).checkoutUrl(request({}));
     expect(stripe.calls.at(-1)?.params).toMatchObject({
       automatic_tax: { enabled: true },
       billing_address_collection: 'required',
       customer_update: { address: 'auto' },
     });
     const off = new FakeStripe();
-    await new StripeGateway(off, { automaticTax: false }).checkoutUrl(request({}));
+    await new StripeGateway(off, catalog, { automaticTax: false }).checkoutUrl(request({}));
     expect(off.calls.at(-1)?.params).not.toHaveProperty('automatic_tax');
     expect(off.calls.at(-1)?.params).not.toHaveProperty('billing_address_collection');
   });
 
-  it('names the Pro and Founding products with the written-courses tax code', () => {
-    expect(STRIPE_PRODUCTS.learn_pro.tax_code).toBe('txcd_20060358');
-    expect(STRIPE_PRODUCTS.learn_founding_member.tax_code).toBe('txcd_20060358');
-  });
-
-  it('sells the Founding pass as a one-time payment', async () => {
+  it('sells the lifetime plan as a one-time payment', async () => {
     const stripe = new FakeStripe();
-    await new StripeGateway(stripe).checkoutUrl(
-      request({ offer: PLAN_OFFERS.founding_lifetime, trialDays: 0 }),
+    await new StripeGateway(stripe, catalog).checkoutUrl(
+      request({ offer: planOffer(BILLING, 'lifetime'), trialDays: 0 }),
     );
     expect(stripe.calls.at(-1)?.params).toMatchObject({ mode: 'payment' });
   });
@@ -228,21 +224,21 @@ describe('StripeGateway', () => {
   it('fails loudly when the price is missing or Stripe returns no URL', async () => {
     const missing = new FakeStripe();
     missing.priceIds = [];
-    await expect(new StripeGateway(missing).checkoutUrl(request({}))).rejects.toThrow(
-      'no active Stripe price has the lookup key learn_pro_monthly',
+    await expect(new StripeGateway(missing, catalog).checkoutUrl(request({}))).rejects.toThrow(
+      'no active Stripe price has the lookup key arcadia_pro_monthly',
     );
     const noUrl = new FakeStripe();
     noUrl.sessionUrl = null;
-    await expect(new StripeGateway(noUrl).checkoutUrl(request({}))).rejects.toThrow(
+    await expect(new StripeGateway(noUrl, catalog).checkoutUrl(request({}))).rejects.toThrow(
       'without a URL',
     );
   });
 
   it('opens the Customer Portal for the customer', async () => {
     const stripe = new FakeStripe();
-    expect(await new StripeGateway(stripe).portalUrl('cus_1', 'https://site.test/account')).toBe(
-      'https://billing.stripe.test/p',
-    );
+    expect(
+      await new StripeGateway(stripe, catalog).portalUrl('cus_1', 'https://site.test/account'),
+    ).toBe('https://billing.stripe.test/p');
     expect(stripe.calls[0]?.params).toEqual({
       customer: 'cus_1',
       return_url: 'https://site.test/account',
@@ -252,11 +248,11 @@ describe('StripeGateway', () => {
   it('reads this site’s subscriptions with their item-level periods', async () => {
     const stripe = new FakeStripe();
     stripe.subs = [
-      subscription('learn_pro_annual', { status: 'trialing', cancel_at_period_end: true }),
+      subscription('arcadia_pro_annual', { status: 'trialing', cancel_at_period_end: true }),
       subscription('someone_elses_price'),
       subscription(null),
     ];
-    expect(await new StripeGateway(stripe).subscriptions('cus_1')).toEqual([
+    expect(await new StripeGateway(stripe, catalog).subscriptions('cus_1')).toEqual([
       {
         id: 'sub_1',
         plan: 'pro_annual',
@@ -271,7 +267,7 @@ describe('StripeGateway', () => {
 
   it('ends a subscription with its period', async () => {
     const stripe = new FakeStripe();
-    await new StripeGateway(stripe).endAtPeriodEnd('sub_9');
+    await new StripeGateway(stripe, catalog).endAtPeriodEnd('sub_9');
     expect(stripe.calls[0]?.params).toEqual({ id: 'sub_9', cancel_at_period_end: true });
   });
 });
@@ -311,7 +307,7 @@ function events(
       sessions: {
         listLineItems: () =>
           Promise.resolve({
-            data: (overrides.lines ?? ['learn_founding_lifetime']).map((k) =>
+            data: (overrides.lines ?? ['arcadia_pro_lifetime']).map((k) =>
               k === null
                 ? { price: null }
                 : typeof k === 'string'
@@ -323,7 +319,7 @@ function events(
     },
   };
   const crypto = createWebhookCrypto();
-  return { reader: new StripeEventReader(stripe, 'whsec_test', crypto), retrieved };
+  return { reader: new StripeEventReader(stripe, catalog, 'whsec_test', crypto), retrieved };
 }
 
 describe('StripeEventReader', () => {
@@ -366,7 +362,7 @@ describe('StripeEventReader', () => {
     expect(await reader.normalize(guest)).toMatchObject({ kind: 'ignored' });
   });
 
-  it('grants the Founding pass only once its payment is in, and only for that price', async () => {
+  it('grants the lifetime plan only once its payment is in, and only for that price', async () => {
     const paid = {
       id: 'cs_1',
       customer: 'cus_1',
@@ -456,7 +452,10 @@ describe('StripeEventReader', () => {
 
 describe('createStripeClient', () => {
   it('builds a fetch-based client and a SubtleCrypto webhook provider', () => {
-    const client = createStripeClient('rk_test_example');
+    const client = createStripeClient('rk_test_example', {
+      name: 'Arcadia',
+      url: 'https://arcadia.example.com',
+    });
     expect(typeof client.checkout.sessions.create).toBe('function');
     expect(typeof createWebhookCrypto().computeHMACSignatureAsync).toBe('function');
   });
@@ -473,15 +472,17 @@ describe('a price replaced by stripe:setup', () => {
   it("keeps a member's plan after their price loses its lookup key", async () => {
     const stripe = new FakeStripe();
     stripe.subs = [
-      subscription(null, { id: 'sub_m' }, moved('learn_pro', 'month')),
-      subscription(null, { id: 'sub_y' }, moved('learn_pro', 'year')),
+      subscription(null, { id: 'sub_m' }, moved('arcadia_pro', 'month')),
+      subscription(null, { id: 'sub_y' }, moved('arcadia_pro', 'year')),
       subscription(null, { id: 'sub_x' }, moved('prod_other', 'month')),
     ];
-    const plans = (await new StripeGateway(stripe).subscriptions('cus_1')).map((s) => s.plan);
+    const plans = (await new StripeGateway(stripe, catalog).subscriptions('cus_1')).map(
+      (s) => s.plan,
+    );
     expect(plans).toEqual(['pro_monthly', 'pro_annual']);
   });
 
-  it('grants the Founding pass bought on a replaced price', async () => {
+  it('grants the lifetime plan bought on a replaced price', async () => {
     const paid = {
       id: 'cs_1',
       customer: 'cus_1',
@@ -490,7 +491,7 @@ describe('a price replaced by stripe:setup', () => {
       payment_intent: { id: 'pi_1' },
     };
     const { reader } = events({
-      lines: [{ lookup_key: null, product: 'learn_founding_member', recurring: null }],
+      lines: [{ lookup_key: null, product: 'arcadia_pro_lifetime', recurring: null }],
     });
     expect(await reader.normalize(event('checkout.session.completed', paid))).toMatchObject({
       kind: 'lifetime_paid',

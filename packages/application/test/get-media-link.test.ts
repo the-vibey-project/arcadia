@@ -39,7 +39,7 @@ describe('GetMediaLink', () => {
   });
 
   it('keeps Pro chapters for Pro, and knows nothing of unpublished ones', async () => {
-    const pro = { plan: 'founding_lifetime' as const, activeThrough: null };
+    const pro = { plan: 'lifetime' as const, activeThrough: null };
     expect(await media.run({ lessonId: 'b/c5/l', entitlement: null })).toEqual({
       status: 'forbidden',
     });

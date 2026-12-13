@@ -23,6 +23,12 @@ describe('DailyEmailPolicy', () => {
     expect(150 + 40 + DAILY_EMAIL_CAP).toBeLessThanOrEqual(300);
   });
 
+  it("keeps to the site's own daily cap", () => {
+    const small = new DailyEmailPolicy(3);
+    expect(small.pick([learner('a'), learner('b')], 2).map((c) => c.userId)).toHaveLength(1);
+    expect(small.pick([learner('a')], 3)).toEqual([]);
+  });
+
   it('sends from 08:00 to 10:59 local time', () => {
     expect([7, 8, 10, 11].map((h) => policy.inWindow(h))).toEqual([false, true, true, false]);
   });

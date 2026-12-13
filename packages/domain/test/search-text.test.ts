@@ -64,6 +64,14 @@ describe('SearchText.robots', () => {
     expect(r.endsWith('Sitemap: https://learn.example/sitemap.xml\n')).toBe(true);
   });
 });
+describe('SearchText.robots without the training block', () => {
+  it('lets every crawler read the site, still keeping /api/ out', () => {
+    const open = new SearchText({ blockTraining: false }).robots('https://learn.example');
+    expect(open.startsWith('User-agent: *\nDisallow: /api/\n')).toBe(true);
+    expect(open).not.toContain(TRAINING_CRAWLERS[0] ?? 'GPTBot');
+    expect(open).toContain('Sitemap: https://learn.example/sitemap.xml');
+  });
+});
 
 describe('SearchText.sitemap', () => {
   it('writes escaped URLs with optional lastmod', () => {

@@ -2,7 +2,6 @@
 # test assignments and grading. It is off the home page and course lists (listed: false); its
 # pages still build and are reachable by URL. Claude wrote it; it quotes no other book.
 title: Learning to Learn (demo)
-wing: bridge
 listed: false
 rights:
   text: full

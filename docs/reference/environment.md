@@ -15,25 +15,25 @@ Public, committed, set per environment. Environments do not inherit vars: produc
 level, preview is `env.preview`. After editing `wrangler.jsonc`, run `npx wrangler types` in
 `apps/web`.
 
-| Name                    | Local (`.dev.vars`)     | Preview                 | Production         | What it does                                                                                                                                                                            |
-| ----------------------- | ----------------------- | ----------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SITE_ENV`              | `development`           | `preview`               | `production`       | Which site this is. `development` prints magic links in the terminal instead of emailing them; never set it in production. Off production, every response gets `x-robots-tag: noindex`. |
-| `AUTH_URL`              | `http://localhost:8787` | the preview address     | the site's address | Better Auth's base URL, and the origin the daily email links to.                                                                                                                        |
-| `EMAIL_FROM`            | not needed              | set                     | set                | The sender of every email. Its domain must be authenticated in Brevo.                                                                                                                   |
-| `TURNSTILE_SITE_KEY`    | optional                | set                     | set                | The contact form's Turnstile widget (public). Empty keeps the form closed.                                                                                                              |
-| `STRIPE_TAX`            | not needed              | `on`                    | `on`               | `on` turns on Stripe Tax at Checkout. Set it only once that mode's Tax settings have the head office address and a registration showing as Collecting.                                  |
-| `R2_BUCKET`             | not needed              | `arcadia-premium-preview` | `arcadia-premium`    | The private bucket's name, for the ten-minute audio links.                                                                                                                              |
-| `ADMIN_NOTIFY_EMAIL`    | not needed              | set                     | set                | Where the usage alarms go. Counts only, never a learner.                                                                                                                                |
-| `PAID_ACCESS_ALLOWLIST` | not needed              | set                     | none               | Preview only: the accounts that may pay and open paid content (`google:<email>`, `email:<email>`, `github:<numeric id>`). Everyone else has no entitlement.                             |
-| `COMP_PRO_ACCOUNTS`     | not needed              | none                    | set                | Production only: the site owner's sign-ins, in the same format, get lifetime Pro with no Stripe row.                                                                                    |
+| Name                    | Local (`.dev.vars`)     | Preview                   | Production         | What it does                                                                                                                                                                            |
+| ----------------------- | ----------------------- | ------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_ENV`              | `development`           | `preview`                 | `production`       | Which site this is. `development` prints magic links in the terminal instead of emailing them; never set it in production. Off production, every response gets `x-robots-tag: noindex`. |
+| `AUTH_URL`              | `http://localhost:8787` | the preview address       | the site's address | Better Auth's base URL, and the origin the daily email links to.                                                                                                                        |
+| `EMAIL_FROM`            | not needed              | set                       | set                | The sender of every email. Its domain must be authenticated in Brevo.                                                                                                                   |
+| `TURNSTILE_SITE_KEY`    | optional                | set                       | set                | The contact form's Turnstile widget (public). Empty keeps the form closed.                                                                                                              |
+| `STRIPE_TAX`            | not needed              | `on`                      | `on`               | `on` turns on Stripe Tax at Checkout. Set it only once that mode's Tax settings have the head office address and a registration showing as Collecting.                                  |
+| `R2_BUCKET`             | not needed              | `arcadia-premium-preview` | `arcadia-premium`  | The private bucket's name, for the ten-minute audio links.                                                                                                                              |
+| `ADMIN_NOTIFY_EMAIL`    | not needed              | set                       | set                | Where the usage alarms go. Counts only, never a learner.                                                                                                                                |
+| `PAID_ACCESS_ALLOWLIST` | not needed              | set                       | none               | Preview only: the accounts that may pay and open paid content (`google:<email>`, `email:<email>`, `github:<numeric id>`). Everyone else has no entitlement.                             |
+| `COMP_PRO_ACCOUNTS`     | not needed              | none                      | set                | Production only: the site owner's sign-ins, in the same format, get lifetime Pro with no Stripe row.                                                                                    |
 
 ## Worker bindings (`apps/web/wrangler.jsonc`)
 
-| Name      | What it is                                                                                      |
-| --------- | ----------------------------------------------------------------------------------------------- |
+| Name      | What it is                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------- |
 | `DB`      | The D1 database: `learn` in production, `arcadia-preview` on preview, a local SQLite copy in dev. |
-| `PREMIUM` | The private R2 bucket: premium lessons, answer keys, banks, quizzes and audio.                  |
-| `ASSETS`  | The static build output (`dist/client`). Nothing premium is ever written there.                 |
+| `PREMIUM` | The private R2 bucket: premium lessons, answer keys, banks, quizzes and audio.                    |
+| `ASSETS`  | The static build output (`dist/client`). Nothing premium is ever written there.                   |
 
 ## Worker secrets
 
@@ -65,7 +65,6 @@ do not exist while pages prerender.
 | Name                  | Set by                                   | What it does                                                                                                                            |
 | --------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `CLOUDFLARE_ENV`      | `vinext-cloudflare deploy --env preview` | `preview` builds the preview site (`__PREVIEW_BUILD__`).                                                                                |
-| `FOUNDING_MEMBER`     | GitHub variable                          | `on` shows the Founding Member pass on `/pricing` and lets checkout sell it. Off unless set.                                            |
 | `WEB_ANALYTICS_TOKEN` | GitHub variable                          | Cloudflare Web Analytics on production builds only; a preview build never counts visits.                                                |
 | `INDEXNOW_KEY`        | GitHub variable                          | The content build writes the key file; after a production deploy, changed URLs are sent to IndexNow. A bad key warns and sends nothing. |
 | `LEARN_SHOW_DRAFTS`   | your shell, `1`                          | Local previews only: the content build includes unreviewed practice. Never in CI.                                                       |
@@ -84,9 +83,9 @@ The build flags above that say "GitHub variable" are repository variables (`gh v
 
 ## Scripts and the `learn` CLI
 
-| Name                                        | Read by                                | What it does                                                                                                                                                                                 |
-| ------------------------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BREVO_API_KEY`                             | `npm run email:samples`                | Sends the five sample emails. Never printed.                                                                                                                                                 |
-| `STRIPE_SETUP_KEY`                          | `npm run stripe:setup`                 | A key with Products and Prices write access; else `STRIPE_RESTRICTED_KEY` from `.dev.vars`. Live keys need `--live`.                                                                         |
-| `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` | `arcadia enrich`, `slides`, `coursework` | Used only with `--via api`. The default (Claude Code, `claude -p`) removes both from its environment so Claude Code uses its own login.                                                      |
-| `ARCADIA_ROOT_<NAME>`                         | the `learn` CLI                        | Where a catalog root lives on this machine, instead of `content/sources/roots.local.yaml`. `ARCADIA_ROOT_PRIVATE_DRIVE` is the `private-drive` root. Absolute paths never go in committed files. |
+| Name                                        | Read by                                  | What it does                                                                                                                                                                                     |
+| ------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `BREVO_API_KEY`                             | `npm run email:samples`                  | Sends the five sample emails. Never printed.                                                                                                                                                     |
+| `STRIPE_SETUP_KEY`                          | `npm run stripe:setup`                   | A key with Products and Prices write access; else `STRIPE_RESTRICTED_KEY` from `.dev.vars`. Live keys need `--live`.                                                                             |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` | `arcadia enrich`, `slides`, `coursework` | Used only with `--via api`. The default (Claude Code, `claude -p`) removes both from its environment so Claude Code uses its own login.                                                          |
+| `ARCADIA_ROOT_<NAME>`                       | the `learn` CLI                          | Where a catalog root lives on this machine, instead of `content/sources/roots.local.yaml`. `ARCADIA_ROOT_PRIVATE_DRIVE` is the `private-drive` root. Absolute paths never go in committed files. |

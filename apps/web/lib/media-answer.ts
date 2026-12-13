@@ -6,6 +6,7 @@ import { env } from 'cloudflare:workers';
 import { GetMediaLink, type MediaLinkRequest } from '@arcadia/application';
 import { R2BindingMedia, R2Presigner, SystemClock } from '@arcadia/infrastructure/edge';
 import { mediaIndex } from './media';
+import { privateBucket } from './private-files';
 
 interface SigningKeys {
   readonly R2_ACCOUNT_ID?: string;
@@ -54,5 +55,8 @@ export async function mediaAnswer(request: Request, ask: MediaLinkRequest): Prom
   }
   const decision = media.authorize(ask);
   if (decision.status !== 'ok') return emptyResponse(decision.status === 'forbidden' ? 403 : 404);
-  return new R2BindingMedia(env.PREMIUM).response(decision.entry.key, request);
+  // Audio is an R2 feature: a site that keeps its private files in the Worker has none.
+  const bucket = privateBucket();
+  if (bucket === undefined) return emptyResponse(404);
+  return new R2BindingMedia(bucket).response(decision.entry.key, request);
 }

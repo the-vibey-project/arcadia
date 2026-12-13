@@ -4,7 +4,6 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { PLAN_OFFERS } from '@arcadia/domain';
 import type { SiteBook, SiteChapter, SiteLesson } from '../lib/catalog-types';
 import {
   NOINDEX,
@@ -48,7 +47,7 @@ const own: SiteBook = {
   slug: 'own',
   title: 'Own Book',
   generatedOn: '2026-12-10',
-  wing: 'faith_culture',
+  category: 'general',
   listed: true,
   assignments: [],
   textRights: 'full',
@@ -226,7 +225,13 @@ describe('structured data', () => {
       },
       offers: [
         { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' },
-        { '@type': 'Offer', price: PLAN_OFFERS.pro_monthly.cents / 100, priceCurrency: 'USD' },
+        {
+          '@type': 'Offer',
+          price: 12,
+          priceCurrency: 'USD',
+          category: 'Subscription',
+          description: 'Pro monthly, every lesson and course',
+        },
       ],
       about: { '@type': 'Book', isbn: '979-8274310628', sameAs: 'https://shop.example.com/book' },
     });

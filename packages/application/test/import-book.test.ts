@@ -53,10 +53,7 @@ describe('ImportBook', () => {
       totalWords: 1000,
       audioChapters: 0,
       unmatchedTracks: [],
-      chaptersWithoutAudio: [
-        'second-book/who-is-yeshua',
-        'second-book/the-prophets',
-      ],
+      chaptersWithoutAudio: ['second-book/who-is-yeshua', 'second-book/the-prophets'],
     });
     const [manifest] = writer.written;
     expect(manifest).toMatchObject({

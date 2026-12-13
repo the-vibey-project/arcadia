@@ -60,6 +60,16 @@ describe('RightsPolicy', () => {
     ).toBe('full');
   });
 
+  it("takes the site's own excerpt share and audio sample length", () => {
+    const generous = new RightsPolicy(undefined, { excerptFraction: 0.2, audioSampleSeconds: 60 });
+    const total = lessons.reduce((sum, l) => sum + l.words, 0);
+    const text = generous.decide({ text: 'excerpt', audio: 'excerpt' }, lessons, today);
+    const used = text.lessons.reduce((sum, l) => sum + l.textWords, 0);
+    expect(used).toBeLessThanOrEqual(Math.floor(total * 0.2));
+    expect(used).toBeGreaterThan(Math.floor(total * 0.1));
+    expect(text.lessons.map((l) => l.audioSeconds)).toEqual([60, 0, 0]);
+  });
+
   it('handles a book with no lessons', () => {
     expect(new EvenSpreadExcerpts().allocate([], 100)).toEqual([]);
     expect(policy.decide({ text: 'excerpt', audio: 'none' }, [], today).lessons).toEqual([]);
@@ -91,7 +101,7 @@ describe('AccessPolicy', () => {
     expect(access.hasPro(monthly, today)).toBe(true);
     expect(access.hasPro(monthly, isoDate('2027-01-16'))).toBe(false);
     expect(access.hasPro({ plan: 'pro_annual', activeThrough: null }, today)).toBe(false);
-    expect(access.hasPro({ plan: 'founding_lifetime', activeThrough: null }, today)).toBe(true);
+    expect(access.hasPro({ plan: 'lifetime', activeThrough: null }, today)).toBe(true);
     expect(access.hasPro({ plan: 'free', activeThrough: null }, today)).toBe(false);
     expect(access.hasPro(null, today)).toBe(false);
   });
@@ -100,8 +110,6 @@ describe('AccessPolicy', () => {
     const locked = { chapterIndex: 2 };
     expect(access.canRead({ chapterIndex: 0 }, null, today)).toBe(true);
     expect(access.canRead(locked, null, today)).toBe(false);
-    expect(access.canRead(locked, { plan: 'founding_lifetime', activeThrough: null }, today)).toBe(
-      true,
-    );
+    expect(access.canRead(locked, { plan: 'lifetime', activeThrough: null }, today)).toBe(true);
   });
 });

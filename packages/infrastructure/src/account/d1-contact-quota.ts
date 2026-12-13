@@ -1,4 +1,4 @@
-// The contact form's daily count, in D1's `contact_day` table (migrations/0006). One statement
+// The contact form's daily count, in D1's `contact_day` table (migrations/0001_baseline.sql). One statement
 // per message, atomic under concurrent requests: the first message of a day inserts the row,
 // later ones raise it only while it is under the limit, and RETURNING says which happened.
 import type { ContactQuotaInterface } from '@arcadia/application';

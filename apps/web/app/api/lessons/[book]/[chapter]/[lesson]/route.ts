@@ -2,11 +2,11 @@
 // locked; for a signed-in learner it asks here, and opens the lesson when this answers 200.
 // The body streams from the private R2 bucket untouched, so the request spends its CPU on
 // the session and entitlement reads only. 401: sign in. 402: Pro opens it.
-import { env } from 'cloudflare:workers';
 import { ReadPremiumLesson } from '@arcadia/application';
 import { R2PremiumLessons } from '@arcadia/infrastructure/edge';
 import { currentUser } from '../../../../../../lib/auth';
 import { accessStore, clock } from '../../../../../../lib/billing';
+import { privateFiles } from '../../../../../../lib/private-files';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,7 +20,7 @@ export async function GET(
   const user = await currentUser(request);
   const result = await new ReadPremiumLesson(
     accessStore(),
-    new R2PremiumLessons(env.PREMIUM),
+    new R2PremiumLessons(privateFiles()),
     clock,
   ).run({ lessonId: `${book}/${chapter}/${lesson}`, userId: user?.id ?? null });
   switch (result.status) {

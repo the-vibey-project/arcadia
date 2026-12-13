@@ -10,6 +10,7 @@ import { RationedSignInLink, SendSignInLink, SignInLinkLimitError } from '@arcad
 import { D1SignInLinkQuota, SystemClock } from '@arcadia/infrastructure/edge';
 import { authPlugins, authSchemaOptions } from './auth-options';
 import { configuredProviders, emailSender } from './sign-in-config';
+import { EMAIL_BUDGET, emailKit } from './email-brand';
 
 export type { SocialProvider } from './sign-in-config';
 
@@ -23,10 +24,11 @@ function createAuth() {
   const sender = emailSender();
   const links = sender
     ? new RationedSignInLink(
-        new SendSignInLink(sender),
+        new SendSignInLink(sender, emailKit),
         new D1SignInLinkQuota(env.DB),
         new SystemClock(),
         sha256,
+        EMAIL_BUDGET.signInLinksPerDay,
       )
     : null;
   const providers = configuredProviders();

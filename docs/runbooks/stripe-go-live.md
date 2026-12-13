@@ -33,8 +33,8 @@ npx wrangler secret put STRIPE_RESTRICTED_KEY      # the rk_live_ key
 ## 2. Products and prices
 
 `npm run stripe:setup` creates the products and the prices the site finds by lookup key
-(`learn_pro_monthly`, `learn_pro_annual`, `learn_founding_lifetime`), tax code and tax behaviour
-included. It needs Products and Prices write access, so use a separate key you delete afterwards:
+(`<prefix>_monthly`, `<prefix>_annual`, `<prefix>_lifetime`, from `billing` in
+`arcadia.config.ts`), for the plans on sale, tax code and tax behaviour included. It needs Products and Prices write access, so use a separate key you delete afterwards:
 
 ```bash
 npm run stripe:setup -w @arcadia/web -- --live   # with STRIPE_SETUP_KEY exported
@@ -88,9 +88,10 @@ says tax is added.
 4. Open the Customer Portal from `/account`, cancel, and check access lasts until the period ends.
 5. Refund the payment in Stripe. A refund alone does not end a subscription: cancel it in Stripe
    too (cancel immediately), then check `/account` no longer shows Pro. A full refund of a
-   Founding Member pass ends that pass by itself.
+   lifetime plan ends that plan by itself.
 
-## Optional: the Founding Member pass
+## Optional: the lifetime plan
 
-Off until the `FOUNDING_MEMBER` GitHub variable is `on` (`gh variable set FOUNDING_MEMBER --body
-on`), then release. Seats sold are counted from `founding_pass`.
+Off until `billing.lifetime.enabled` is `true` in `arcadia.config.ts`; then rerun
+`npm run stripe:setup` and release. With `seats` set, seats sold are counted from
+`lifetime_purchase`; with `seats: null` it never sells out.

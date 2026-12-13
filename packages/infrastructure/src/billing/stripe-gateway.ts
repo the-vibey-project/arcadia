@@ -1,5 +1,6 @@
-// Stripe behind PaymentGatewayInterface. Prices are found by lookup key (learn_pro_monthly,
-// ...), so the same code runs against the sandbox and live mode with no price IDs anywhere.
+// Stripe behind PaymentGatewayInterface. Prices are found by lookup key (`<prefix>_monthly`,
+// ..., from the site's settings), so the same code runs against the sandbox and live mode with
+// no price IDs anywhere.
 // A subscriber's plan is read from the price's product and interval: a price that stripe:setup
 // replaced has lost its lookup key, but its members still hold that plan.
 // Checkout never names payment methods: Stripe picks them from the Dashboard settings.
@@ -13,10 +14,7 @@ import type {
   PaymentGatewayInterface,
 } from '@arcadia/application';
 import { isoDate, type IsoDate, type SubscriptionPlan } from '@arcadia/domain';
-import { planOfPrice } from './stripe-plans';
-
-/** Tags this site's sessions in the Dashboard, so checkout flows can be compared. */
-export const INTEGRATION_ID = 'arcadia-checkout-qpvhrmzw';
+import type { StripeCatalogInterface } from './interfaces/stripe-plans.interface';
 
 /** The slice of the Stripe client this adapter calls, so tests can pass a double. */
 export interface StripeBillingLike {
@@ -56,6 +54,7 @@ export class StripeGateway implements PaymentGatewayInterface {
    */
   constructor(
     private readonly stripe: StripeBillingLike,
+    private readonly catalog: StripeCatalogInterface,
     private readonly options: { readonly automaticTax?: boolean } = {},
   ) {}
 
@@ -77,7 +76,7 @@ export class StripeGateway implements PaymentGatewayInterface {
       line_items: [{ price, quantity: 1 }],
       success_url: request.successUrl,
       cancel_url: request.cancelUrl,
-      integration_identifier: INTEGRATION_ID,
+      integration_identifier: this.catalog.integrationId,
       ...(this.options.automaticTax
         ? {
             automatic_tax: { enabled: true },
@@ -118,7 +117,7 @@ export class StripeGateway implements PaymentGatewayInterface {
     return data.flatMap((subscription) => {
       for (const item of subscription.items.data) {
         // By product and interval: a replaced price keeps them, not its lookup key.
-        const plan = planOfPrice(item.price);
+        const plan = this.catalog.planOfPrice(item.price);
         if (plan === 'pro_monthly' || plan === 'pro_annual') {
           return [snapshot(subscription, item, plan)];
         }

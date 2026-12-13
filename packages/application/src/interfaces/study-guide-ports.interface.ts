@@ -1,4 +1,9 @@
-import type { BookRights, CourseChapterRef, GroupSession, GuideSessionSource } from '@arcadia/domain';
+import type {
+  BookRights,
+  CourseChapterRef,
+  GroupSession,
+  GuideSessionSource,
+} from '@arcadia/domain';
 
 /** Reads a discussion guide from a staged manuscript file into its sessions. */
 export interface StudyGuideReaderInterface {

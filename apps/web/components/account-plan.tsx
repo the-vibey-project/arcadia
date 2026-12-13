@@ -4,10 +4,13 @@
 // because the plan changes when Stripe's webhook arrives, not when the browser does.
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import type { Plan } from '@arcadia/domain';
+import { planName } from '../lib/plans';
+import { SITE } from '../lib/site';
 import { openSignIn, useAccount } from './account';
 
 interface PlanView {
-  readonly plan: 'free' | 'pro_monthly' | 'pro_annual' | 'founding_lifetime';
+  readonly plan: Plan;
   readonly activeThrough: string | null;
   readonly pro: boolean;
   readonly billing: boolean;
@@ -15,11 +18,14 @@ interface PlanView {
   readonly complimentary?: boolean;
 }
 
-const NAMES: Record<PlanView['plan'], string> = {
+const TIER = SITE.billing.tierName;
+
+/** The plan's name from the site's settings: "Free", "Pro monthly", "Pro yearly", "Lifetime". */
+const NAMES: Record<Plan, string> = {
   free: 'Free',
-  pro_monthly: 'Pro, monthly',
-  pro_annual: 'Pro, yearly',
-  founding_lifetime: 'Founding Member',
+  pro_monthly: planName('pro_monthly'),
+  pro_annual: planName('pro_annual'),
+  lifetime: planName('lifetime'),
 };
 
 const longDate = (day: string) =>
@@ -28,14 +34,15 @@ const longDate = (day: string) =>
     dateStyle: 'long',
   });
 
-const nameOf = (view: PlanView) => (view.complimentary ? 'Pro, complimentary' : NAMES[view.plan]);
+const nameOf = (view: PlanView) =>
+  view.complimentary ? `${TIER}, complimentary` : NAMES[view.plan];
 
 function describe(view: PlanView): string {
-  if (view.complimentary) return 'Every lesson in both wings, on the house.';
-  if (view.plan === 'founding_lifetime') return 'Every lesson in both wings, for good. Thank you.';
+  if (view.complimentary) return 'Every lesson, on the house.';
+  if (view.plan === 'lifetime') return 'Every lesson, for good. Thank you.';
   if (view.activeThrough === null) return 'The first chapter of every course is free.';
   const day = longDate(view.activeThrough);
-  return view.pro ? `Every lesson is open through ${day}.` : `Your Pro access ended on ${day}.`;
+  return view.pro ? `Every lesson is open through ${day}.` : `Your ${TIER} access ended on ${day}.`;
 }
 
 export function AccountPlan() {

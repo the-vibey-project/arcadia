@@ -1,4 +1,4 @@
-// When each kind of notice to the site owner last went out (migrations/0011, `notice_log`).
+// When each kind of notice to the site owner last went out (`notice_log`, migrations/0001_baseline.sql).
 import type { NoticeLogInterface } from '@arcadia/application';
 import { instant, type Instant } from '@arcadia/domain';
 import type { D1Like } from '../account/d1-progress-store';

@@ -65,11 +65,11 @@ answered by the Worker with the prerendered 404 (`lib/missing-page.ts`), without
 
 ## Payments
 
-| Route                   | Methods | Who             | Cache      | What it does                                                                                                           |
-| ----------------------- | ------- | --------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `/api/billing/checkout` | POST    | signed in       | not cached | Starts Stripe Checkout for a plan. Refuses learners who already have Pro, and the Founding plan while its flag is off. |
-| `/api/billing/portal`   | POST    | signed in       | not cached | Opens the Stripe Customer Portal.                                                                                      |
-| `/api/stripe/webhook`   | POST    | Stripe (signed) | not cached | The only place access changes: re-reads the customer from Stripe and rewrites D1's `entitlement`.                      |
+| Route                   | Methods | Who             | Cache      | What it does                                                                                                                                   |
+| ----------------------- | ------- | --------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/billing/checkout` | POST    | signed in       | not cached | Starts Stripe Checkout for a plan. Refuses learners who already have the paid tier, and any plan the site's `billing` settings leave off sale. |
+| `/api/billing/portal`   | POST    | signed in       | not cached | Opens the Stripe Customer Portal.                                                                                                              |
+| `/api/stripe/webhook`   | POST    | Stripe (signed) | not cached | The only place access changes: re-reads the customer from Stripe and rewrites D1's `entitlement`.                                              |
 
 ## Site
 

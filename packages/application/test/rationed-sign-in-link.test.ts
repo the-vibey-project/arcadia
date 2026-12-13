@@ -56,6 +56,15 @@ describe('RationedSignInLink', () => {
     ]);
   });
 
+  it("rations the whole site to its share of the site's email budget", async () => {
+    const quota = new Quota();
+    await new RationedSignInLink(new Sender(), quota, clock, hash, 7).run({
+      email: 'a@example.com',
+      url: 'https://x/link',
+    });
+    expect(quota.calls[0]?.keys[0]).toEqual({ key: 'all', limit: 7 });
+  });
+
   it('leaves the network out when the request has none', async () => {
     const quota = new Quota();
     await new RationedSignInLink(new Sender(), quota, clock, hash).run({

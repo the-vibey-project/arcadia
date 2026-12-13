@@ -1,4 +1,4 @@
-// Weekly challenge and final assessment attempts in D1's `assessment_attempt` (migration 0013).
+// Weekly challenge and final assessment attempts in D1's `assessment_attempt` (migrations/0001_baseline.sql).
 // A challenge is stored once a week (INSERT … DO NOTHING); a final or quiz attempt is recorded
 // only when the last one is at least a day old, checked and written in the same statement, so two tabs
 // submitting at once cannot both count.

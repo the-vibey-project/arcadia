@@ -12,6 +12,7 @@ import { accessStore, clock } from '../../../../lib/billing';
 import { findLesson } from '../../../../lib/catalog';
 import { earnQuietly } from '../../../../lib/habit';
 import { checkAnswerFrom } from '../../../../lib/practice-answer';
+import { privateFiles } from '../../../../lib/private-files';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,7 +32,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const user = await currentUser(request);
   const result = await new GradeCheck(
-    new R2PracticeKeys(env.PREMIUM),
+    new R2PracticeKeys(privateFiles()),
     new D1CheckAttempts(env.DB),
     accessStore(),
     clock,

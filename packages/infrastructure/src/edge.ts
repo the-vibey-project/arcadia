@@ -30,3 +30,5 @@ export * from './assessment/d1-course-record';
 export * from './assessment/d1-certificates';
 export * from './assessment/r2-banks';
 export * from './podcast/d1-podcast-versions';
+export * from './content/bundled-objects';
+export type * from './content/interfaces/bundled-objects.interface';

@@ -2,7 +2,7 @@
 // owner's own Google, email-link and GitHub sign-ins). Like AdmittedBillingStore it changes
 // only the one read every paid check goes through; nothing is stored and Stripe never hears of
 // it, so removing an entry from the list takes the access away at once. Checkout then answers
-// "already" (BillingPolicy refuses to sell to a lifetime plan), so a listed account is never
+// "already" (BillingPolicy sells nothing more to a lifetime member), so a listed account is never
 // charged.
 import type { Entitlement, Instant, PaidAccessListInterface } from '@arcadia/domain';
 import type {
@@ -11,7 +11,7 @@ import type {
 } from './interfaces/billing-ports.interface';
 
 export const COMPLIMENTARY: Entitlement = {
-  plan: 'founding_lifetime',
+  plan: 'lifetime',
   activeThrough: null,
   complimentary: true,
 };

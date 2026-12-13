@@ -14,7 +14,8 @@ import {
 } from '@arcadia/domain';
 import type { EmailMessage, EmailSenderInterface } from './interfaces/account-ports.interface';
 import type { NoticeLogInterface, UsageMeterInterface } from './interfaces/notice-ports.interface';
-import { ADAM_ONLY, EmailKit } from './email/email-kit';
+import { EmailKit, OWNER_ONLY } from './email/email-kit';
+import type { EmailKitInterface } from './email/interfaces/email-kit.interface';
 
 export const USAGE_WEEKLY = 'usage:weekly';
 const kindOf = (meter: Meter) => `usage:${meter}`;
@@ -33,9 +34,8 @@ const amount = (meter: Meter, n: number) =>
 const percent = (meter: Meter, used: number) => Math.floor((used / METERS[meter].limit) * 100);
 const share = (meter: Meter, used: number) =>
   `${amount(meter, used)} of ${amount(meter, METERS[meter].limit)} (${String(percent(meter, used))}%)`;
-const kit = new EmailKit();
 /** One meter's bar in the email design system. */
-const bar = (meter: Meter, used: number, label: string) =>
+const bar = (kit: EmailKitInterface, meter: Meter, used: number, label: string) =>
   kit.meter({
     label,
     used: amount(meter, used),
@@ -52,6 +52,8 @@ export class CheckUsage {
     private readonly config: { readonly to: string },
     private readonly logError: (message: string, error: unknown) => void,
     private readonly policy = new UsagePolicy(),
+    /** The email design system, in the site's brand. */
+    private readonly kit: EmailKitInterface = new EmailKit(),
   ) {}
 
   async run(): Promise<UsageAlarmOutcome> {
@@ -89,11 +91,13 @@ export class CheckUsage {
     ];
     const subject = `Free-plan usage, week to ${last}: ${reached ? 'a limit was reached' : 'still $0'}`;
     const body = [
-      kit.eyebrow(`Week to ${last}`),
-      kit.heading(reached ? 'A limit was reached.' : 'Still $0.'),
-      kit.paragraph('Each bar is that meter’s busiest day of the week; storage is its largest.'),
-      ...(Object.keys(METERS) as Meter[]).map((m) => bar(m, top[m], METERS[m].label)),
-      ...lines.slice(-2).map((line) => kit.paragraph(line)),
+      this.kit.eyebrow(`Week to ${last}`),
+      this.kit.heading(reached ? 'A limit was reached.' : 'Still $0.'),
+      this.kit.paragraph(
+        'Each bar is that meter’s busiest day of the week; storage is its largest.',
+      ),
+      ...(Object.keys(METERS) as Meter[]).map((m) => bar(this.kit, m, top[m], METERS[m].label)),
+      ...lines.slice(-2).map((line) => this.kit.paragraph(line)),
     ];
     if (!(await this.send(this.message(subject, lines, body), 'the weekly usage report')))
       return 'failed';
@@ -115,10 +119,10 @@ export class CheckUsage {
       'Preview and production share this allowance. This note comes at most once a day per meter and names no learner.',
     ];
     const body = [
-      kit.eyebrow('Usage alarm'),
-      kit.heading(`${label} at ${String(over.percent)}%.`),
-      bar(over.meter, over.used, `${label}${per === 'day' ? ' today' : ''}`),
-      ...lines.slice(1).map((line) => kit.paragraph(line)),
+      this.kit.eyebrow('Usage alarm'),
+      this.kit.heading(`${label} at ${String(over.percent)}%.`),
+      bar(this.kit, over.meter, over.used, `${label}${per === 'day' ? ' today' : ''}`),
+      ...lines.slice(1).map((line) => this.kit.paragraph(line)),
     ];
     return this.message(`${label} at ${String(over.percent)}% of the free limit`, lines, body);
   }
@@ -128,12 +132,12 @@ export class CheckUsage {
       to: this.config.to,
       subject,
       text: lines.join('\n\n'),
-      html: kit.page({
+      html: this.kit.page({
         title: subject,
         preheader: lines.join(' '),
         kicker: 'Usage',
         body: body.join('\n'),
-        footer: kit.footer([ADAM_ONLY]),
+        footer: this.kit.footer([OWNER_ONLY]),
       }),
     };
   }

@@ -7,8 +7,6 @@
 
 import type { SiteConfig, SiteConfigInput } from './interfaces/site-config.interface';
 
-const nouns = { course: 'Course', chapter: 'Chapter', lesson: 'Lesson' } as const;
-
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
   name: 'Arcadia',
   wordmark: ['arc', 'adia'],
@@ -24,14 +22,23 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     refundWindowDays: 14,
     updated: '13 December 2026',
   },
-  theme: { accents: ['#f5b552', '#7dd3fc', '#c4b5fd'] },
+  theme: {
+    accents: ['#f5b552', '#46d9c8', '#b3a1ff'],
+    accentsLight: ['#8a5206', '#0b6e64', '#5b3fd0'],
+  },
   categories: [
     {
       id: 'general',
       label: 'Courses',
       blurb: 'Read a lesson in five minutes, practise what it taught, and come back tomorrow.',
       accent: 0,
-      nouns,
+      kind: {
+        label: 'Course',
+        chapter: 'Chapter',
+        chapters: 'chapters',
+        lesson: 'lesson',
+        lessons: 'short lessons',
+      },
     },
   ],
   billing: {
@@ -44,12 +51,12 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     annual: { enabled: true, amount: 12000, trialDays: 7 },
     lifetime: { enabled: false, amount: 36000, seats: 100, name: 'Lifetime' },
   },
+  storage: { privateFiles: 'worker' },
   email: { dailyBudget: 300 },
-  contactTopics: ['A course', 'Billing or refund', 'My account', 'A privacy request', 'Something else'],
   crawlers: { blockTraining: true },
   rights: { excerptFraction: 0.1, audioSampleSeconds: 300 },
   drafting: { defaultModel: 'claude-opus-5-5' },
-  narration: { voice: 'af_heart' },
+  narration: { voice: 'am_michael' },
   sources: { deniedFolders: [] },
 };
 

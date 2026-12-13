@@ -63,6 +63,8 @@ import {
   type LatexFenceOptions,
   type LinkBases,
   type OutlineRules,
+  DEFAULT_SITE_CONFIG,
+  type SiteConfig,
 } from '@arcadia/domain';
 import {
   CatalogLoader,
@@ -140,6 +142,8 @@ export interface LearnCliDeps {
   quizEnricher(model: string | undefined, via: EnrichVia): EnricherInterface<QuizDraft>;
   /** Resolves when arcadia review should stop (Ctrl-C). */
   untilStopped(): Promise<void>;
+  /** The site's settings (arcadia.config.ts), as main.ts loaded and checked them. */
+  readonly site: SiteConfig;
 }
 
 const DEFAULT_DEPS: LearnCliDeps = {
@@ -157,6 +161,7 @@ const DEFAULT_DEPS: LearnCliDeps = {
         resolve();
       });
     }),
+  site: DEFAULT_SITE_CONFIG,
 };
 
 const USAGE =
@@ -168,7 +173,10 @@ const usd = (micros: number, places = 2) => `$${(micros / 1e6).toFixed(places)}`
 const plural = (noun: string, count: number) =>
   count === 1 ? noun : noun.endsWith('z') ? `${noun}zes` : `${noun}s`;
 /** Media shares the private bucket (wrangler.jsonc): free samples go to anyone, the rest to Pro. */
-const MEDIA_BUCKETS = { production: 'arcadia-premium', preview: 'arcadia-premium-preview' } as const;
+const MEDIA_BUCKETS = {
+  production: 'arcadia-premium',
+  preview: 'arcadia-premium-preview',
+} as const;
 const n = (value: number) => value.toLocaleString('en-US');
 
 interface EnrichOptions {
@@ -316,11 +324,19 @@ export class LearnCli {
     const listed = Object.values(books).flatMap((b) =>
       (b.files ?? []).map((f) => `${b.manuscript.root}/${b.manuscript.path}/${f}`),
     );
-    new SourceCatalogPolicy().assertAllowed([
+    new SourceCatalogPolicy(this.#deps.site.sources.deniedFolders).assertAllowed([
       ...rooted.map((p) => `${p.root}/${p.path}`),
       ...listed,
     ]);
-    for (const slug of Object.keys(books)) await this.#catalog.book(slug);
+    const categories = this.#deps.site.categories.map((c) => c.id);
+    for (const slug of Object.keys(books)) {
+      const { category } = await this.#catalog.book(slug);
+      if (category !== undefined && !categories.includes(category)) {
+        throw new RangeError(
+          `${slug}/book.yaml: category "${category}" is not in arcadia.config.ts (${categories.join(', ')})`,
+        );
+      }
+    }
     const courses = await this.#checkCourses(Object.keys(books));
     return `${String(Object.keys(books).length)} book(s), every path allowed, every book.yaml valid, ${String(courses)} course.yaml checked`;
   }
@@ -365,6 +381,7 @@ export class LearnCli {
       new FsSourceStager(this.#sources),
       new FsAudioCatalog(),
       audioIndex,
+      new SourceCatalogPolicy(this.#deps.site.sources.deniedFolders),
     );
     const result: StageBookResult = await stage.run(await this.#catalog.stageEntry(slug));
     return `${String(result.files.length)} manuscript file(s) staged, ${String(result.tracks)} audio track(s) indexed`;
@@ -413,7 +430,7 @@ export class LearnCli {
       via,
       yes: values.yes === true,
       ...(limit === undefined ? {} : { limit }),
-      ...(values.model === undefined ? {} : { model: values.model }),
+      model: values.model ?? this.#deps.site.drafting.defaultModel,
       ...(values.only === undefined ? {} : { only: values.only.split(',').map((id) => id.trim()) }),
     };
   }
@@ -681,7 +698,9 @@ export class LearnCli {
           return confineToRoot(track, audioDir);
         },
       },
-      this.#loudly(new KokoroNarrator(runner, encoder, this.#kokoro)),
+      this.#loudly(
+        new KokoroNarrator(runner, encoder, this.#kokoro, this.#deps.site.narration.voice),
+      ),
     );
     const result = await samples.run({
       bookSlug: slug,
@@ -763,7 +782,7 @@ export class LearnCli {
       new FsManifestWriter(this.#generated),
       new SystemClock(),
       new SegmentationPolicy(book.segmentation ?? {}),
-      new RightsPolicy(),
+      new RightsPolicy(undefined, this.#deps.site.rights),
       new ExcerptCutter(),
       new LessonClipPlanner(),
       new LinkRebaser(),

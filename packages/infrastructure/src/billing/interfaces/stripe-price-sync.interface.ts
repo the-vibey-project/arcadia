@@ -13,13 +13,14 @@ export interface StripePriceLike {
 /** What the sync sends to create a price. */
 export interface PriceCreate {
   readonly product: string;
-  readonly currency: 'usd';
+  /** The site's `billing.currency`, lower case. */
+  readonly currency: string;
   readonly unit_amount: number;
   readonly lookup_key: string;
   readonly recurring?: { readonly interval: NonNullable<PlanOffer['interval']> };
   readonly transfer_lookup_key?: boolean;
-  /** Prices are before sales tax: Stripe Tax adds it on top at checkout. */
-  readonly tax_behavior: 'exclusive';
+  /** `exclusive` (the default): Stripe Tax adds sales tax on top at checkout. */
+  readonly tax_behavior: 'exclusive' | 'inclusive';
 }
 
 /** The slice of the Stripe client the sync needs, so tests pass a fake. */

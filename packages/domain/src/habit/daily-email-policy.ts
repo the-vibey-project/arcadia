@@ -1,7 +1,7 @@
 // The daily email to learners: who gets one this hour and what it says. Each learner's email
 // goes out in the morning of their own time zone, only when there is something to say (cards
-// due, a streak to keep), and the day's total stays inside what Brevo's free 300 leave after
-// sign-in links (150) and the contact form (40), with 2 to spare. Past the cap the most
+// due, a streak to keep), and the day's total stays inside the site's email budget: at Brevo's
+// free 300 a day, what sign-in links (150) and the contact form (40) leave, with 2 to spare. Past the cap the most
 // recently active learners come first. It never holds lesson text or answers.
 import type { IsoDate } from '../shared/iso-date';
 
@@ -30,6 +30,9 @@ const count = (n: number, unit: string) => `${String(n)} ${unit}${n === 1 ? '' :
 const due = (n: number) => `${count(n, 'card')} ${n === 1 ? 'is' : 'are'} due for review today`;
 
 export class DailyEmailPolicy {
+  /** cap: daily emails a UTC day, at most (the site's email budget sets it). */
+  constructor(private readonly cap: number = DAILY_EMAIL_CAP) {}
+
   inWindow(localHour: number): boolean {
     return localHour >= DAILY_EMAIL_FROM_HOUR && localHour < DAILY_EMAIL_UNTIL_HOUR;
   }
@@ -41,7 +44,7 @@ export class DailyEmailPolicy {
 
   /** How many this run may send: the run's limit, within what the day's cap has left. */
   room(sentToday: number): number {
-    return Math.max(0, Math.min(DAILY_EMAILS_PER_RUN, DAILY_EMAIL_CAP - sentToday));
+    return Math.max(0, Math.min(DAILY_EMAILS_PER_RUN, this.cap - sentToday));
   }
 
   /** Who gets this run's emails, most recently active first, inside the day's cap. */

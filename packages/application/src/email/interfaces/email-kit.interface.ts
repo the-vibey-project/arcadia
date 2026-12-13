@@ -34,6 +34,8 @@ export interface EmailLink {
 }
 
 export interface EmailKitInterface {
+  /** The site the email comes from, for subjects and signatures. */
+  readonly siteName: string;
   page(spec: EmailPageSpec): string;
   eyebrow(text: string): string;
   heading(text: string): string;

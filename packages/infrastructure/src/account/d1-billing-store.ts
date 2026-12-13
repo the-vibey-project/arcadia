@@ -1,4 +1,4 @@
-// Billing in D1 (migrations/0004). Each method is one statement: the entitlement read sits on
+// Billing in D1 (migrations/0001_baseline.sql). Each method is one statement: the entitlement read sits on
 // every premium request, and webhooks are rare, so nothing here batches.
 import type { BillingStoreInterface } from '@arcadia/application';
 import { isoDate, type Entitlement, type Instant, type Plan } from '@arcadia/domain';
@@ -73,7 +73,7 @@ export class D1BillingStore implements BillingStoreInterface {
 
   async hasLifetime(userId: string): Promise<boolean> {
     const rows = await this.rows(
-      'SELECT 1 FROM founding_pass WHERE userId = ? AND refundedAt IS NULL LIMIT 1',
+      'SELECT 1 FROM lifetime_purchase WHERE userId = ? AND refundedAt IS NULL LIMIT 1',
       userId,
     );
     return rows.length > 0;
@@ -81,7 +81,7 @@ export class D1BillingStore implements BillingStoreInterface {
 
   async grantLifetime(userId: string, paymentId: string, at: Instant): Promise<void> {
     await this.run(
-      `INSERT INTO founding_pass (paymentId, userId, purchasedAt) VALUES (?, ?, ?)
+      `INSERT INTO lifetime_purchase (paymentId, userId, purchasedAt) VALUES (?, ?, ?)
        ON CONFLICT DO NOTHING`,
       paymentId,
       userId,
@@ -91,7 +91,7 @@ export class D1BillingStore implements BillingStoreInterface {
 
   async revokeLifetime(paymentId: string, at: Instant): Promise<void> {
     await this.run(
-      'UPDATE founding_pass SET refundedAt = ? WHERE paymentId = ? AND refundedAt IS NULL',
+      'UPDATE lifetime_purchase SET refundedAt = ? WHERE paymentId = ? AND refundedAt IS NULL',
       at,
       paymentId,
     );
@@ -99,7 +99,7 @@ export class D1BillingStore implements BillingStoreInterface {
 
   async lifetimeSold(): Promise<number> {
     const rows = await this.rows(
-      'SELECT count(*) AS sold FROM founding_pass WHERE refundedAt IS NULL',
+      'SELECT count(*) AS sold FROM lifetime_purchase WHERE refundedAt IS NULL',
     );
     return (rows[0] as { sold: number }).sold;
   }

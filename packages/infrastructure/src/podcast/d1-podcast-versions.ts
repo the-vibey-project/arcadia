@@ -1,4 +1,4 @@
-// Each member's podcast link version, on their learner row (migration 0014). No row means
+// Each member's podcast link version, on their learner row (migrations/0001_baseline.sql). No row means
 // version 0; the first reset creates the row in UTC, as the daily email's switch does.
 import type { PodcastVersionsInterface } from '@arcadia/application';
 import type { D1Like } from '../account/d1-progress-store';

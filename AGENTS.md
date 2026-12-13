@@ -150,11 +150,13 @@ golden test vector was produced by the Python implementation. Keep it byte-ident
   request's URL and `Origin` to the production route's host, and Better Auth refuses sign-ins.
 - Payments (M4): Stripe Checkout, the Customer Portal and one webhook (`/api/stripe/webhook`).
   Access changes only in the webhook, which re-reads the customer from Stripe and rewrites D1's
-  `entitlement`; never grant anything on the success page. Prices are found by lookup key
-  (`learn_pro_monthly`, `learn_pro_annual`, `learn_founding_lifetime`, see `BillingPolicy`):
-  create them with `npm run stripe:setup -w @arcadia/web`. The Founding Member pass is behind the
-  `FOUNDING_MEMBER` build flag (`apps/web/lib/flags.ts`), off unless the GitHub variable is `on`:
-  off, the pricing page has no Founding card and checkout refuses the plan. Secrets: `STRIPE_RESTRICTED_KEY` (an
+  `entitlement`; never grant anything on the success page. What is on sale is `billing` in
+  `arcadia.config.ts` (`SITE.billing`): tier name, currency, locale, tax code, and the monthly,
+  annual and lifetime plans, each with `enabled`. Prices are found by lookup key
+  (`<lookupKeyPrefix>_monthly`, `_annual`, `_lifetime`, see `planOffers` and `BillingPolicy`):
+  create them with `npm run stripe:setup -w @arcadia/web`. A plan off sale gets no pricing card
+  and checkout refuses it; members already on it keep it. The lifetime plan is off by default;
+  `seats: null` means no seat limit. Secrets: `STRIPE_RESTRICTED_KEY` (an
   `rk_` key) and `STRIPE_WEBHOOK_SECRET`; without the key the billing routes say payments are
   not open. Only the billing routes import `@arcadia/infrastructure/stripe`, so the Stripe SDK
   stays out of the lesson and media routes.

@@ -17,12 +17,8 @@ const catalog = JSON.parse(readFileSync(join(web, '.content/catalog.json'), 'utf
 describe('the search files', () => {
   it('writes robots.txt, sitemap.xml and llms.txt into public/', () => {
     expect(read('robots.txt')).toContain('User-agent: GPTBot\nDisallow: /\n');
-    expect(read('robots.txt')).toContain(
-      'Sitemap: https://arcadia.example.com/sitemap.xml',
-    );
-    expect(read('sitemap.xml')).toContain(
-      '<loc>https://arcadia.example.com/pricing</loc>',
-    );
+    expect(read('robots.txt')).toContain('Sitemap: https://arcadia.example.com/sitemap.xml');
+    expect(read('sitemap.xml')).toContain('<loc>https://arcadia.example.com/pricing</loc>');
     expect(read('llms.txt').startsWith('# Arcadia\n')).toBe(true);
   });
 

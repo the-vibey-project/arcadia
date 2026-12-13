@@ -12,7 +12,7 @@ import {
 } from '../lib/podcast';
 import { appLinks } from '../lib/podcast-apps';
 
-const PRO: Entitlement = { plan: 'founding_lifetime', activeThrough: null };
+const PRO: Entitlement = { plan: 'lifetime', activeThrough: null };
 const FILE: PodcastFile = {
   contract: 'arcadia.podcast/v1',
   books: [

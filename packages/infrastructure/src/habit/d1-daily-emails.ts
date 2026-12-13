@@ -1,4 +1,4 @@
-// The daily email's D1 side (migrations/0008, 0012): who may get one this hour, the day's
+// The daily email's D1 side (migrations/0001_baseline.sql): who may get one this hour, the day's
 // count against the cap, who got one, and each learner's switch. One read finds the learners
 // in the zones whose morning it is, with their cards due and recent streak days; only verified
 // addresses with the email on and no email yet today are read.

@@ -87,7 +87,7 @@ describe('docs/reference/database.md', () => {
     const tables = migrations.flatMap((m) =>
       [...read(`migrations/${m}`).matchAll(/create table (?:if not exists )?"?(\w+)/gi)].map(group),
     );
-    expect(tables.length).toBeGreaterThan(20);
+    expect(tables.length).toBeGreaterThanOrEqual(20);
     expect(missingFrom('docs/reference/database.md', [...migrations, ...tables])).toEqual([]);
   });
 });

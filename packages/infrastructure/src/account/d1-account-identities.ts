@@ -1,4 +1,4 @@
-// A learner's email and linked sign-ins, from Better Auth's own tables (migrations/0001), for
+// A learner's email and linked sign-ins, from Better Auth's own tables (migrations/0001_baseline.sql), for
 // the preview site's paid-access list. One statement: the user row joined to its accounts.
 import type { AccountIdentityReaderInterface } from '@arcadia/application';
 import type { AccountIdentity } from '@arcadia/domain';

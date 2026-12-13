@@ -5,12 +5,9 @@ const urls = new OriginalUrls();
 
 describe('OriginalUrls', () => {
   it('drops .md from an essay file', () => {
-    expect(
-      urls.essay(
-        'https://blog.example.com/essays/',
-        'ai-and-the-image-of-god.md',
-      ),
-    ).toBe('https://blog.example.com/essays/ai-and-the-image-of-god');
+    expect(urls.essay('https://blog.example.com/essays/', 'ai-and-the-image-of-god.md')).toBe(
+      'https://blog.example.com/essays/ai-and-the-image-of-god',
+    );
   });
 
   it('maps a docs chapter key to its catalog file', () => {

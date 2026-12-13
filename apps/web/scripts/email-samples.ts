@@ -13,9 +13,18 @@ import {
   SendSignInLink,
   type EmailSenderInterface,
 } from '@arcadia/application';
-import { instant, isoDate, type IsoDate, type Usage } from '@arcadia/domain';
+import {
+  DailyEmailPolicy,
+  instant,
+  isoDate,
+  StreakCalculator,
+  UsagePolicy,
+  type IsoDate,
+  type Usage,
+} from '@arcadia/domain';
 import { BrevoEmailSender } from '@arcadia/infrastructure/edge';
 import { PRODUCTION_HOST, SITE_NAME } from '../lib/site';
+import { emailKit } from '../lib/email-brand';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** EMAIL_FROM in wrangler.jsonc, preview and production alike: verified in Brevo. */
@@ -67,7 +76,7 @@ export async function sendSamples(
     [
       'sign-in',
       () =>
-        new SendSignInLink(sample).run({
+        new SendSignInLink(sample, emailKit).run({
           email: to,
           url: `${origin}/api/auth/magic-link/verify?token=sample&callbackURL=%2F`,
         }),
@@ -105,15 +114,38 @@ export async function sendSamples(
             unsubscribe: () => Promise.resolve(`${origin}/api/email/unsubscribe?t=sample`),
           },
           quiet,
+          new DailyEmailPolicy(),
+          new StreakCalculator(),
+          emailKit,
         ).run(),
     ],
     [
       'usage alert',
-      () => new CheckUsage(meter, neverSent, sample, { now: () => SATURDAY }, { to }, quiet).run(),
+      () =>
+        new CheckUsage(
+          meter,
+          neverSent,
+          sample,
+          { now: () => SATURDAY },
+          { to },
+          quiet,
+          new UsagePolicy(),
+          emailKit,
+        ).run(),
     ],
     [
       'weekly report',
-      () => new CheckUsage(meter, neverSent, sample, { now: () => MONDAY }, { to }, quiet).run(),
+      () =>
+        new CheckUsage(
+          meter,
+          neverSent,
+          sample,
+          { now: () => MONDAY },
+          { to },
+          quiet,
+          new UsagePolicy(),
+          emailKit,
+        ).run(),
     ],
     [
       'contact',
@@ -125,6 +157,7 @@ export async function sendSamples(
           sample,
           to,
           quiet,
+          emailKit,
         ).run({
           name: 'Sam Rivera',
           email: 'sam@example.com',

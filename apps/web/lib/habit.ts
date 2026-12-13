@@ -21,6 +21,7 @@ import {
 } from '@arcadia/infrastructure/edge';
 import { accessStore, clock } from './billing';
 import { findLesson } from './catalog';
+import { privateFiles } from './private-files';
 
 /** Built once per isolate: ts-fsrs prepares its scheduler asynchronously. */
 const scheduler = new TsFsrsScheduler();
@@ -34,7 +35,7 @@ export const setTimeZone = () => new SetTimeZone(new D1Learners(env.DB), clock);
 
 export const buildReviewSession = () =>
   new BuildReviewSession(
-    new R2CardBank(env.PREMIUM),
+    new R2CardBank(privateFiles()),
     new D1CardStates(env.DB),
     new D1ProgressStore(env.DB),
     clock,
@@ -42,7 +43,7 @@ export const buildReviewSession = () =>
 
 export const rateCards = () =>
   new RateCards(
-    new R2CardBank(env.PREMIUM),
+    new R2CardBank(privateFiles()),
     new D1CardStates(env.DB),
     scheduler,
     earnXp(),

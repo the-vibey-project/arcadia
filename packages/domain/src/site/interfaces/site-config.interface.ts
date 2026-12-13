@@ -9,8 +9,18 @@ export interface SiteCategory {
   /** One or two sentences under the shelf's heading. */
   readonly blurb: string;
   readonly accent: AccentIndex;
-  /** What a course, its chapters and its lessons are called on this shelf. */
-  readonly nouns: { readonly course: string; readonly chapter: string; readonly lesson: string };
+  /**
+   * What a course on this shelf is called (its card's label, e.g. "Course" or "Essay track"),
+   * and its chapters and lessons, singular and plural ("Chapter", "chapters", "lesson",
+   * "short lessons").
+   */
+  readonly kind: {
+    readonly label: string;
+    readonly chapter: string;
+    readonly chapters: string;
+    readonly lesson: string;
+    readonly lessons: string;
+  };
 }
 
 /** A monthly or yearly subscription to the paid tier. */
@@ -57,8 +67,10 @@ export interface SiteConfig {
   /** A chat or forum for learners; leave it out and every link to it disappears. */
   readonly community?: { readonly name: string; readonly href: string };
   readonly theme: {
-    /** Three accent colours (hex); categories and the wordmark pick from them. */
+    /** Three accent colours (hex) on the dark theme; categories and the wordmark pick from them. */
     readonly accents: readonly [string, string, string];
+    /** The same three on the light theme: darker, so text in them keeps its contrast. */
+    readonly accentsLight: readonly [string, string, string];
   };
   readonly categories: readonly SiteCategory[];
   readonly billing: {
@@ -76,6 +88,15 @@ export interface SiteConfig {
     readonly annual: SubscriptionPlanConfig;
     readonly lifetime: LifetimePlanConfig;
   };
+  readonly storage: {
+    /**
+     * Where the build's private files (answer keys, flashcard and exam banks, quizzes, paid
+     * lessons) live. `worker`: compiled into the Worker, so no R2 is needed (Cloudflare asks for
+     * a card before it turns R2 on); fine for a few courses, inside the 3 MiB Worker. `r2`: the
+     * private bucket, uploaded at deploy; needed for narrated audio and for large catalogs.
+     */
+    readonly privateFiles: 'worker' | 'r2';
+  };
   readonly email: {
     /**
      * Emails the site may send in a day, all kinds together: the free plan of your email
@@ -83,8 +104,6 @@ export interface SiteConfig {
      */
     readonly dailyBudget: number;
   };
-  /** The choices in the contact form's topic list. */
-  readonly contactTopics: readonly string[];
   readonly crawlers: {
     /** Refuse crawlers that collect text to train models (robots.txt). */
     readonly blockTraining: boolean;
@@ -114,11 +133,7 @@ export interface SiteConfig {
 
 export type DeepPartial<T> = {
   [K in keyof T]?:
-    | (T[K] extends readonly unknown[]
-        ? T[K]
-        : T[K] extends object
-          ? DeepPartial<T[K]>
-          : T[K])
+    | (T[K] extends readonly unknown[] ? T[K] : T[K] extends object ? DeepPartial<T[K]> : T[K])
     | undefined;
 };
 

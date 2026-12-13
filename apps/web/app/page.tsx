@@ -1,33 +1,31 @@
 import Link from 'next/link';
-import { catalog, COURSE_KIND, freeOffer, lessonHref, WING_LABEL } from '../lib/catalog';
+import type { SiteCategory } from '@arcadia/domain';
+import {
+  ACCENT_TEXT,
+  catalog,
+  categories,
+  categoryOf,
+  freeOffer,
+  lessonHref,
+} from '../lib/catalog';
 import type { SiteBook } from '../lib/catalog-types';
+import { SITE } from '../lib/site';
 import { siteJsonLd, staticMeta } from '../lib/seo';
 import { JsonLd } from '../components/json-ld';
 
 export const metadata = staticMeta('/');
 
-// Courses still in production are listed so the two wings read as a real catalog. Each
-// becomes a live card as soon as its import lands in content/generated.
-const COMING: readonly {
-  readonly title: string;
-  readonly wing: 'faith_culture' | 'code_ai' | 'bridge';
-  readonly note: string;
-}[] = [];
-
-const ACCENT = {
-  faith_culture: 'text-faith',
-  code_ai: 'text-code',
-  bridge: 'text-bridge',
-} as const;
-
 function CourseCard({ book }: { readonly book: SiteBook }) {
   const first = book.chapters[0];
   const firstLesson = first?.lessons[0];
-  const kind = COURSE_KIND[book.wing];
+  const category = categoryOf(book);
+  const kind = category.kind;
   const offer = freeOffer(book);
   return (
     <article className="rise group relative flex flex-col rounded-3xl border border-line bg-surface p-6 transition hover:-translate-y-1 hover:border-faith">
-      <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${ACCENT[book.wing]}`}>
+      <p
+        className={`text-xs font-semibold uppercase tracking-[0.18em] ${ACCENT_TEXT[category.accent]}`}
+      >
         {kind.label}
       </p>
       <h3 className="mt-3 font-display text-2xl leading-tight">
@@ -50,35 +48,22 @@ function CourseCard({ book }: { readonly book: SiteBook }) {
   );
 }
 
-function Wing({
-  wing,
-  blurb,
-}: {
-  readonly wing: 'faith_culture' | 'code_ai' | 'bridge';
-  readonly blurb: string;
-}) {
-  const live = catalog.books.filter((b) => b.wing === wing && b.listed);
-  const coming = COMING.filter((c) => c.wing === wing && !live.some((b) => b.title === c.title));
+/** One shelf of the home page: a category and its listed courses. Empty shelves are left out. */
+function Shelf({ category }: { readonly category: SiteCategory }) {
+  const live = catalog.books.filter((b) => b.category === category.id && b.listed);
+  if (live.length === 0) return null;
   return (
-    <section aria-labelledby={`wing-${wing}`} className="mt-16">
-      <h2 id={`wing-${wing}`} className={`font-display text-3xl ${ACCENT[wing]}`}>
-        {WING_LABEL[wing]}
+    <section aria-labelledby={`shelf-${category.id}`} className="mt-16">
+      <h2
+        id={`shelf-${category.id}`}
+        className={`font-display text-3xl ${ACCENT_TEXT[category.accent]}`}
+      >
+        {category.label}
       </h2>
-      <p className="mt-2 max-w-2xl text-muted">{blurb}</p>
+      <p className="mt-2 max-w-2xl text-muted">{category.blurb}</p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {live.map((book) => (
           <CourseCard key={book.slug} book={book} />
-        ))}
-        {coming.map((c) => (
-          <article
-            key={c.title}
-            className="flex flex-col rounded-3xl border border-dashed border-line p-6"
-          >
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-faint">
-              {c.note} · in production
-            </p>
-            <h3 className="mt-3 font-display text-2xl leading-tight text-muted">{c.title}</h3>
-          </article>
         ))}
       </div>
     </section>
@@ -91,15 +76,12 @@ export default function Home() {
       <JsonLd data={siteJsonLd()} />
       <section className="rise pt-10 sm:pt-20">
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-muted">
-          Faith &amp; Culture · Code &amp; AI
+          {categories.length > 1 ? categories.map((c) => c.label).join(' · ') : SITE.name}
         </p>
         <h1 className="mt-5 max-w-4xl font-display text-5xl leading-[1.05] tracking-tight sm:text-7xl">
-          Learn from the books <span className="glow-text">and the code.</span>
+          {SITE.tagline}
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">
-          Five-minute lessons drawn from books and software. Read them, flip through
-          the slides, or listen to the narration, and watch your trail light up as you go.
-        </p>
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">{SITE.description}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="#courses"
@@ -113,18 +95,9 @@ export default function Home() {
         </div>
       </section>
       <div id="courses">
-        <Wing
-          wing="faith_culture"
-          blurb="Book studies on theology, apologetics and life, each one a winding map of short lessons."
-        />
-        <Wing
-          wing="bridge"
-          blurb="Where the two wings meet: one hundred short essays on faith, autism, science and software, every one free to read."
-        />
-        <Wing
-          wing="code_ai"
-          blurb="Build-alongs from real projects: publishing pipelines and AI agent orchestration, with code you run."
-        />
+        {categories.map((category) => (
+          <Shelf key={category.id} category={category} />
+        ))}
       </div>
     </div>
   );

@@ -2,7 +2,12 @@
 // served in an order fixed by the learner, the assignment and the attempt, and the set is signed
 // so the server grades exactly what it served. One attempt a day (the final's rule), best score
 // kept, counts only in the result. Pro only: the route checks the plan.
-import { RETAKE_HOURS, SeededOrder, type Instant, type SeededOrderInterface } from '@arcadia/domain';
+import {
+  RETAKE_HOURS,
+  SeededOrder,
+  type Instant,
+  type SeededOrderInterface,
+} from '@arcadia/domain';
 import { answersFor } from './challenge';
 import type { EarnXp } from './habit';
 import type { InstantClockInterface } from './interfaces/account-ports.interface';

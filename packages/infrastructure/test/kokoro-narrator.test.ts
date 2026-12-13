@@ -54,7 +54,8 @@ const fakeRunner = (stdout: string) => {
     calls,
     run: async (command: string, args: readonly string[]) => {
       calls.push({ command, args });
-      await writeFile(args[args.length - 1] as string, 'wav');
+      // speak.py writes its WAV to the argument after the text file.
+      await writeFile(args[6] as string, 'wav');
       return stdout;
     },
   };
@@ -99,6 +100,17 @@ describe('KokoroNarrator', () => {
     expect(JSON.parse(await readFile(`${output}.narration.json`, 'utf8'))).toMatchObject({
       seconds: 12.5,
     });
+  });
+
+  it("speaks in the site's voice, and a new voice remakes the narration", async () => {
+    const dir = await tempDir();
+    const output = join(dir, 'b/c/l.m4a');
+    const runner = fakeRunner('9\n');
+    await new KokoroNarrator(runner, fakeEncoder(), '/k').narrate({ lesson, output });
+    expect(runner.calls[0]?.args.at(-1)).toBe('am_michael');
+    await new KokoroNarrator(runner, fakeEncoder(), '/k', 'af_heart').narrate({ lesson, output });
+    expect(runner.calls).toHaveLength(2);
+    expect(runner.calls[1]?.args.at(-1)).toBe('af_heart');
   });
 
   it('fails loudly when Kokoro returns no audio, and leaves no scratch files', async () => {

@@ -30,6 +30,7 @@ import { ActionSignedSet, CatalogFacts, type ProRouteDeps } from './assessment-r
 import { currentUser } from './auth';
 import { accessStore, clock, sameOrigin } from './billing';
 import { catalog } from './catalog';
+import { privateFiles } from './private-files';
 
 const nowSeconds = () => Math.floor(Date.now() / 1000);
 export const actionSecret = () => env.ACTION_TOKEN_SECRET as string | undefined;
@@ -43,7 +44,7 @@ export const courseFacts = new CatalogFacts(catalog.books);
 export const openChallenge = () =>
   new OpenChallenge(
     new D1ProgressStore(env.DB),
-    new R2ChallengeBank(env.PREMIUM),
+    new R2ChallengeBank(privateFiles()),
     new D1Assessments(env.DB),
     signed(),
     new D1Learners(env.DB),
@@ -53,7 +54,7 @@ export const openChallenge = () =>
 
 export const submitChallenge = () =>
   new SubmitChallenge(
-    new R2ChallengeBank(env.PREMIUM),
+    new R2ChallengeBank(privateFiles()),
     new D1Assessments(env.DB),
     signed(),
     new D1Learners(env.DB),
@@ -67,14 +68,14 @@ export const openFinal = () =>
     courseFacts,
     new D1ProgressStore(env.DB),
     new D1Assessments(env.DB),
-    new R2ExamBank(env.PREMIUM),
+    new R2ExamBank(privateFiles()),
     signed(),
     clock,
   );
 
 export const submitFinal = () =>
   new SubmitFinal(
-    new R2ExamBank(env.PREMIUM),
+    new R2ExamBank(privateFiles()),
     new D1Assessments(env.DB),
     signed(),
     clock,
@@ -83,11 +84,11 @@ export const submitFinal = () =>
   );
 
 export const openQuiz = () =>
-  new OpenQuiz(new R2AssignmentKeys(env.PREMIUM), new D1Assessments(env.DB), signed(), clock);
+  new OpenQuiz(new R2AssignmentKeys(privateFiles()), new D1Assessments(env.DB), signed(), clock);
 
 export const submitQuiz = () =>
   new SubmitQuiz(
-    new R2AssignmentKeys(env.PREMIUM),
+    new R2AssignmentKeys(privateFiles()),
     new D1Assessments(env.DB),
     signed(),
     clock,

@@ -8,16 +8,6 @@ const run = (d1: SqliteD1, sql: string, ...values: unknown[]) =>
     .bind(...values)
     .all();
 
-const submit = (d1: SqliteD1, id: string, userId: string, assignmentId: string) =>
-  run(
-    d1,
-    `INSERT INTO submission (id, userId, assignmentId, kind, rubricId, body, status, submittedAt)
-     VALUES (?, ?, ?, 'written', null, 'text', 'queued', '2026-12-12T00:00:00.000Z')`,
-    id,
-    userId,
-    assignmentId,
-  );
-
 const attempt = (d1: SqliteD1, userId: string, assessmentId: string) =>
   run(
     d1,
@@ -53,10 +43,9 @@ describe('D1AchievementCounts', () => {
     expect(await counts.counts('u2')).toEqual({ assignments: 1, challenges: 1, certificates: 0 });
   });
 
-  it('counts each quiz taken as an assignment, and old written work not at all', async () => {
+  it('counts each quiz taken as an assignment', async () => {
     const d1 = new SqliteD1();
     const counts = new D1AchievementCounts(d1);
-    await submit(d1, 's1', 'u1', 'b/essay');
     await attempt(d1, 'u1', 'quiz:b/q1');
     await attempt(d1, 'u1', 'quiz:c/q1');
     await attempt(d1, 'u1', 'final:b');

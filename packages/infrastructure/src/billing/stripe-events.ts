@@ -7,7 +7,7 @@
 // metadata, and the site maps that Customer to a learner in its own table.
 import type Stripe from 'stripe';
 import type { BillingEvent } from '@arcadia/application';
-import { planOfPrice, type PricedLike } from './stripe-plans';
+import type { PricedLike, StripeCatalogInterface } from './interfaces/stripe-plans.interface';
 
 /** The slice of the Stripe client this adapter calls, so tests can pass a double. */
 export interface StripeEventsLike {
@@ -65,6 +65,7 @@ const CUSTOMER_EVENTS = new Set([
 export class StripeEventReader {
   constructor(
     private readonly stripe: StripeEventsLike,
+    private readonly catalog: StripeCatalogInterface,
     private readonly secret: string,
     private readonly crypto: Stripe.CryptoProvider,
   ) {}
@@ -129,7 +130,7 @@ export class StripeEventReader {
     if (session.payment_status !== 'paid' || !paymentId) return ignored;
     const { data } = await this.stripe.checkout.sessions.listLineItems(session.id, { limit: 10 });
     const lifetime = data.some(
-      (line) => line.price !== null && planOfPrice(line.price) === 'founding_lifetime',
+      (line) => line.price !== null && this.catalog.planOfPrice(line.price) === 'lifetime',
     );
     return lifetime ? { kind: 'lifetime_paid', ...base, customerId, paymentId } : ignored;
   }

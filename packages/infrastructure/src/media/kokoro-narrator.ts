@@ -1,5 +1,5 @@
-// Narration for lessons no audiobook covers: Kokoro, the same model and voice as the essay
-// narration on the portfolio site (tools/kokoro/speak.py), run locally through uv for $0.
+// Narration for lessons no audiobook covers: Kokoro (tools/kokoro/speak.py), a small
+// text-to-speech model run locally through uv for $0. It needs Apple silicon (MLX).
 // The lesson's Markdown becomes plain spoken text here; Kokoro writes a WAV; the shared
 // encoder turns it into the same small mono AAC as the audiobook clips. A narration is
 // remade only when its spoken text changes: `<output>.narration.json` keeps its hash.
@@ -10,8 +10,10 @@ import { dirname, join } from 'node:path';
 import type { AudioEncoderInterface, NarrationJob, NarratorInterface } from '@arcadia/application';
 import type { CommandRunnerInterface } from '../system/interfaces/command-runner.interface';
 
-/** Changes when the voice does, so every narration is remade in the new voice. */
-export const KOKORO_VOICE = 'Kokoro-82M-bf16/am_michael/1.0';
+/** The voice narrations use unless the site's config names another (narration.voice). */
+export const KOKORO_VOICE = 'am_michael';
+/** Part of every narration's hash, so a new model or voice remakes every narration. */
+const voiceKey = (voice: string) => `Kokoro-82M-bf16/${voice}/1.0`;
 
 const finished = (line: string) => (/[.!?:;]$/.test(line) ? line : `${line}.`);
 
@@ -61,11 +63,15 @@ export class KokoroNarrator implements NarratorInterface {
     private readonly encoder: AudioEncoderInterface,
     /** The uv project holding speak.py (tools/kokoro). */
     private readonly project: string,
+    /** A Kokoro voice name, such as am_michael or af_heart. */
+    private readonly voice: string = KOKORO_VOICE,
   ) {}
 
   async narrate({ lesson, output }: NarrationJob): Promise<number> {
     const text = speakableText(lesson.title, lesson.body);
-    const sha256 = createHash('sha256').update(`${KOKORO_VOICE}\n${text}`).digest('hex');
+    const sha256 = createHash('sha256')
+      .update(`${voiceKey(this.voice)}\n${text}`)
+      .digest('hex');
     const recordPath = `${output}.narration.json`;
     const record = await readRecord(recordPath);
     if (record?.sha256 === sha256 && existsSync(output)) return record.seconds;
@@ -84,6 +90,7 @@ export class KokoroNarrator implements NarratorInterface {
         speak,
         textPath,
         wav,
+        this.voice,
       ]);
       const seconds = Number(stdout.trim().split('\n').at(-1));
       if (!(seconds > 0)) throw new Error(`Kokoro gave no audio for ${lesson.lessonId}`);

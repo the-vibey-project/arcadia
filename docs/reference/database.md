@@ -3,9 +3,10 @@
 Every table, the migration that made it, and what the site keeps in it.
 `test/docs-reference.test.ts` fails when a migration or a table is missing here.
 
-- **Databases:** `learn` (production), `arcadia-preview` (preview), a local SQLite copy for
+- **Databases:** `arcadia` (production), `arcadia-preview` (preview), a local SQLite copy for
   `npm run dev` (`npm run db:migrate:local -w @arcadia/web`).
-- **Migrations** live in `migrations/` and only ever add. The deploy workflows apply them before
+- **Migrations** live in `migrations/`. `0001_baseline.sql` makes the whole schema in one go; every
+  migration after it only ever adds. The deploy workflows apply them before
   the Worker deploys, so new code never meets an old schema. Writes to the preview and production
   databases are the operator's.
 - **Better Auth's tables** come from `npm run db:auth-migration -w @arcadia/web` after
@@ -15,22 +16,9 @@ Every table, the migration that made it, and what the site keeps in it.
 
 ## Migrations
 
-| Migration                   | What it adds                                                                        |
-| --------------------------- | ----------------------------------------------------------------------------------- |
-| `0001_better_auth.sql`      | `user`, `session`, `account`, `verification`                                        |
-| `0002_better_auth.sql`      | `passkey`                                                                           |
-| `0003_lesson_progress.sql`  | `lesson_progress`                                                                   |
-| `0004_billing.sql`          | `billing_customer`, `entitlement`, `founding_pass`, `stripe_event`                  |
-| `0005_check_attempts.sql`   | `check_attempt`                                                                     |
-| `0006_contact_day.sql`      | `contact_day`                                                                       |
-| `0007_sign_in_link_day.sql` | `sign_in_link_day`                                                                  |
-| `0008_habit_loop.sql`       | `learner`, `activity_day`, `card_state`                                             |
-| `0009_review_limit.sql`     | `activity_day.reviews`                                                              |
-| `0010_assignments.sql`      | `submission`, `grade`, `grading_job`, `grader_calibration`, `grader_usage` (unused) |
-| `0011_notices.sql`          | `notice_log`                                                                        |
-| `0012_daily_email.sql`      | `learner.dailyEmail`, `learner.lastDailyEmailDay`, `daily_email_day`                |
-| `0013_assessments.sql`      | `assessment_attempt`, `certificate`                                                 |
-| `0014_podcast.sql`          | `learner.podcastVersion`                                                            |
+| Migration           | What it adds                                                                                                                                                                                                                                                                                                                           |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0001_baseline.sql` | Better Auth's `user`, `session`, `account`, `verification` and `passkey`; `lesson_progress`, `check_attempt`, `learner`, `activity_day`, `card_state`; `assessment_attempt`, `certificate`; `billing_customer`, `entitlement`, `lifetime_purchase`, `stripe_event`; `contact_day`, `sign_in_link_day`, `daily_email_day`, `notice_log` |
 
 ## Accounts (Better Auth)
 
@@ -58,26 +46,21 @@ Every table, the migration that made it, and what the site keeps in it.
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `assessment_attempt` | `(userId, assessmentId)` → best score, attempts, last attempt: `quiz:<id>` for a quiz, `boss:<week>` for a weekly challenge, `final:<book>` for a final. |
 | `certificate`        | One per learner and book, frozen at issue: the printed name, course, hours, grade and date. `/verify/<id>` reads it.                                     |
-| `submission`         | Essays and code from before quizzes replaced them (2026-12-12). Unused; kept in D1.                                                                      |
-| `grade`              | Grades of those submissions. Unused.                                                                                                                     |
-| `grading_job`        | The old grading queue. Unused.                                                                                                                           |
-| `grader_calibration` | The old grader's calibration. Unused.                                                                                                                    |
-| `grader_usage`       | Workers AI neurons the old grader spent per day. Unused.                                                                                                 |
 
 ## Payments
 
-| Table              | Keeps                                                                                                       |
-| ------------------ | ----------------------------------------------------------------------------------------------------------- |
-| `billing_customer` | Each learner's Stripe customer id.                                                                          |
-| `entitlement`      | The learner's plan and how long it lasts. Only the Stripe webhook writes it, after re-reading the customer. |
-| `founding_pass`    | Founding Member payments, and refunds, which count the seats sold.                                          |
-| `stripe_event`     | Webhook event ids already handled, so a repeated event changes nothing.                                     |
+| Table               | Keeps                                                                                                       |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `billing_customer`  | Each learner's Stripe customer id.                                                                          |
+| `entitlement`       | The learner's plan and how long it lasts. Only the Stripe webhook writes it, after re-reading the customer. |
+| `lifetime_purchase` | Lifetime plan payments, and refunds, which count the seats sold.                                            |
+| `stripe_event`      | Webhook event ids already handled, so a repeated event changes nothing.                                     |
 
 ## Rations and notices
 
 | Table              | Keeps                                                                                              |
 | ------------------ | -------------------------------------------------------------------------------------------------- |
-| `contact_day`      | Contact messages sent per UTC day (at most 40).                                                    |
-| `sign_in_link_day` | Sign-in links sent per day, for the site (150), each address (5) and each network (20).            |
-| `daily_email_day`  | Daily emails reserved per UTC day (at most 108), reserved before sending.                          |
+| `contact_day`      | Contact messages sent per UTC day (a share of the site's daily email budget).                      |
+| `sign_in_link_day` | Sign-in links sent per day, for the site (a share of the email budget), each address and network.  |
+| `daily_email_day`  | Daily emails reserved per UTC day (a share of the email budget), reserved before sending.          |
 | `notice_log`       | Usage alarms sent, by kind (`usage:<meter>`, `usage:weekly`), so each goes once per meter per day. |

@@ -8,6 +8,17 @@ import { assertPrerendered } from './lib/prerender-check';
 import { assertGuarded, assertSeo, type SeoGuard } from './lib/seo-check';
 import { NOT_FOUND_PAGE_PATH, SITE_ROUTES_PATH, siteRoutes } from './lib/missing-page';
 
+/** arcadia.config.ts as `npm run content` checked and resolved it (scripts/build-content.ts). */
+function checkedSite(): { storage: { privateFiles: 'worker' | 'r2' } } {
+  try {
+    return JSON.parse(readFileSync(join(import.meta.dirname, '.content/site.json'), 'utf8')) as {
+      storage: { privateFiles: 'worker' | 'r2' };
+    };
+  } catch {
+    throw new Error('apps/web/.content/site.json is missing: run `npm run content` first');
+  }
+}
+
 // vinext prerenders every page into dist/server/prerendered-routes, then the static-assets
 // adapter copies each one into dist/client/_vinext/static-cache, where the Worker serves
 // it from ASSETS. The originals are left beside the Worker, and Wrangler's default module
@@ -73,7 +84,9 @@ export default defineConfig({
   // while pages prerender, and reading them there turns every page dynamic.
   define: {
     __PREVIEW_BUILD__: JSON.stringify(process.env.CLOUDFLARE_ENV === 'preview'),
-    __FOUNDING_MEMBER__: JSON.stringify(process.env.FOUNDING_MEMBER === 'on'),
+    // Where private files are read from (lib/private-files.ts): `worker` bundles them, `r2`
+    // leaves them in the bucket. From arcadia.config.ts, as `npm run content` checked it.
+    __PRIVATE_FILES__: JSON.stringify(checkedSite().storage.privateFiles),
     // Production only: a preview build never counts visits, whatever its environment holds.
     __WEB_ANALYTICS_TOKEN__: JSON.stringify(
       process.env.CLOUDFLARE_ENV === 'preview' ? '' : (process.env.WEB_ANALYTICS_TOKEN ?? ''),

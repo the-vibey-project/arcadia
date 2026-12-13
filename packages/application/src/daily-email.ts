@@ -21,6 +21,7 @@ import type {
   DailyEmailStoreInterface,
 } from './interfaces/daily-email-ports.interface';
 import { EmailKit, weekStrip } from './email/email-kit';
+import type { EmailKitInterface } from './email/interfaces/email-kit.interface';
 
 /** Streak days read per learner: a longer streak still shows, as at least this many. */
 export const STREAK_WINDOW_DAYS = 60;
@@ -33,7 +34,6 @@ export interface DailyEmailResult {
   readonly failed: number;
 }
 
-const kit = new EmailKit();
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -52,6 +52,8 @@ export class SendDailyEmails {
     private readonly logError: (message: string, error: unknown) => void,
     private readonly policy = new DailyEmailPolicy(),
     private readonly streak: StreakCalculatorInterface = new StreakCalculator(),
+    /** The email design system, in the site's brand. */
+    private readonly kit: EmailKitInterface = new EmailKit(),
   ) {}
 
   async run(): Promise<DailyEmailResult> {
@@ -117,16 +119,16 @@ export class SendDailyEmails {
     const { origin } = this.links;
     const review = `${origin}/review`;
     const unsubscribe = await this.links.unsubscribe(c.userId);
-    const html = kit.page({
+    const html = this.kit.page({
       title: subject,
       preheader: lines.join(' '),
       kicker: dayLabel(c.today),
       body: [
-        kit.eyebrow('Your morning'),
-        kit.heading(c.cardsDue > 0 ? 'Your cards are ready.' : 'Keep the fire going.'),
+        this.kit.eyebrow('Your morning'),
+        this.kit.heading(c.cardsDue > 0 ? 'Your cards are ready.' : 'Keep the fire going.'),
         // One line under the heading: the tiles say the rest.
-        ...lines.slice(0, 1).map((l) => kit.paragraph(l)),
-        kit.tiles([
+        ...lines.slice(0, 1).map((l) => this.kit.paragraph(l)),
+        this.kit.tiles([
           ...(c.streak > 0
             ? [
                 {
@@ -147,10 +149,10 @@ export class SendDailyEmails {
               ]
             : []),
         ]),
-        c.streak > 0 ? kit.week(weekStrip(c.streak, c.activeToday, c.today)) : '',
-        kit.button("Start today's review", review),
+        c.streak > 0 ? this.kit.week(weekStrip(c.streak, c.activeToday, c.today)) : '',
+        this.kit.button("Start today's review", review),
       ].join('\n'),
-      footer: kit.footer(
+      footer: this.kit.footer(
         ['One short email in your morning, only when there is something to do.'],
         [
           { text: 'Email settings', href: `${origin}/account` },

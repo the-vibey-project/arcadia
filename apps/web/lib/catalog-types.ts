@@ -4,7 +4,6 @@
 // read when the page is prerendered. A locked lesson's body goes to the private R2 bucket
 // instead (.content/premium, then scripts/publish-premium.ts), so no premium text is ever
 // bundled into the Worker or the static assets.
-export type Wing = 'faith_culture' | 'code_ai' | 'bridge';
 
 export interface Slide {
   readonly title: string;
@@ -107,7 +106,8 @@ export interface SiteBook {
     readonly published?: string;
     readonly blurb?: string;
   };
-  readonly wing: Wing;
+  /** Its shelf on the home page: a category id from arcadia.config.ts. */
+  readonly category: string;
   /** false: off the home page and course lists (the demo course); its pages still build. */
   readonly listed: boolean;
   /** Reviewed assignments from course.yaml, in unit order; empty without one. */

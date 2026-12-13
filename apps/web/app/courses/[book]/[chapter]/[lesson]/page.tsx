@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { LessonPlayer } from '../../../../../components/lesson-player';
 import { PremiumLesson } from '../../../../../components/premium-lesson';
-import { catalog, COURSE_KIND, findLesson, lessonHref } from '../../../../../lib/catalog';
+import { catalog, categoryOf, findLesson, lessonHref } from '../../../../../lib/catalog';
 import { loadLessonBody } from '../../../../../lib/lesson-body';
 import { lessonJsonLd, lessonMeta } from '../../../../../lib/seo';
 import { JsonLd } from '../../../../../components/json-ld';
@@ -36,7 +36,7 @@ export default async function LessonPage({ params }: Params) {
   const found = findLesson(p.book, p.chapter, p.lesson);
   if (!found) notFound();
   const { book, chapter, lesson, previous, next } = found;
-  const kind = COURSE_KIND[book.wing];
+  const kind = categoryOf(book).kind;
   const body = lesson.free ? await loadLessonBody(lesson.id) : undefined;
   const mapHref = `/courses/${book.slug}`;
   const neighbour = (n: typeof previous) =>

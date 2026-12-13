@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { isoDate } from '@arcadia/domain';
-import { EmailKit, weekStrip } from '../src';
+import { isoDate, resolveSiteConfig } from '@arcadia/domain';
+import { brandOf, EmailKit, weekStrip } from '../src';
 
 const kit = new EmailKit();
 const page = (body: string) =>
@@ -22,7 +22,34 @@ describe('EmailKit.page', () => {
     expect(html).toMatch(/<div style="display:none[^"]*">P &amp; q/);
     expect(html).toContain('<meta name="color-scheme" content="dark light">');
     expect(html).toContain('@media (prefers-color-scheme: light)');
-    expect(html).toContain('learn</span> <span class="muted"');
+    expect(html).toContain('>arc</span><span class="amber" style="color:#f5b552">adia</span>');
+  });
+
+  it("draws the site's own brand: its wordmark (escaped), its accents and its name", () => {
+    const branded = new EmailKit({
+      name: 'Olympus',
+      wordmark: ['oly<', 'mpus'],
+      accents: ['#fa0', '#00ff00', '#0000ff'],
+      accentsLight: ['#111111', '#222222', '#333333'],
+    });
+    const out = branded.page({ title: 'T', preheader: 'P', kicker: 'K', body: '', footer: '' });
+    expect(branded.siteName).toBe('Olympus');
+    expect(kit.siteName).toBe('Arcadia');
+    expect(out).toContain('>oly&lt;</span><span class="amber" style="color:#fa0">mpus</span>');
+    expect(out).toContain('rgba(0,0,255,.22)');
+    expect(out).toContain('rgba(255,170,0,.14)');
+    expect(out).toContain('.amber{color:#111111!important}');
+    expect(out).toContain('.codebg{background:#f3eee4!important;color:#222222!important}');
+  });
+
+  it("makes a site's brand from its settings", () => {
+    const site = resolveSiteConfig({ name: 'Olympus', wordmark: ['Oly', 'mpus'] });
+    expect(brandOf(site)).toEqual({
+      name: 'Olympus',
+      wordmark: ['Oly', 'mpus'],
+      accents: site.theme.accents,
+      accentsLight: site.theme.accentsLight,
+    });
   });
 
   it('has a solid colour under every gradient, for inboxes that drop gradients', () => {

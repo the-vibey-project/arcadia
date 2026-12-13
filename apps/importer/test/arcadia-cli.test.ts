@@ -51,7 +51,7 @@ books:
   );
   await writeFile(
     join(repo, 'content/sources/b/book.yaml'),
-    'title: B\nwing: faith_culture\nrights: { text: excerpt, audio: excerpt }\n',
+    'title: B\nrights: { text: excerpt, audio: excerpt }\n',
   );
   const lines: string[] = [];
   const cli = new LearnCli(
@@ -96,7 +96,7 @@ describe('learn', () => {
     );
     await writeFile(
       join(repo, 'content/sources/b/book.yaml'),
-      'title: B\nwing: faith_culture\nrights: { text: full, audio: none }\n' +
+      'title: B\nrights: { text: full, audio: none }\n' +
         'group: { guide: 02_guide.md, names: { Finale: 9 }, minutes: 60 }\n',
     );
     expect(await cli.main(['stage', 'b'])).toBe(0);
@@ -116,6 +116,27 @@ describe('learn', () => {
     expect(await cli.main(['stage', '--all'])).toBe(1);
     expect(lines.some((l) => l.startsWith('✔ b:'))).toBe(true);
     expect(lines.some((l) => l.startsWith('ERR ✘ missing:'))).toBe(true);
+  });
+
+  it("refuses a category the site's config does not define", async () => {
+    const { repo, cli, lines } = await setup();
+    await writeFile(
+      join(repo, 'content/sources/catalog.yaml'),
+      "contract: arcadia.source-catalog/v1\nbooks:\n  b:\n    manuscript: { root: drive, path: book }\n    include: ['*.md']\n",
+    );
+    await writeFile(
+      join(repo, 'content/sources/b/book.yaml'),
+      'title: B\ncategory: poetry\nrights: { text: full, audio: none }\n',
+    );
+    expect(await cli.main(['check'])).toBe(1);
+    expect(lines.at(-1)).toMatch(
+      /b\/book\.yaml: category "poetry" is not in arcadia\.config\.ts \(general\)/,
+    );
+    await writeFile(
+      join(repo, 'content/sources/b/book.yaml'),
+      'title: B\ncategory: general\nrights: { text: full, audio: none }\n',
+    );
+    expect(await cli.main(['check'])).toBe(0);
   });
 
   it('checks the catalog, and explains its usage', async () => {

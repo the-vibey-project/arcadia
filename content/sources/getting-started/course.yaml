@@ -170,7 +170,7 @@ assignments:
           - Only once they email the site owner a receipt
           - Only after the next daily import has run
         answer: 0
-        quote: 'A learner''s access changes in exactly one place: the webhook Stripe calls after a payment, a renewal or a cancellation.'
+        quote: "A learner's access changes in exactly one place: the webhook Stripe calls after a payment, a renewal or a cancellation."
       - prompt: You have not added a Stripe key yet. What does the pricing page show?
         choices:
           - An error page asking learners to come back later

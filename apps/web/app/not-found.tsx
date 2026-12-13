@@ -2,15 +2,7 @@
 // points back into the catalog instead of a dead end. Static on purpose: no session, no
 // request data, so it costs the Worker nothing beyond the render vinext already does.
 import Link from 'next/link';
-import { catalog, WING_LABEL } from '../lib/catalog';
-
-const ACCENT = {
-  faith_culture: 'text-faith',
-  code_ai: 'text-code',
-  bridge: 'text-bridge',
-} as const;
-
-const WINGS = ['faith_culture', 'code_ai', 'bridge'] as const;
+import { ACCENT_TEXT, catalog, categories } from '../lib/catalog';
 
 export default function NotFound() {
   return (
@@ -30,12 +22,14 @@ export default function NotFound() {
         Back to all courses
       </Link>
       <nav aria-label="Courses" className="mt-14 grid gap-8 sm:grid-cols-3">
-        {WINGS.map((wing) => {
-          const books = catalog.books.filter((b) => b.wing === wing && b.listed);
+        {categories.map((category) => {
+          const books = catalog.books.filter((b) => b.category === category.id && b.listed);
           if (books.length === 0) return null;
           return (
-            <div key={wing}>
-              <h2 className={`font-display text-lg ${ACCENT[wing]}`}>{WING_LABEL[wing]}</h2>
+            <div key={category.id}>
+              <h2 className={`font-display text-lg ${ACCENT_TEXT[category.accent]}`}>
+                {category.label}
+              </h2>
               <ul className="mt-3 space-y-2 text-sm">
                 {books.map((book) => (
                   <li key={book.slug}>

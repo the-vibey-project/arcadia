@@ -88,8 +88,7 @@ export default function HelpPage() {
         </p>
 
         <p>
-          Something here unclear, or not working as described?{' '}
-          <Link href="/contact">Tell us</Link>.
+          Something here unclear, or not working as described? <Link href="/contact">Tell us</Link>.
         </p>
       </div>
     </article>

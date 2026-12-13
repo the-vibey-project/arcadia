@@ -1,4 +1,4 @@
-// XP per learner per local day in D1's `activity_day` (migrations/0008): one row a day, so a
+// XP per learner per local day in D1's `activity_day` (migrations/0001_baseline.sql): one row a day, so a
 // year of daily use is 365 rows. A day counts toward the streak once anything that counts
 // lands on it; a check alone adds XP but leaves the flag as it was.
 import type { ActivityStoreInterface } from '@arcadia/application';

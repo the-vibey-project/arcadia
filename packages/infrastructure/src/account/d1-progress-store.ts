@@ -1,4 +1,4 @@
-// A learner's finished lessons in D1's `lesson_progress` table (migrations/0003). One row per
+// A learner's finished lessons in D1's `lesson_progress` table (migrations/0001_baseline.sql). One row per
 // (user, lesson), and the first record of a lesson is kept: a later claim, earlier or not,
 // writes nothing. So an account writes at most one row per lesson, ever, and no stream of
 // requests can spend D1's free daily writes (SyncProgress also drops unknown lessons). A

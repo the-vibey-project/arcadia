@@ -10,14 +10,14 @@ describe('the tax wording', () => {
   it('says in the terms that sales tax is added at checkout', () => {
     const terms = source('app/terms/page.tsx');
     expect(terms).toContain(
-      'in US dollars, before sales tax. Where sales tax applies, Stripe works it out from your billing address and adds it at checkout, so you see the total before you pay.',
+      'in {currencyName()}, before sales tax. Where sales tax applies, Stripe works it out from your billing address and adds it at checkout, so you see the total before you pay.',
     );
     expect(terms).not.toContain('include tax');
   });
 
   it('says on the pricing page that prices are plus sales tax', () => {
     expect(source('app/pricing/page.tsx')).toContain(
-      'Prices are in US dollars, plus sales tax where it applies.',
+      'Prices are in {currencyName()}, plus sales tax where it applies.',
     );
   });
 

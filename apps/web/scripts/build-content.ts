@@ -19,7 +19,7 @@ import { coverSvg, feedTemplate } from './podcast-feed';
 import { ogCardSvg } from './og-card';
 import { llmsDoc, sitemapEntries } from './search-files';
 import { keyFileToWrite } from './indexnow';
-import { SITE_ORIGIN } from '../lib/site';
+import { SITE, SITE_ORIGIN } from '../lib/site';
 import { SiteConfigLoader } from '@arcadia/infrastructure';
 import sharpModule from 'sharp';
 
@@ -67,9 +67,27 @@ import {
   type MediaIndexFile,
 } from '@arcadia/application';
 
+/** A course's shelf: the category its book.yaml names, or the site's first. */
+function categoryFor(book: string, category: string | undefined): string {
+  const ids = SITE.categories.map((c) => c.id);
+  const id = category ?? ids[0];
+  if (id === undefined || !ids.includes(id)) {
+    throw new Error(
+      `${book}/book.yaml: category "${String(category)}" is not one of arcadia.config.ts's categories (${ids.join(', ')})`,
+    );
+  }
+  return id;
+}
+
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
-// Fails the build, before anything else, on a misspelt or invalid setting in arcadia.config.ts.
-await new SiteConfigLoader().load(join(repo, 'arcadia.config.ts'));
+// Fails the build, before anything else, on a misspelt or invalid setting in arcadia.config.ts,
+// then hands the checked settings to vite.config.ts (its build-time constants) as JSON.
+const checkedSite = await new SiteConfigLoader().load(join(repo, 'arcadia.config.ts'));
+await mkdir(join(repo, 'apps/web/.content'), { recursive: true });
+await writeFile(
+  join(repo, 'apps/web/.content/site.json'),
+  `${JSON.stringify(checkedSite, null, 2)}\n`,
+);
 const generated = join(repo, 'content/generated');
 const out = join(repo, 'apps/web/.content/catalog.json');
 const mediaOut = join(repo, 'apps/web/.content/media.json');
@@ -162,7 +180,7 @@ interface Manifest {
   }[];
 }
 
-const searchText = new SearchText();
+const searchText = new SearchText({ blockTraining: SITE.crawlers.blockTraining });
 /** Openings of locked lessons' summaries, which no prerendered page may carry (lib/seo-check.ts). */
 const lockedSummaries: string[] = [];
 const originalUrls = new OriginalUrls();
@@ -507,7 +525,7 @@ async function buildBook(
     title: manifest.title,
     generatedOn: manifest.generatedOn,
     ...(config.details === undefined ? {} : { details: config.details }),
-    wing: config.wing,
+    category: categoryFor(manifest.bookSlug, config.category),
     listed: config.listed !== false,
     assignments,
     textRights: manifest.rights.text,
@@ -539,7 +557,10 @@ const feeds = books.flatMap((b) => {
   const etag = createHash('sha256').update(template).digest('hex').slice(0, 16);
   return [{ slug: b.slug, title: b.title, etag, template, lessons }];
 });
-await writeFile(podcastOut, `${JSON.stringify({ contract: 'arcadia.podcast/v1', books: feeds })}\n`);
+await writeFile(
+  podcastOut,
+  `${JSON.stringify({ contract: 'arcadia.podcast/v1', books: feeds })}\n`,
+);
 // A cover is drawn only when it is missing or its course was renamed: sharp is the slow part.
 await mkdir(coversOut, { recursive: true });
 const drawn: Record<string, string> = existsSync(coverTitles)

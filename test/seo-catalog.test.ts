@@ -25,9 +25,7 @@ describe('the catalog’s search fields', () => {
     const essays = lessons('essay-collection');
     expect(essays).toHaveLength(100);
     for (const l of essays) {
-      expect(l.original).toMatch(
-        /^https:\/\/blog\.example\.com\/essays\/[a-z0-9-]+$/,
-      );
+      expect(l.original).toMatch(/^https:\/\/blog\.example\.com\/essays\/[a-z0-9-]+$/);
     }
     expect(new Set(essays.map((l) => l.original)).size).toBe(100);
   });

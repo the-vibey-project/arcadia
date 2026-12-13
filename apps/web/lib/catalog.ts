@@ -1,7 +1,9 @@
 // Server-side lookups over the compiled catalog. Imported only by server components, so
 // the JSON is read at build/prerender time and never shipped to the browser whole.
 import compiled from '../.content/catalog.json';
+import type { SiteCategory } from '@arcadia/domain';
 import type { SiteBook, SiteCatalog, SiteChapter, SiteLesson } from './catalog-types';
+import { SITE } from './site';
 
 export const catalog = compiled as SiteCatalog;
 
@@ -49,36 +51,21 @@ export const groupHref = (book: string) => `/courses/${book}/group`;
 export const lessonHref = (book: string, chapter: string, lesson: string) =>
   `/courses/${book}/${chapter}/${lesson}`;
 
-export const WING_LABEL = {
-  faith_culture: 'Faith & Culture',
-  code_ai: 'Code & AI',
-  bridge: 'Faith & Technology',
-} as const;
+/** The text colour of each accent (theme.accents in arcadia.config.ts). */
+export const ACCENT_TEXT = ['text-faith', 'text-code', 'text-bridge'] as const;
 
-/** What a course is called in each wing, and what its chapters and lessons are. */
-export const COURSE_KIND = {
-  faith_culture: {
-    label: 'Book study',
-    chapter: 'Chapter',
-    chapters: 'chapters',
-    lesson: 'lesson',
-    lessons: 'short lessons',
-  },
-  code_ai: {
-    label: 'Build-along',
-    chapter: 'Chapter',
-    chapters: 'chapters',
-    lesson: 'lesson',
-    lessons: 'short lessons',
-  },
-  bridge: {
-    label: 'Essay track',
-    chapter: 'Theme',
-    chapters: 'themes',
-    lesson: 'essay',
-    lessons: 'essays',
-  },
-} as const;
+/** The site's categories, in the order the home page shows them. */
+export const categories: readonly SiteCategory[] = SITE.categories;
+
+/**
+ * A course's category: its label, accent and what its chapters and lessons are called. The
+ * content build has already refused an unknown id, so the fallback is never reached in a build.
+ */
+export function categoryOf(book: { readonly category: string }): SiteCategory {
+  const found = categories.find((c) => c.id === book.category) ?? categories[0];
+  if (found === undefined) throw new Error('arcadia.config.ts has no categories');
+  return found;
+}
 
 /** The card and course-page wording for how much of a course is free. */
 export const freeOffer = (book: { readonly allFree: boolean }) =>

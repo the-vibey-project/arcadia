@@ -20,7 +20,7 @@ books:
 `;
 
 const BOOK = `title: Sample Book
-wing: faith_culture
+category: books
 rights:
   text: excerpt
   audio: excerpt
@@ -116,9 +116,7 @@ describe('CatalogLoader', () => {
     await expect(loader.stageEntry('vibey-paper')).rejects.toThrow(
       'root "git" is not set on this machine: add it to content/sources/roots.local.yaml or set ARCADIA_ROOT_GIT',
     );
-    await expect(loader.stageEntry('sample-book')).rejects.toThrow(
-      'ARCADIA_ROOT_PRIVATE_DRIVE',
-    );
+    await expect(loader.stageEntry('sample-book')).rejects.toThrow('ARCADIA_ROOT_PRIVATE_DRIVE');
     await expect(loader.stageEntry('nope')).rejects.toThrow('nope is not in catalog.yaml');
   });
 
@@ -132,7 +130,7 @@ describe('CatalogLoader', () => {
     const book = await loader.book('b');
     expect(book).toEqual({
       title: 'Sample Book',
-      wing: 'faith_culture',
+      category: 'books',
       rights: {
         text: 'excerpt',
         audio: 'excerpt',
@@ -148,7 +146,7 @@ describe('CatalogLoader', () => {
   });
 
   it('reads a bare group setting, and refuses a guide outside the manuscript folder', async () => {
-    const base = 'title: B\nwing: bridge\nrights: { text: full, audio: none }\n';
+    const base = 'title: B\nrights: { text: full, audio: none }\n';
     const bare = await new CatalogLoader(
       await sources({ 'b/book.yaml': `${base}group: { guide: guide.md }\n` }),
     ).book('b');
@@ -162,7 +160,7 @@ describe('CatalogLoader', () => {
 
   it('reads a source URL, ending it with a slash, and refuses one that is not https', async () => {
     const at = (url: string) =>
-      `title: B\nwing: code_ai\nrights: { text: full, audio: none }\nsourceUrl: ${url}\n`;
+      `title: B\nrights: { text: full, audio: none }\nsourceUrl: ${url}\n`;
     const read = async (url: string) =>
       new CatalogLoader(await sources({ 'b/book.yaml': at(url) })).book('b');
     expect((await read('https://github.com/o/r/blob/main/docs')).sourceUrl).toBe(
@@ -175,7 +173,7 @@ describe('CatalogLoader', () => {
   });
 
   it('reads a book details block, leaving out what it does not say', async () => {
-    const base = 'title: B\nwing: faith_culture\nrights: { text: full, audio: none }\n';
+    const base = 'title: B\nrights: { text: full, audio: none }\n';
     const read = async (extra: string) =>
       new CatalogLoader(await sources({ 'b/book.yaml': `${base}${extra}` })).book('b');
     expect(
@@ -198,7 +196,7 @@ describe('CatalogLoader', () => {
   });
 
   it('reads where a book was published first, defaulting a docs base to its source URL', async () => {
-    const base = 'title: B\nwing: bridge\nrights: { text: full, audio: none }\n';
+    const base = 'title: B\nrights: { text: full, audio: none }\n';
     const read = async (extra: string) =>
       new CatalogLoader(await sources({ 'b/book.yaml': `${base}${extra}` })).book('b');
     expect(
@@ -220,7 +218,7 @@ describe('CatalogLoader', () => {
 
   it('reads an outline, either part alone or both', async () => {
     const at = (outline: string) =>
-      `title: B\nwing: code_ai\nrights: { text: full, audio: none }\noutline: ${outline}\n`;
+      `title: B\nrights: { text: full, audio: none }\noutline: ${outline}\n`;
     const read = async (outline: string) =>
       (await new CatalogLoader(await sources({ 'b/book.yaml': at(outline) })).book('b')).outline;
     expect(await read('{ promote: [paper.md], omit: [References] }')).toEqual({
@@ -229,7 +227,7 @@ describe('CatalogLoader', () => {
     });
     expect(await read('{ omit: [References] }')).toEqual({ omit: ['References'] });
     expect(await read('{ promote: [paper.md] }')).toEqual({ promote: ['paper.md'] });
-    const maths = 'title: B\nwing: code_ai\nrights: { text: full, audio: none }\nmath: true\n';
+    const maths = 'title: B\nrights: { text: full, audio: none }\nmath: true\n';
     expect((await new CatalogLoader(await sources({ 'b/book.yaml': maths })).book('b')).math).toBe(
       true,
     );
@@ -237,7 +235,7 @@ describe('CatalogLoader', () => {
   });
 
   it('reads latex fences only for a book that renders math', async () => {
-    const base = 'title: B\nwing: code_ai\nrights: { text: full, audio: none }\n';
+    const base = 'title: B\nrights: { text: full, audio: none }\n';
     const read = async (yaml: string) =>
       (await new CatalogLoader(await sources({ 'b/book.yaml': base + yaml })).book('b')).latex;
     expect(await read('math: true\nlatex: { preamble: figures.tex }\n')).toEqual({
@@ -276,7 +274,7 @@ books:
   });
 
   it('reads listed: false, and leaves listed out otherwise', async () => {
-    const base = 'title: B\nwing: bridge\nrights: { text: full, audio: none }\n';
+    const base = 'title: B\nrights: { text: full, audio: none }\n';
     const hidden = await new CatalogLoader(
       await sources({ 'b/book.yaml': `${base}listed: false\n` }),
     ).book('b');
@@ -288,16 +286,14 @@ books:
   });
 
   it('leaves optional book fields out rather than undefined', async () => {
-    const minimal =
-      'title: B\nwing: code_ai\nrights: { text: full, audio: none }\nsegmentation: {}\n';
+    const minimal = 'title: B\nrights: { text: full, audio: none }\nsegmentation: {}\n';
     const book = await new CatalogLoader(await sources({ 'b/book.yaml': minimal })).book('b');
     expect(book).toEqual({
       title: 'B',
-      wing: 'code_ai',
       rights: { text: 'full', audio: 'none' },
       segmentation: {},
     });
-    const bare = 'title: B\nwing: bridge\nrights: { text: full, audio: none }\n';
+    const bare = 'title: B\nrights: { text: full, audio: none }\n';
     expect(
       await new CatalogLoader(await sources({ 'b/book.yaml': bare })).book('b'),
     ).not.toHaveProperty('segmentation');

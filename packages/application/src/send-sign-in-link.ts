@@ -7,19 +7,20 @@ import type {
   SignInLinkRequest,
 } from './interfaces/account-ports.interface';
 import { EmailKit } from './email/email-kit';
+import type { EmailKitInterface } from './email/interfaces/email-kit.interface';
 
 export const SIGN_IN_LINK_MINUTES = 10;
 
-const SITE = 'Arcadia';
-
-const kit = new EmailKit();
-
 export class SendSignInLink implements SendSignInLinkInterface {
-  constructor(private readonly sender: EmailSenderInterface) {}
+  constructor(
+    private readonly sender: EmailSenderInterface,
+    /** The email design system, in the site's brand; its name signs the email. */
+    private readonly kit: EmailKitInterface = new EmailKit(),
+  ) {}
 
   run({ email, url }: SignInLinkRequest): Promise<void> {
     const site = new URL(url);
-    const subject = `Your sign-in link for ${SITE}`;
+    const subject = `Your sign-in link for ${this.kit.siteName}`;
     const expiry = `It works once and expires in ${SIGN_IN_LINK_MINUTES} minutes.`;
     const ignore =
       'If you did not ask to sign in, ignore this email: nothing happens without the link.';
@@ -29,7 +30,7 @@ export class SendSignInLink implements SendSignInLinkInterface {
       to: email,
       subject,
       text: [
-        `Sign in to ${SITE}:`,
+        `Sign in to ${this.kit.siteName}:`,
         '',
         url,
         '',
@@ -37,29 +38,29 @@ export class SendSignInLink implements SendSignInLinkInterface {
         ignore,
         '',
         '--',
-        `${SITE} · ${site.origin}`,
+        `${this.kit.siteName} · ${site.origin}`,
         why,
         '',
       ].join('\n'),
       // A whole document, not a fragment: some filters score bare HTML as machine-made junk.
-      html: kit.page({
+      html: this.kit.page({
         title: subject,
-        preheader: `Your ${SITE} sign-in link. ${expiry}`,
+        preheader: `Your ${this.kit.siteName} sign-in link. ${expiry}`,
         kicker: 'Sign in',
         body: [
-          kit.eyebrow('Your sign-in link'),
-          kit.heading('Welcome back.'),
-          kit.paragraph(
-            `Tap the button to sign in to ${SITE} on this device. Your progress, streak and grades are waiting.`,
+          this.kit.eyebrow('Your sign-in link'),
+          this.kit.heading('Welcome back.'),
+          this.kit.paragraph(
+            `Tap the button to sign in to ${this.kit.siteName} on this device. Your progress, streak and grades are waiting.`,
           ),
-          kit.button(`Sign in to ${SITE}`, url),
-          kit.small(`${expiry} ${ignore}`),
-          kit.rule(),
-          kit.small('Or paste this address into your browser:'),
-          kit.code(url),
+          this.kit.button(`Sign in to ${this.kit.siteName}`, url),
+          this.kit.small(`${expiry} ${ignore}`),
+          this.kit.rule(),
+          this.kit.small('Or paste this address into your browser:'),
+          this.kit.code(url),
         ].join('\n'),
-        footer: kit.footer(
-          [why, `${SITE} · Built from the books and the code.`],
+        footer: this.kit.footer(
+          [why, `${this.kit.siteName} · Built from the books and the code.`],
           [{ text: site.host, href: site.origin }],
         ),
       }),

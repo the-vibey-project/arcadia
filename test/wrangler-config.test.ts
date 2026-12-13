@@ -20,11 +20,7 @@ describe('wrangler.jsonc', () => {
   it('gives complimentary Pro in production to exactly the owner’s three sign-ins', () => {
     const entries = (config.vars?.COMP_PRO_ACCOUNTS ?? '').split(',').map((e) => e.trim());
     expect(entries.sort()).toEqual(
-      [
-        'email:owner@example.com',
-        'github:1234567',
-        'google:owner@example.com',
-      ].sort(),
+      ['email:owner@example.com', 'github:1234567', 'google:owner@example.com'].sort(),
     );
     expect(() => PaidAccessList.parse(config.vars?.COMP_PRO_ACCOUNTS ?? '')).not.toThrow();
   });

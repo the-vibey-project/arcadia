@@ -2,11 +2,17 @@
 // SDK's Node defaults (node:http, synchronous HMAC) do not exist there.
 import Stripe from 'stripe';
 
-export function createStripeClient(apiKey: string): Stripe {
+/** How the site introduces itself to Stripe: its name and production origin (SiteConfig). */
+export interface StripeAppInfo {
+  readonly name: string;
+  readonly url: string;
+}
+
+export function createStripeClient(apiKey: string, appInfo: StripeAppInfo): Stripe {
   return new Stripe(apiKey, {
     httpClient: Stripe.createFetchHttpClient(),
     maxNetworkRetries: 2,
-    appInfo: { name: 'arcadia', url: 'https://arcadia.example.com' },
+    appInfo: { name: appInfo.name, url: appInfo.url },
   });
 }
 

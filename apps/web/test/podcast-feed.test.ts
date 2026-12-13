@@ -14,7 +14,7 @@ const lesson = (chapter: string, slug: string, index: number, title: string) => 
 const BOOK = {
   slug: 'bk',
   title: 'Faith & <Code>',
-  wing: 'bridge',
+  category: 'general',
   listed: true,
   assignments: [],
   textRights: 'full',

@@ -25,7 +25,7 @@ export interface ExamBankInterface {
   book(slug: string): Promise<readonly QuizItem[]>;
 }
 
-/** Weekly challenge and final assessment attempts: `assessment_attempt` (migration 0013). */
+/** Weekly challenge and final assessment attempts: `assessment_attempt` (migrations/0001_baseline.sql). */
 export interface AssessmentStoreInterface {
   /** Stores the week's challenge score unless one exists: true when this one was stored. */
   recordChallenge(

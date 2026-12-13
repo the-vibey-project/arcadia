@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { isoDate, type IsoDate } from '@arcadia/domain';
 import { MAX_CONTACT_PER_DAY, SendContactMessage, type ContactInput } from '../src/contact';
+import { DEFAULT_BRAND, EmailKit } from '../src/email/email-kit';
 import type {
   CaptchaInterface,
   ContactQuotaInterface,
@@ -86,9 +87,7 @@ describe('SendContactMessage', () => {
   it('keeps the subject on one line', async () => {
     const { contact, sender } = setup();
     await contact.run(input({ name: 'Ann\nBcc: x@evil.test' }));
-    expect(sender.sent[0]?.subject).toBe(
-      'Arcadia: Billing or refund from Ann Bcc: x@evil.test',
-    );
+    expect(sender.sent[0]?.subject).toBe('Arcadia: Billing or refund from Ann Bcc: x@evil.test');
   });
 
   it('escapes HTML in the message', async () => {
@@ -159,6 +158,24 @@ describe('SendContactMessage', () => {
     expect(await contact.run(input())).toEqual({ status: 'full' });
     expect(sender.sent).toHaveLength(MAX_CONTACT_PER_DAY);
     expect(quota.counts.get(TODAY)).toBe(MAX_CONTACT_PER_DAY);
+  });
+
+  it("signs the subject with the site's name and keeps to the site's daily share", async () => {
+    const sender = new FakeSender();
+    const quota = new FakeQuota();
+    const contact = new SendContactMessage(
+      new FakeCaptcha(),
+      quota,
+      clock,
+      sender,
+      TO,
+      () => undefined,
+      new EmailKit({ ...DEFAULT_BRAND, name: 'Olympus' }),
+      1,
+    );
+    expect(await contact.run(input())).toEqual({ status: 'sent' });
+    expect(await contact.run(input())).toEqual({ status: 'full' });
+    expect(sender.sent[0]?.subject).toMatch(/^Olympus: /);
   });
 
   it("junk and bots use none of the day's allowance", async () => {

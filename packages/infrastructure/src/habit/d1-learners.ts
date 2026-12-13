@@ -1,4 +1,4 @@
-// A learner's time zone in D1's `learner` table (migrations/0008). SetTimeZone writes only
+// A learner's time zone in D1's `learner` table (migrations/0001_baseline.sql). SetTimeZone writes only
 // when it changed, so this is one row a learner and almost never a write.
 import type { LearnerStoreInterface } from '@arcadia/application';
 import type { D1Like } from '../account/d1-progress-store';
