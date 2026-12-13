@@ -1,0 +1,100 @@
+{
+  "contract": "arcadia.content-manifest/v1",
+  "bookSlug": "getting-started",
+  "title": "Getting started with Arcadia",
+  "generatedOn": "2026-12-13",
+  "rights": {
+    "text": "full",
+    "audio": "none"
+  },
+  "access": {
+    "free": "all"
+  },
+  "stats": {
+    "totalWords": 2125,
+    "publishedWords": 2125
+  },
+  "chapters": [
+    {
+      "id": "getting-started/what-arcadia-is",
+      "index": 0,
+      "title": "What Arcadia is",
+      "lessons": [
+        {
+          "id": "getting-started/what-arcadia-is/a-course-site-you-own",
+          "index": 0,
+          "title": "A course site you own",
+          "words": 421,
+          "minutes": 2,
+          "file": "lessons/01-what-arcadia-is/01-a-course-site-you-own.md"
+        }
+      ],
+      "sourceKey": "01"
+    },
+    {
+      "id": "getting-started/deploy-your-site",
+      "index": 1,
+      "title": "Deploy your site",
+      "lessons": [
+        {
+          "id": "getting-started/deploy-your-site/what-you-need-first",
+          "index": 0,
+          "title": "What you need first",
+          "words": 512,
+          "minutes": 3,
+          "file": "lessons/02-deploy-your-site/01-what-you-need-first.md"
+        }
+      ],
+      "sourceKey": "02"
+    },
+    {
+      "id": "getting-started/write-and-import-a-course",
+      "index": 2,
+      "title": "Write and import a course",
+      "lessons": [
+        {
+          "id": "getting-started/write-and-import-a-course/where-a-course-comes-from",
+          "index": 0,
+          "title": "Where a course comes from",
+          "words": 496,
+          "minutes": 3,
+          "file": "lessons/03-write-and-import-a-course/01-where-a-course-comes-from.md"
+        }
+      ],
+      "sourceKey": "03"
+    },
+    {
+      "id": "getting-started/practice-review-and-grades",
+      "index": 3,
+      "title": "Practice, review and grades",
+      "lessons": [
+        {
+          "id": "getting-started/practice-review-and-grades/practice-inside-a-lesson",
+          "index": 0,
+          "title": "Practice inside a lesson",
+          "words": 383,
+          "minutes": 2,
+          "file": "lessons/04-practice-review-and-grades/01-practice-inside-a-lesson.md"
+        }
+      ],
+      "sourceKey": "04"
+    },
+    {
+      "id": "getting-started/optional-services",
+      "index": 4,
+      "title": "Optional services",
+      "lessons": [
+        {
+          "id": "getting-started/optional-services/taking-payments",
+          "index": 0,
+          "title": "Taking payments",
+          "words": 313,
+          "minutes": 2,
+          "file": "lessons/05-optional-services/01-taking-payments.md"
+        }
+      ],
+      "sourceKey": "05"
+    }
+  ],
+  "audio": []
+}

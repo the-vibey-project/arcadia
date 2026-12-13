@@ -1,81 +1,27 @@
 # The importer reads ONLY the folders listed here (AGENTS.md, "Content: privacy and rights").
-# Paths are relative to a named root; each machine maps roots to real folders in
-# roots.local.yaml (gitignored) or ARCADIA_ROOT_<NAME> variables. `arcadia check` and
-# test/catalog-privacy.test.ts refuse any path in a personal, legal, medical, financial
-# or client folder, and `arcadia stage` re-checks every file before copying it.
+# Paths are relative to a named root. The reserved root `repo` always means this repository;
+# any other root is a name each machine maps to a real folder in roots.local.yaml (gitignored)
+# or an ARCADIA_ROOT_<NAME> variable, so no absolute path from anyone's computer is committed.
+# `arcadia check` and test/catalog-privacy.test.ts refuse any path in a personal, legal,
+# medical, financial or client folder, and `arcadia stage` re-checks every file before copying.
+#
+# To add your own course, add an entry like the commented one below, map its root in
+# roots.local.yaml, and run `npm run arcadia -- stage <course>` then `import <course>`.
 contract: arcadia.source-catalog/v1
 books:
-  sample-book:
-    manuscript: { root: private-drive, path: manuscripts/sample-book }
+  getting-started:
+    # The sample course, written for this repository and kept in it.
+    manuscript: { root: repo, path: content/manuscripts/getting-started }
     include: ['[0-9][0-9]_*.md']
-    # 00_phase*: the author's research notes, not the book. The bibliography is reference
-    # matter that would spend the excerpt budget without teaching anything.
-    exclude: ['00_phase*', '38_bibliography.md']
-    audio: { root: private-drive, path: audiobook/sample-book/chapters }
-  docs-course:
-    manuscript: { root: private-drive, path: manuscripts/docs-course }
-    # Chapter files are numbered 0_ to 10_ without zero padding.
-    include: ['[0-9]_*.md', '[0-9][0-9]_*.md']
-    # The bibliography is reference matter, not a lesson.
-    exclude: ['11_bibliography.md']
-    audio: { root: private-drive, path: audiobook/docs-course/chapters }
-  second-book:
-    manuscript: { root: private-drive, path: manuscripts/second-book }
-    include: ['[0-9][0-9]_*.md']
-    exclude: ['38_bibliography.md']
-    audio: { root: private-drive, path: audiobook/second-book/chapters }
-  essay-collection:
-    # Only the essays folder of the portfolio site: its blog, articles and case studies
-    # are not part of this course.
-    manuscript: { root: portfolio, path: src/content/essays }
-    include: ['*.md']
     exclude: []
-  docs-course-two:
-    # The docs-course repository (public, MIT): only these pages of its docs
-    # folder, in course order. Author pages first, then how it is built, then the novel and
-    # screenplay pages. Operator pages (configuration, deployment, releasing) stay out.
-    manuscript: { root: docs-course, path: docs }
-    files:
-      - GETTING_STARTED.md
-      - BOOKS_AND_KDP.md
-      - RESEARCH.md
-      - PROMPTS.md
-      - SKILLS.md
-      - AUDIOBOOKS.md
-      - AGENTS_DRIVING.md
-      - ARCHITECTURE.md
-      - adr/0006-onion-layers-and-interfaces.md
-      - adr/0008-tools-for-the-model.md
-      - adr/0010-chapters-are-drafted-in-order-in-one-stage.md
-      - adr/0013-fact-claims-need-a-quotation-the-code-found-in-a-page.md
-      - adr/0012-scripture-quotations-are-checked-against-bundled-translations.md
-      - TESTING.md
-      - NOVELS.md
-      - SCREENPLAYS.md
-  paper-course:
-    # The vibey repository (public, MIT): only these pages of its docs folder, in course
-    # order. The paper's argument, then ten of the decisions behind it, then the hands-on
-    # guides. Its other ADRs, plans, runbooks and the faith pages stay out.
-    manuscript: { root: vibey, path: docs }
-    files:
-      - paper.md
-      - architecture/decisions/0001-orchestrate-do-not-reimplement.md
-      - architecture/decisions/0003-event-sourced-ledger.md
-      - architecture/decisions/0004-no-loss-gate-on-handoff.md
-      - architecture/decisions/0005-smooth-weighted-round-robin.md
-      - architecture/decisions/0006-normalized-effort-ladder.md
-      - architecture/decisions/0007-rotate-at-boundaries.md
-      - architecture/decisions/0008-worktree-isolation.md
-      - architecture/decisions/0009-human-gates-are-parked-jobs.md
-      - architecture/decisions/0010-review-loopback-routing.md
-      - architecture/decisions/0039-convergence-driven-development.md
-      - guides/install.md
-      - guides/drive-a-project.md
-      - guides/local-models-ollama.md
-      - guides/convergence-driven-development.md
   learn-demo:
-    # The demo course, written for this repository and kept in it (content/fixtures): the
-    # reserved root `repo` always means this repository, with no configuration.
+    # The demo course, a small fixture kept in this repository (content/fixtures): the tests,
+    # the smoke test and the graded-course screens use it. It is unlisted.
     manuscript: { root: repo, path: content/fixtures/learn-demo }
     include: ['[0-9][0-9]_*.md']
     exclude: []
+  # my-course:
+  #   manuscript: { root: my-drive, path: books/my-course }
+  #   include: ['[0-9][0-9]_*.md']
+  #   exclude: ['00_notes*']
+  #   audio: { root: my-drive, path: audiobook/my-course }

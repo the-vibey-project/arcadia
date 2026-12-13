@@ -1,0 +1,326 @@
+# Practice for the sample course, written with its chapters and reviewed with them. It quotes
+# only this course.
+
+contract: arcadia.practice/v2
+lessons:
+  getting-started/what-arcadia-is/a-course-site-you-own:
+    reviewed: true
+    summary:
+      Arcadia is an open-source course site under the MIT licence. Courses are made of chapters
+      and short lessons, with checks, spaced flashcards, quizzes and certificates on top, and
+      every one of those extras is optional. It runs on Cloudflare's free plan by prerendering
+      every page, compiling lessons on your machine and never hashing passwords.
+    checks:
+      - prompt: Which parts of a course can be left out entirely?
+        choices:
+          - Practice, quizzes, audio and payments
+          - The lessons themselves
+          - The chapters that hold the lessons
+          - None; every feature must be set up first
+        answer: 0
+        explain: Practice, quizzes, audio and payments each switch on when you add them, and the site
+          works without any of them.
+      - prompt: Why does a request to an Arcadia site usually cost so little CPU?
+        choices:
+          - The server caches each lesson after its first visit
+          - Every page is prerendered when you build the site
+          - Lessons are compiled from Markdown on every request
+          - Pages are rendered in the learner's browser only
+        answer: 1
+        explain: Every page is prerendered at build time, so a request mostly hands back a finished file.
+      - prompt: Why does Arcadia avoid password sign-in?
+        choices:
+          - Passwords are against Cloudflare's terms
+          - Learners prefer usernames to email addresses
+          - Hashing passwords would spend the server's few milliseconds of CPU
+          - Passwords cannot be stored in D1
+        answer: 2
+        explain: Passkeys, email links and providers such as GitHub keep the server from hashing passwords.
+    cards:
+      - front: What licence is Arcadia released under?
+        back: The MIT licence, so the code is yours to run, change and share.
+        quote: It is open source under the MIT licence, so the code is yours to run, change and share.
+      - front: Where are lessons compiled from Markdown?
+        back: On your machine when you build, never on the server.
+        quote: Lessons are compiled from Markdown on your machine, never on the server.
+      - front: When does the site email you about its free-plan usage?
+        back: When a limit is 70 percent used, if an analytics token is set.
+        quote: emails you when a free-plan limit is 70 percent used, long before anything stops working.
+    exam:
+      - prompt: How long is a lesson on Arcadia meant to take?
+        choices:
+          - About an hour, like a lecture
+          - Five to ten minutes
+          - As long as its whole chapter
+          - Under one minute
+        answer: 1
+        explain: Each chapter is made of lessons short enough to read in five to ten minutes.
+        quote: each chapter of lessons short enough to read in five to ten minutes
+      - prompt: Which Cloudflare service holds the files learners pay for?
+        choices:
+          - Workers
+          - D1
+          - R2, which is optional
+          - Pages
+        answer: 2
+        explain: Workers answer requests, D1 is the database, and R2 optionally holds paid files.
+        quote: optionally R2 for files learners pay for
+
+  getting-started/deploy-your-site/what-you-need-first:
+    reviewed: true
+    summary:
+      You need a copy of the code, a free Cloudflare account and an address. The setup script asks
+      for your site's name, address and owner, writes the config file, creates the database and a
+      local vars file, and tells you which secrets to add. One command deploys; the build refuses
+      pages without a title, description or search tag. The config file holds only what differs
+      from the defaults, and the build checks it every time.
+    checks:
+      - prompt: Where do the site's secrets go?
+        choices:
+          - Into the config file, next to the site's name
+          - Into Wrangler's secret store, never into tracked files
+          - Into the README so other operators can find them
+          - Into the database's first migration
+        answer: 1
+        explain: Secrets are never written into files the repository tracks; each goes into a prompt
+          that wrangler secret put opens.
+      - prompt: How do you sign in locally when no email provider is set up?
+        choices:
+          - You cannot; email is required
+          - With a test password printed by the setup
+          - With the sign-in link printed in the server's terminal
+          - By editing the database by hand
+        answer: 2
+        explain: Sign-in links are printed in that terminal instead of being emailed.
+      - prompt: What happens when the config file has a misspelt setting?
+        choices:
+          - The setting is ignored and its default is used
+          - The live site shows an error page
+          - Nothing until the next deploy
+          - The build fails and names the setting
+        answer: 3
+        explain: A misspelt setting fails the build with a message naming it, so you find out at once.
+    cards:
+      - front: What is a shelf on the home page?
+        back: A category with a label, a short blurb and an accent colour.
+        quote: A shelf is a category with a label, a short blurb and an accent colour.
+      - front: What ends every deploy from the GitHub workflows?
+        back: A smoke test that fetches the important pages and fails loudly if one is wrong.
+        quote: Each deploy ends with a smoke test that fetches the important pages and fails loudly if one is wrong.
+      - front: What does a setting you leave out of the config file get?
+        back: Its default.
+        quote: Every setting you leave out keeps a sensible default
+    exam:
+      - prompt: Which pages does the build refuse to deploy?
+        choices:
+          - Pages longer than a set number of words
+          - Pages missing a title, a description or the search-engine tag
+          - Pages that link to another site
+          - Pages without a picture
+        answer: 1
+        explain: The build refuses a page missing its title, its description, or the tag that tells
+          search engines what to do with it.
+        quote: The build refuses to deploy a page that is missing its title, its description, or the tag that tells search engines what to do with it
+      - prompt: What do you need before your first deploy?
+        choices:
+          - A paid Cloudflare plan and a Stripe account
+          - A copy of the code, a free Cloudflare account and an address
+          - An email provider and an audiobook
+          - A server of your own to host the database
+        answer: 1
+        explain: The three things are a copy of the code, a free Cloudflare account and a domain (or
+          the address Cloudflare gives every Worker).
+        quote: You need three things before your first deploy.
+
+  getting-started/write-and-import-a-course/where-a-course-comes-from:
+    reviewed: true
+    summary:
+      A course starts as Markdown or documents pandoc can read; each file is a chapter and its
+      second-level headings divide it into lessons. The importer reads only the folders listed in
+      the catalog, and a privacy guard refuses personal-looking folders. Import writes one Markdown
+      file per lesson, which you commit. Paid lessons go to a private bucket. Claude can draft
+      practice, but only reviewed practice reaches learners.
+    checks:
+      - prompt: How does a manuscript file become lessons?
+        choices:
+          - Every paragraph becomes its own lesson
+          - Its second-level headings divide it into lessons
+          - The importer guesses where each lesson ends
+          - Each file is one lesson, however long
+        answer: 1
+        explain: Each file is a chapter, and its second-level headings divide it into lessons.
+      - prompt: What may the importer read on your computer?
+        choices:
+          - Your whole home folder
+          - Any folder with Markdown in it
+          - Only the folders listed in the catalog
+          - Only the Desktop
+        answer: 2
+        explain: The importer reads only the folders you list in the catalog, and nothing else.
+      - prompt: What happens to practice that a model drafts?
+        choices:
+          - It is published at once
+          - It waits, marked unreviewed, until you approve it
+          - It replaces the lesson's text
+          - It is emailed to learners for review
+        answer: 1
+        explain: Drafts are never published on their own; only reviewed practice reaches learners.
+    cards:
+      - front: Why should you commit the files the import writes?
+        back: They are what the site is built from, and changes to them show up in review.
+        quote: they are what the site is built from, and a change to them shows up in review like any other change.
+      - front: Where do paid lessons go instead of the public files?
+        back: A private bucket, from which the server hands them only to learners whose plan includes them.
+        quote: Paid lessons are kept out of the public files entirely and uploaded to a private bucket instead
+      - front: How much of an excerpted book does the importer publish by default?
+        back: At most ten percent of its words.
+        quote: the importer publishes at most the share of its words that your configuration allows, ten percent unless you change it.
+    exam:
+      - prompt: Why does no absolute path from your computer reach the repository?
+        choices:
+          - Roots are mapped to real folders in a file that is never committed
+          - The importer deletes paths after reading them
+          - Git refuses absolute paths
+          - Paths are encrypted before commit
+        answer: 0
+        explain: Roots map to real folders in roots.local.yaml, which is never committed.
+        quote: so no absolute path from your computer ever reaches the repository.
+      - prompt: What does the drafting command spend before you add --yes?
+        choices:
+          - A small sample budget
+          - Whatever the estimate says
+          - Nothing; it prints an estimate first
+          - One lesson's worth
+        answer: 2
+        explain: It prints an estimate of what the drafting would cost and spends nothing until you
+          add --yes.
+        quote: spends nothing until you add
+
+  getting-started/practice-review-and-grades/practice-inside-a-lesson:
+    reviewed: true
+    summary:
+      A reviewed lesson ends with a summary and multiple-choice checks graded on the server, so the
+      answers never ship with the page. Its key ideas become flashcards scheduled for daily review,
+      at most twenty due and five new a day. Streaks are worked out from active days, with freezes
+      for missed ones. Quizzes, weekly challenges and a final assessment make a graded course, and
+      seventy percent with nothing missing earns a verifiable certificate.
+    checks:
+      - prompt: Why can reading a lesson page's source not reveal the answers?
+        choices:
+          - The answers are hidden with CSS
+          - The answers are encrypted in the page
+          - The server keeps the answer key and grades each choice
+          - The page is rendered as an image
+        answer: 2
+        explain: The answers never ship with the page; the server keeps the answer key.
+      - prompt: How many cards can a day's review hold at most?
+        choices:
+          - Ten due cards and ten new ones
+          - Twenty due cards and five new ones
+          - Fifty cards of any kind
+          - Every card the learner has ever seen
+        answer: 1
+        explain: A day's review holds at most twenty cards that are due and five new ones.
+      - prompt: What happens to a streak on a missed day?
+        choices:
+          - It always ends
+          - It is halved
+          - A streak freeze is spent instead, if the learner has one
+          - Nothing; missed days are ignored
+        answer: 2
+        explain: A missed day spends a streak freeze instead of ending the streak.
+    cards:
+      - front: Why does a check explain its answer even after a wrong pick?
+        back: Seeing the right answer after a mistake is still useful practice.
+        quote: seeing the right answer after a mistake is still useful practice
+      - front: How many streak freezes can a learner hold?
+        back: At most two; one to start, and another for every seven days in a row.
+        quote: a learner starts with one and earns another for every seven days in a row, holding at most two
+      - front: How can anyone confirm a certificate is real?
+        back: By following its link to its public page.
+        quote: Every certificate has a public page, so anyone can confirm it is real by following its link.
+    exam:
+      - prompt: How is the course grade weighted?
+        choices:
+          - Quizzes 45, final 30, challenges 15, checks 10 percent
+          - Final 70, quizzes 30 percent
+          - Equal parts for every piece of work
+          - Checks 45, quizzes 30, final 15, challenges 10 percent
+        answer: 0
+        explain: The course grade weighs quizzes at 45 percent, the final at 30, the weekly challenges
+          at 15 and the lesson checks at 10.
+        quote: The course grade weighs quizzes at 45 percent, the final at 30, the weekly challenges at 15 and
+      - prompt: When does the final assessment open?
+        choices:
+          - On the first day of the course
+          - After every lesson is done and three weekly challenges are behind the learner
+          - After the learner passes one quiz
+          - Only when the course author opens it by hand
+        answer: 1
+        explain: After every lesson is done and three weekly challenges are behind them, the final
+          assessment opens.
+        quote: After every lesson is done and three weekly challenges are behind them, the final assessment opens.
+
+  getting-started/optional-services/taking-payments:
+    reviewed: true
+    summary:
+      Stripe can sell a monthly plan, a yearly plan and a lifetime pass, each optional. Access
+      changes only in the webhook Stripe calls, never on the page after checkout. Brevo sends
+      sign-in links, contact messages and daily reminders inside a rationed daily budget; without a
+      key, they print in the server's log. Kokoro can narrate lessons on a Mac with Apple silicon,
+      and narrated courses become private podcast feeds for the paid tier.
+    checks:
+      - prompt: Where does a learner's access change after they pay?
+        choices:
+          - On the page they land on after checkout
+          - Only in the webhook Stripe calls
+          - When they next sign in
+          - When the site owner approves it
+        answer: 1
+        explain: Access changes in exactly one place, the webhook, which reads the customer back from Stripe.
+      - prompt: Why does Arcadia ration the daily email budget between kinds of email?
+        choices:
+          - So a busy day of reminders can never stop learners from signing in
+          - To make every email arrive at the same time
+          - Because Brevo charges per kind of email
+          - To keep emails short
+        answer: 0
+        explain: Rationing means reminders can never use up the budget sign-in links need.
+      - prompt: What does Kokoro currently need to narrate lessons?
+        choices:
+          - A paid cloud account
+          - An internet connection to a speech service
+          - A Mac with Apple silicon
+          - An audiobook of the course
+        answer: 2
+        explain: Kokoro is a small text-to-speech model that runs on your own computer; it currently
+          needs a Mac with Apple silicon.
+    cards:
+      - front: What does the pricing page say when there is no Stripe key?
+        back: That payments are not open yet.
+        quote: Without a Stripe key, the pricing page simply says payments are not open yet.
+      - front: When does a learner get a daily reminder?
+        back: In their own morning, and only with cards due or a streak to keep.
+        quote: Daily reminders go out in each learner's own morning, and only when they have cards due or a streak to keep.
+      - front: What stops a learner's podcast feed link from working?
+        back: Leaving the paid tier, or resetting the link from their account page.
+        quote: which stops working if they leave the paid tier or reset it from their account page.
+    exam:
+      - prompt: Where do sign-in links go when no email key is set?
+        choices:
+          - Nowhere; sign-in is disabled
+          - Into the server's log
+          - Into the database for the owner to send
+          - To the site owner's inbox
+        answer: 1
+        explain: Without an email key, links and messages are printed in the server's log.
+        quote: Without an email key, links and messages are printed in the server's log
+      - prompt: How many emails a day does Brevo's free plan allow?
+        choices:
+          - '100'
+          - '300'
+          - '1,000'
+          - Unlimited
+        answer: 1
+        explain: Brevo's free plan allows 300 emails a day.
+        quote: whose free plan allows 300 emails a day

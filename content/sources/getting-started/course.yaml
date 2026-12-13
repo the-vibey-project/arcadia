@@ -1,0 +1,205 @@
+# The sample course's coursework (arcadia.course/v2): three quizzes, hand-written with the
+# chapters. Each question rests on a sentence its unit's lessons really contain (QuizPolicy).
+
+contract: arcadia.course/v2
+units:
+  - week: 1
+    title: Your site, live
+    lessons:
+      - getting-started/what-arcadia-is/a-course-site-you-own
+      - getting-started/deploy-your-site/what-you-need-first
+    assignments:
+      - getting-started/launch-checklist
+  - week: 2
+    title: Courses and how learners use them
+    lessons:
+      - getting-started/write-and-import-a-course/where-a-course-comes-from
+      - getting-started/practice-review-and-grades/practice-inside-a-lesson
+    assignments:
+      - getting-started/course-pipeline
+  - week: 3
+    title: Payments, email and audio
+    lessons:
+      - getting-started/optional-services/taking-payments
+    assignments:
+      - getting-started/optional-services-quiz
+assignments:
+  getting-started/launch-checklist:
+    kind: quiz
+    reviewed: true
+    title: 'Launch checklist: from an empty folder to a live site'
+    hours: 0.25
+    scenario: A friend runs a small cooking school and wants its lessons online without a monthly
+      bill. Answer each question as you would while helping them launch their own Arcadia site.
+    questions:
+      - prompt: Your friend asks whether they may change the code to suit their school. What do you tell them?
+        choices:
+          - Only with written permission from the authors
+          - Yes; under the MIT licence it is theirs to change
+          - Only if they keep every page exactly as it was shipped
+          - No; the code may be run but never modified
+        answer: 1
+        quote: It is open source under the MIT licence, so the code is yours to run, change and share.
+      - prompt: They want audio and payments later, but not at launch. Can the site go live without them?
+        choices:
+          - No, the build fails until audio is set up
+          - Only if they pay for a larger Cloudflare plan
+          - Only after they have narrated every lesson
+          - Yes; each one switches on when it is added
+        answer: 3
+        quote: Practice, quizzes, audio and payments each switch on when you add them, and the site works without any of them.
+      - prompt: Where will their Markdown lessons be turned into pages?
+        choices:
+          - On their own machine, when they build the site
+          - On the server, each time a learner opens one
+          - In the learner's browser, after it downloads them
+          - On a separate paid conversion service
+        answer: 0
+        quote: Lessons are compiled from Markdown on your machine, never on the server.
+      - prompt: They paste an API key into the config file. What should they do instead?
+        choices:
+          - Commit it, since the repository is the safest place
+          - Put it in the README so the next operator can find it
+          - Add it as a secret, so no tracked file holds it
+          - Email it to themselves before each deploy
+        answer: 2
+        quote: Secrets are never written into files the repository tracks.
+      - prompt: Testing locally, they cannot find the sign-in email. Where is the link?
+        choices:
+          - In their spam folder, once an email provider is added
+          - Printed in the terminal running the local server
+          - In the database, waiting for them to approve it
+          - Nowhere; local sign-in is not supported yet
+        answer: 1
+        quote: Sign-in links are printed in that terminal instead of being emailed, so you can sign in without an email provider.
+      - prompt: They mistype a colour in the config file. When will they find out?
+        choices:
+          - When a learner writes in to report that the page looks odd
+          - After the next deploy, in Cloudflare's dashboard
+          - Never; an invalid colour quietly falls back to black
+          - At once, because the build fails and names the setting
+        answer: 3
+        quote: A misspelt setting or a colour that is not a colour fails the build with a message naming the setting, so you find out at once rather than after a deploy.
+
+  getting-started/course-pipeline:
+    kind: quiz
+    reviewed: true
+    title: 'From manuscript to graded course'
+    hours: 0.5
+    scenario: You are turning a set of workshop handouts into a graded course on your own Arcadia
+      site. Answer each question as you work through importing it and planning how learners will
+      be assessed.
+    questions:
+      - prompt: Your handouts are Word files with headings. How will each one be split?
+        choices:
+          - Every page of the file becomes its own lesson
+          - Its second-level headings divide it into lessons
+          - The importer asks you where each lesson ends
+          - The whole file always becomes a single long lesson
+        answer: 1
+        quote: Each file is a chapter, and its second-level headings divide it into lessons.
+      - prompt: The handouts sit next to client contracts in one folder. What will the importer do?
+        choices:
+          - Copy the whole folder, contracts included
+          - Ask you about each contract it finds there
+          - Read only the paths the catalog lists, after the privacy guard
+          - Upload everything in that folder straight to the private bucket
+        answer: 2
+        quote: The importer reads only the folders you list
+      - prompt: A model has drafted practice for your lessons. When do learners first see it?
+        choices:
+          - Only after you review and approve it
+          - As soon as the draft has been written
+          - After the next scheduled import runs
+          - When a learner asks to see the draft
+        answer: 0
+        quote: Drafts are never published on their own.
+      - prompt: You plan a quiz for each unit. How many questions may one quiz have?
+        choices:
+          - Exactly ten, no more and no fewer
+          - Between two and four questions
+          - As many as the unit has lessons
+          - Between six and twelve questions
+        answer: 3
+        quote: A quiz has between six and twelve questions
+      - prompt: A learner fails a quiz today. When can they try again for a score?
+        choices:
+          - Straight away, as often as they like
+          - Never; a quiz can be scored only once
+          - Tomorrow; one scored attempt a day, best score kept
+          - Next week, once the weekly challenge has reset for everyone
+        answer: 2
+        quote: A learner gets one scored attempt a day, and their best score counts.
+      - prompt: Which result earns a learner their certificate?
+        choices:
+          - Seventy percent with nothing missing
+          - Finishing every lesson, whatever the score
+          - A perfect score on the final assessment alone
+          - Fifty percent on the weekly challenges
+        answer: 0
+        quote: Seventy percent with nothing missing is a pass
+      - prompt: Why is it safe for a curious learner to read the lesson page's source?
+        choices:
+          - The answers are only ever shown to learners who are signed in to the site
+          - The browser strips the answers before showing the page
+          - The server keeps the answer key, so the source holds no answers
+          - The answers are scrambled with a key that changes daily
+        answer: 2
+        quote: the server keeps the answer key, so reading the page's source gives nothing away.
+
+  getting-started/optional-services-quiz:
+    kind: quiz
+    reviewed: true
+    title: 'Optional services: payments, email and audio'
+    hours: 0.25
+    scenario: Your course site has a following, and you are deciding which optional services to
+      switch on. Answer each question as you plan payments, email and narration.
+    questions:
+      - prompt: Which plans can you sell through Stripe?
+        choices:
+          - Only a single one-off payment for each separate course
+          - Weekly plans and gift cards
+          - A monthly plan, a yearly plan and a lifetime pass
+          - Per-lesson payments only
+        answer: 2
+        quote: 'Arcadia can sell a paid tier through Stripe: a monthly plan, a yearly plan and a lifetime pass'
+      - prompt: A learner closes the tab right after paying. Do they still get access?
+        choices:
+          - Yes, because the webhook Stripe calls grants it
+          - No, access is granted on the page after checkout
+          - Only once they email the site owner a receipt
+          - Only after the next daily import has run
+        answer: 0
+        quote: 'A learner''s access changes in exactly one place: the webhook Stripe calls after a payment, a renewal or a cancellation.'
+      - prompt: You have not added a Stripe key yet. What does the pricing page show?
+        choices:
+          - An error page asking learners to come back later
+          - A checkout that takes payment details but never charges
+          - Nothing at all; the page is removed from the site
+          - A notice that payments are not open yet
+        answer: 3
+        quote: Without a Stripe key, the pricing page simply says payments are not open yet.
+      - prompt: Reminders go out to every learner on a busy morning. Can that stop anyone signing in?
+        choices:
+          - Yes, as soon as the day's whole email allowance has run out
+          - No; the budget is rationed between the kinds of email
+          - Yes, but only for learners in another time zone
+          - No, because sign-in never sends any email at all
+        answer: 1
+        quote: so a busy day of reminders can never stop learners from signing in.
+      - prompt: Which learners get a daily reminder?
+        choices:
+          - Every learner, every morning at nine UTC
+          - Only learners on the paid tier, once a week
+          - Learners with cards due or a streak to keep
+          - Only learners who have finished a course
+        answer: 2
+        quote: Daily reminders go out in each learner's own morning, and only when they have cards due or a streak to keep.
+      - prompt: A learner wants to stop the reminders. What do they use?
+        choices:
+          - The one-click unsubscribe link in each one
+          - A reply asking the site owner to stop
+          - A support ticket sent through the contact form
+          - Nothing; reminders cannot be switched off
+        answer: 0
+        quote: Every reminder carries a one-click unsubscribe link.
