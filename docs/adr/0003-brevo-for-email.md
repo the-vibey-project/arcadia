@@ -50,7 +50,7 @@ plan sends 100 emails a day.
 - The rations were first 200 sign-in links a day (`585fce0`, 2026-12-11) and dropped to 150
   when the daily email arrived (`624a544`, 2026-12-12).
 - `apps/web/test/__snapshots__/emails/` pins every email byte for byte, and
-  `npm run email:samples -w @learn/web` sends each one, marked "[Sample]", to a real inbox.
+  `npm run email:samples -w @arcadia/web` sends each one, marked "[Sample]", to a real inbox.
 - Locally, `SITE_ENV=development` prints magic links in the terminal instead of sending them.
 
 ## Alternatives considered

@@ -26,19 +26,19 @@ may grant more than was paid for.
   period's end, and whether a purchase may start (no Founding pass past 100 sold).
 - **Prices are found by lookup key** (`learn_pro_monthly`, `learn_pro_annual`,
   `learn_founding_lifetime`, in `PLAN_OFFERS`), not by price ID.
-  `npm run stripe:setup -w @learn/web` creates the products and prices.
+  `npm run stripe:setup -w @arcadia/web` creates the products and prices.
 - **A restricted key.** `STRIPE_RESTRICTED_KEY` is an `rk_` key; the webhook secret is
   `STRIPE_WEBHOOK_SECRET`. Without the key, the billing routes say payments are not open
   (`paymentsReady()` in `apps/web/lib/stripe.ts`).
 - **The Stripe SDK stays out of other routes.** It lives behind the separate
-  `@learn/infrastructure/stripe` entry, and only the billing routes import it.
+  `@arcadia/infrastructure/stripe` entry, and only the billing routes import it.
 
 ## Consequences
 
 - A missed, repeated or out-of-order event cannot leave access wrong for longer than the next
   event, because each one rebuilds the entitlement from Stripe.
 - The webhook answers 500 on a failure, and Stripe retries the event for up to three days. It
-  is rate-limited per isolate with the `@learn/platform` `webhookBucket` (240 burst, 4 a
+  is rate-limited per isolate with the `@arcadia/platform` `webhookBucket` (240 burst, 4 a
   second). Disputes and early fraud warnings are logged for review in the Dashboard.
 - Gated routes read `entitlement` and never call Stripe.
 - Two reads layer on top without touching Stripe:

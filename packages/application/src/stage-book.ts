@@ -1,7 +1,7 @@
 // Use case: copy one book's allow-listed sources out of a private drive into the repo.
 // The privacy guard runs on the folders first and on every file before any byte moves,
 // so a refused path stops the whole book rather than staging part of it.
-import { SourceCatalogPolicy, type SourceCatalogPolicyInterface } from '@learn/domain';
+import { SourceCatalogPolicy, type SourceCatalogPolicyInterface } from '@arcadia/domain';
 import type {
   AudioCatalogInterface,
   AudioIndexInterface,

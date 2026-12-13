@@ -2,7 +2,7 @@
 // paid content. The gate answers "may this learner?"; AdmittedBillingStore applies it to the
 // one read every paid-content check goes through, so a refused learner simply has no
 // entitlement. Writes and the webhook's own reads are untouched.
-import type { AccountIdentity, Entitlement, Instant, PaidAccessListInterface } from '@learn/domain';
+import type { AccountIdentity, Entitlement, Instant, PaidAccessListInterface } from '@arcadia/domain';
 import type {
   AccountIdentityReaderInterface,
   BillingStoreInterface,

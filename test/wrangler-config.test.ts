@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
-import { PaidAccessList } from '@learn/domain';
+import { PaidAccessList } from '@arcadia/domain';
 
 interface Vars {
   readonly vars?: Record<string, string>;

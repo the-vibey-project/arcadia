@@ -37,7 +37,7 @@ npx wrangler secret put STRIPE_RESTRICTED_KEY      # the rk_live_ key
 included. It needs Products and Prices write access, so use a separate key you delete afterwards:
 
 ```bash
-npm run stripe:setup -w @learn/web -- --live   # with STRIPE_SETUP_KEY exported
+npm run stripe:setup -w @arcadia/web -- --live   # with STRIPE_SETUP_KEY exported
 ```
 
 Typing a key on the command line puts it in shell history; instead run

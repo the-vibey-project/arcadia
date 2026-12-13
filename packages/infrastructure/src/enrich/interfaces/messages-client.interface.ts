@@ -1,4 +1,4 @@
-// The one Messages API call learn enrich makes, typed by the SDK itself, so tests can stand
+// The one Messages API call arcadia enrich makes, typed by the SDK itself, so tests can stand
 // in for the network without patching the SDK.
 import type Anthropic from '@anthropic-ai/sdk';
 

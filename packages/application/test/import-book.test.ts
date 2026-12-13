@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SegmentationPolicy, isoDate, type SourceDocument } from '@learn/domain';
+import { SegmentationPolicy, isoDate, type SourceDocument } from '@arcadia/domain';
 import { ImportBook } from '../src/import-book';
 import type {
   BookManifest,
@@ -7,7 +7,7 @@ import type {
   ManifestWriterInterface,
   SourceReaderInterface,
 } from '../src/interfaces/import-ports.interface';
-import type { LatexFigure } from '@learn/domain';
+import type { LatexFigure } from '@arcadia/domain';
 
 const words = (n: number) => Array.from({ length: n }, (_, i) => `w${i}`).join(' ');
 
@@ -60,7 +60,7 @@ describe('ImportBook', () => {
     });
     const [manifest] = writer.written;
     expect(manifest).toMatchObject({
-      contract: 'learn.content-manifest/v1',
+      contract: 'arcadia.content-manifest/v1',
       bookSlug: 'second-book',
       title: 'Second Book',
       generatedOn: '2027-02-01',

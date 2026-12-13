@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { PodcastAccessInterface, PodcastCheck } from '@learn/application';
-import type { Entitlement } from '@learn/domain';
-import { ActionTokenSigner } from '@learn/platform';
+import type { PodcastAccessInterface, PodcastCheck } from '@arcadia/application';
+import type { Entitlement } from '@arcadia/domain';
+import { ActionTokenSigner } from '@arcadia/platform';
 import {
   ActionPodcastTokens,
   episodeTarget,
@@ -14,7 +14,7 @@ import { appLinks } from '../lib/podcast-apps';
 
 const PRO: Entitlement = { plan: 'founding_lifetime', activeThrough: null };
 const FILE: PodcastFile = {
-  contract: 'learn.podcast/v1',
+  contract: 'arcadia.podcast/v1',
   books: [
     {
       slug: 'bk',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { instant } from '@learn/domain';
+import { instant } from '@arcadia/domain';
 import {
   EarnXp,
   OpenQuiz,

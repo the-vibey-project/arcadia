@@ -42,12 +42,12 @@ describe('CourseLoader', () => {
     await expect(new CourseLoader(root).load('demo')).rejects.toThrow(/EISDIR/);
   });
 
-  it('refuses a learn.course/v1 file and says to rewrite it', async () => {
+  it('refuses a arcadia.course/v1 file and says to rewrite it', async () => {
     const loader = await variant((d) => {
-      d.contract = 'learn.course/v1';
+      d.contract = 'arcadia.course/v1';
     });
     await expect(loader.load('demo')).rejects.toThrow(
-      /demo\/course\.yaml is learn\.course\/v1.*rewrite it as learn\.course\/v2/,
+      /demo\/course\.yaml is arcadia\.course\/v1.*rewrite it as arcadia\.course\/v2/,
     );
   });
 
@@ -57,7 +57,7 @@ describe('CourseLoader', () => {
         d.extra = 1;
       },
       (d) => {
-        d.contract = 'learn.course/v3';
+        d.contract = 'arcadia.course/v3';
       },
       (d) => {
         d.assignments['demo/essay'] = { kind: 'written', reviewed: true, title: 'E', hours: 3 };
@@ -132,7 +132,7 @@ describe('CourseLoader', () => {
           })),
         },
         { questions: [1, 2, 3, 4, 5, 6].map((n) => ({ ...question(n), answer: -1 })) },
-        // An answer past the last choice: a hand edit `learn check` must catch.
+        // An answer past the last choice: a hand edit `arcadia check` must catch.
         { questions: [1, 2, 3, 4, 5, 6].map((n) => ({ ...question(n), answer: 3 })) },
         { questions: [1, 2, 3, 4, 5, 6].map((n) => ({ ...question(n), quote: '' })) },
         { prompt: 'A quiz has no prompt.' },

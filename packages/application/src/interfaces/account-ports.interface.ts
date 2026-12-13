@@ -1,4 +1,4 @@
-import type { IsoDate, Completion, CompletionClaim, Instant } from '@learn/domain';
+import type { IsoDate, Completion, CompletionClaim, Instant } from '@arcadia/domain';
 
 /** Where a signed-in learner's finished lessons are kept (D1's `lesson_progress`). */
 export interface ProgressStoreInterface {

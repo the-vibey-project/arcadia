@@ -4,9 +4,9 @@ import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { ReviewCoursework, ReviewPractice } from '@learn/application';
-import { PracticePolicy, QuizPolicy } from '@learn/domain';
-import type { CourseworkOutline, QuizDraft } from '@learn/domain';
+import { ReviewCoursework, ReviewPractice } from '@arcadia/application';
+import { PracticePolicy, QuizPolicy } from '@arcadia/domain';
+import type { CourseworkOutline, QuizDraft } from '@arcadia/domain';
 import {
   courseworkToYaml,
   FsEnrichCache,
@@ -15,14 +15,14 @@ import {
   YamlCourseStore,
   YamlOutlineStore,
   YamlPracticeStore,
-} from '@learn/infrastructure';
-import { QuizDraftSchema } from '@learn/infrastructure/enrich';
+} from '@arcadia/infrastructure';
+import { QuizDraftSchema } from '@arcadia/infrastructure/enrich';
 import { ReviewServer } from '../src/review/review-server';
 import type { RunningServer } from '../src/review/interfaces/review-server.interface';
 
 const TOKEN = 'a'.repeat(64);
 
-const PRACTICE = `contract: learn.practice/v2
+const PRACTICE = `contract: arcadia.practice/v2
 lessons:
   b/one/a:
     reviewed: false

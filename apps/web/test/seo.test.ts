@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { PLAN_OFFERS } from '@learn/domain';
+import { PLAN_OFFERS } from '@arcadia/domain';
 import type { SiteBook, SiteChapter, SiteLesson } from '../lib/catalog-types';
 import {
   NOINDEX,

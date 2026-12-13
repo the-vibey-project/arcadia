@@ -1,4 +1,4 @@
-"""Speak a lesson's text with Kokoro into a WAV, for `learn audio`.
+"""Speak a lesson's text with Kokoro into a WAV, for `arcadia audio`.
 
     uv run --project tools/kokoro python tools/kokoro/speak.py <text-file> <out.wav>
 

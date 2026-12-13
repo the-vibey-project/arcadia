@@ -9,7 +9,7 @@ import {
   type StreakCalculatorInterface,
   type XpEvent,
   type XpRulesInterface,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import type {
   ActivityStoreInterface,
   Habit,

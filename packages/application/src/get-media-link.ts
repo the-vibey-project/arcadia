@@ -2,7 +2,7 @@
 // lessons decides (AccessPolicy: free chapters for everyone, the rest for Pro). The answer
 // is a link that expires in minutes, so the player streams from R2 directly (its many range
 // requests never touch the Worker) and a shared link stops working soon after.
-import { AccessPolicy, type AccessPolicyInterface } from '@learn/domain';
+import { AccessPolicy, type AccessPolicyInterface } from '@arcadia/domain';
 import type { ClockInterface } from './interfaces/import-ports.interface';
 import type {
   GetMediaLinkInterface,

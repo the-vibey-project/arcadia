@@ -4,7 +4,7 @@
 // colour under every gradient (Outlook draws none), system and Georgia fonts (nothing is loaded
 // from elsewhere, so opening an email shows the reader to no third party), well under Gmail's
 // 102 KB clipping limit. Text in, escaped HTML out.
-import { addDays, type IsoDate } from '@learn/domain';
+import { addDays, type IsoDate } from '@arcadia/domain';
 import type {
   EmailDay,
   EmailKitInterface,

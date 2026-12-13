@@ -41,7 +41,7 @@ D1 inside a Worker, takes the D1 binding directly, and checks its schema at star
 
 - Anything that changes the auth schema (plugins, user fields) lives in
   `apps/web/lib/auth-options.ts`, which both the Worker and the migration generator import.
-  After a change, `npm run db:auth-migration -w @learn/web` writes the new `migrations/*.sql`.
+  After a change, `npm run db:auth-migration -w @arcadia/web` writes the new `migrations/*.sql`.
   Better Auth answers 500 until its tables exist.
 - Microsoft must never be added to `TRUSTED_PROVIDERS`.
 - Locally, `AUTH_URL=http://localhost:8787` and `npm start` passes `--local-upstream`; without

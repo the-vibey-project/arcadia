@@ -1,4 +1,4 @@
-import type { IsoDate } from '@learn/domain';
+import type { IsoDate } from '@arcadia/domain';
 
 /** Cloudflare Turnstile's answer on whether a visitor is a person. */
 export interface CaptchaInterface {

@@ -1,4 +1,4 @@
-import type { QuizQuestion } from '@learn/domain';
+import type { QuizQuestion } from '@arcadia/domain';
 
 /**
  * A multiple-choice quiz, graded instantly. The private file holds the questions, answers and

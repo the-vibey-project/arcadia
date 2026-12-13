@@ -2,7 +2,7 @@
 // (SigV4 query signing with aws4fetch, which uses only Web Crypto, so it runs on Workers).
 // The credentials are an R2 API token scoped to read the media bucket.
 import { AwsClient } from 'aws4fetch';
-import type { MediaLinkerInterface } from '@learn/application';
+import type { MediaLinkerInterface } from '@arcadia/application';
 
 export interface R2Credentials {
   readonly accountId: string;

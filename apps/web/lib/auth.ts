@@ -6,8 +6,8 @@
 import { betterAuth } from 'better-auth';
 import { APIError } from 'better-auth/api';
 import { env } from 'cloudflare:workers';
-import { RationedSignInLink, SendSignInLink, SignInLinkLimitError } from '@learn/application';
-import { D1SignInLinkQuota, SystemClock } from '@learn/infrastructure/edge';
+import { RationedSignInLink, SendSignInLink, SignInLinkLimitError } from '@arcadia/application';
+import { D1SignInLinkQuota, SystemClock } from '@arcadia/infrastructure/edge';
 import { authPlugins, authSchemaOptions } from './auth-options';
 import { configuredProviders, emailSender } from './sign-in-config';
 

@@ -2,8 +2,8 @@
 // application's port so the domain never sees it. ts-fsrs builds its scheduler asynchronously,
 // so it is built once per isolate, on first use. The card's whole state is stored as ts-fsrs's
 // own JSON; only its two dates need reviving on the way back in.
-import type { ReviewSchedulerInterface } from '@learn/application';
-import { instant, type Instant, type ReviewRating } from '@learn/domain';
+import type { ReviewSchedulerInterface } from '@arcadia/application';
+import { instant, type Instant, type ReviewRating } from '@arcadia/domain';
 import { DefaultScheduler } from 'ts-fsrs';
 
 /** ts-fsrs exports DefaultScheduler as a type too; it defaults to FSRS-7. */

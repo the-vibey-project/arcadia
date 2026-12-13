@@ -4,7 +4,7 @@
 // /api/grade/<book> per started course, whose 402 still carries a claimed certificate.
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import type { AchievementView, CourseGradeView, PublicCertificate } from '@learn/application';
+import type { AchievementView, CourseGradeView, PublicCertificate } from '@arcadia/application';
 import { coursesStarted } from '../lib/courses-started';
 import { gradeLabel, lessonsDone, levelProgress } from '../lib/progress-view';
 import { useAccount } from './account';

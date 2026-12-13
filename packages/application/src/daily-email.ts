@@ -13,7 +13,7 @@ import {
   type DailyCandidate,
   type IsoDate,
   type StreakCalculatorInterface,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import type { EmailMessage, EmailSenderInterface } from './interfaces/account-ports.interface';
 import type {
   DailyEmailClockInterface,

@@ -1,6 +1,6 @@
 // Each lesson's practice summary, for the coursework outline's prompt. Reviewed or not: a
 // draft summary still says what the lesson is about.
-import type { LessonSummariesInterface } from '@learn/application';
+import type { LessonSummariesInterface } from '@arcadia/application';
 import { PracticeLoader } from './practice-loader';
 
 export class PracticeSummaries implements LessonSummariesInterface {

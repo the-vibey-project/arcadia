@@ -15,8 +15,8 @@ import type {
   QuizResult,
   QuizView,
   SignedSetInterface,
-} from '@learn/application';
-import { ActionTokenSigner } from '@learn/platform';
+} from '@arcadia/application';
+import { ActionTokenSigner } from '@arcadia/platform';
 import type { SiteBook } from './catalog-types';
 
 export const CHALLENGE_TOKEN_SECONDS = 8 * 86_400;

@@ -1,7 +1,7 @@
 // The daily review: up to 20 due cards and up to 5 new ones from finished lessons, across
 // every book, and the ratings that schedule them (FSRS behind ReviewSchedulerInterface).
 // Cards come from one private bank per book, so a session reads each book's bank once.
-import { isReviewRating, type ReviewRating } from '@learn/domain';
+import { isReviewRating, type ReviewRating } from '@arcadia/domain';
 import type { EarnXp } from './habit';
 import type { ProgressStoreInterface } from './interfaces/account-ports.interface';
 import type {

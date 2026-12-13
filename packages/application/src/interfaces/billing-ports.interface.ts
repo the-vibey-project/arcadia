@@ -5,7 +5,7 @@ import type {
   IsoDate,
   PlanOffer,
   SubscriptionSnapshot,
-} from '@learn/domain';
+} from '@arcadia/domain';
 
 /** The signed-in learner, as billing needs them. */
 export interface BillingUser {

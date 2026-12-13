@@ -1,7 +1,7 @@
 // Billing in D1 (migrations/0004). Each method is one statement: the entitlement read sits on
 // every premium request, and webhooks are rare, so nothing here batches.
-import type { BillingStoreInterface } from '@learn/application';
-import { isoDate, type Entitlement, type Instant, type Plan } from '@learn/domain';
+import type { BillingStoreInterface } from '@arcadia/application';
+import { isoDate, type Entitlement, type Instant, type Plan } from '@arcadia/domain';
 import type { D1Like } from './d1-progress-store';
 
 export class D1BillingStore implements BillingStoreInterface {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isoDate, type IsoDate } from '@learn/domain';
+import { isoDate, type IsoDate } from '@arcadia/domain';
 import { MAX_CONTACT_PER_DAY, SendContactMessage, type ContactInput } from '../src/contact';
 import type {
   CaptchaInterface,

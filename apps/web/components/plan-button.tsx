@@ -5,7 +5,7 @@
 import { useEffect, useRef } from 'react';
 import { openSignIn, useAccount } from './account';
 
-const PICKED = 'learn.checkout.plan';
+const PICKED = 'arcadia.checkout.plan';
 
 export function PlanButton(props: {
   readonly plan: string;

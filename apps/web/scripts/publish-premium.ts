@@ -8,9 +8,9 @@
 // as of the last run. Uses `wrangler r2 object`, under the account wrangler is logged in to
 // (CLOUDFLARE_API_TOKEN in CI, which needs R2 edit permission): no storage keys in the repo.
 //
-//   npm run premium:publish -w @learn/web -- --local        the bucket `npm start` reads
-//   npm run premium:publish -w @learn/web -- --preview      learn-premium-preview
-//   npm run premium:publish -w @learn/web -- --production   learn-premium
+//   npm run premium:publish -w @arcadia/web -- --local        the bucket `npm start` reads
+//   npm run premium:publish -w @arcadia/web -- --preview      arcadia-premium-preview
+//   npm run premium:publish -w @arcadia/web -- --production   arcadia-premium
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -25,7 +25,7 @@ import {
   examBankKey,
   practiceKeyPath,
   premiumLessonKey,
-} from '@learn/application';
+} from '@arcadia/application';
 
 const run = promisify(execFile);
 const web = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,12 +47,12 @@ const INDEX = 'lessons/_published.json';
 // collide. Remote uploads are independent requests to R2, six at a time.
 const TARGETS = {
   '--local': {
-    bucket: 'learn-premium',
+    bucket: 'arcadia-premium',
     where: ['--local', '--persist-to', '.wrangler/state'],
     parallel: 1,
   },
-  '--preview': { bucket: 'learn-premium-preview', where: ['--remote'], parallel: 6 },
-  '--production': { bucket: 'learn-premium', where: ['--remote'], parallel: 6 },
+  '--preview': { bucket: 'arcadia-premium-preview', where: ['--remote'], parallel: 6 },
+  '--production': { bucket: 'arcadia-premium', where: ['--remote'], parallel: 6 },
 } as const;
 
 const flag = process.argv.find((a): a is keyof typeof TARGETS => a in TARGETS);
@@ -103,7 +103,7 @@ const put = (key: string, file: string) =>
     'application/json; charset=utf-8',
   ]);
 
-const scratch = await mkdtemp(join(tmpdir(), 'learn-premium-'));
+const scratch = await mkdtemp(join(tmpdir(), 'arcadia-premium-'));
 try {
   const before = await published(scratch);
   const now: Record<string, string> = {};

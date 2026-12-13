@@ -11,7 +11,7 @@ import {
   type Meter,
   type MeterOver,
   type Usage,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import type { EmailMessage, EmailSenderInterface } from './interfaces/account-ports.interface';
 import type { NoticeLogInterface, UsageMeterInterface } from './interfaces/notice-ports.interface';
 import { ADAM_ONLY, EmailKit } from './email/email-kit';

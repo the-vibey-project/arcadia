@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AudioTrack } from '@learn/domain';
+import type { AudioTrack } from '@arcadia/domain';
 import { StageBook } from '../src/stage-book';
 import type {
   AudioCatalogInterface,

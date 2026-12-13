@@ -2,8 +2,8 @@
 // practice.yaml, without the lesson ID (the screen knows it) or `reviewed` (approval is
 // its own button). Parsing checks the shape; PracticePolicy checks the content.
 import { parse, stringify } from 'yaml';
-import type { LessonPractice } from '@learn/domain';
-import type { PracticeDraft } from '@learn/application';
+import type { LessonPractice } from '@arcadia/domain';
+import type { PracticeDraft } from '@arcadia/application';
 import { PracticeDraftSchema } from './practice-loader';
 
 export function entryToYaml(entry: LessonPractice): string {

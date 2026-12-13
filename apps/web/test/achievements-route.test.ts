@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AchievementView } from '@learn/application';
+import type { AchievementView } from '@arcadia/application';
 import { achievementsRoute } from '../lib/achievements-route';
 
 const list = [

@@ -26,7 +26,7 @@ An npm-workspaces monorepo in layers, with dependencies pointing inward:
 - **The domain receives "today" and clocks as arguments.** It never reads the wall clock.
 - **Composition roots are the only places that construct concrete adapters.** In the Worker
   these are the per-feature modules in `apps/web/lib/` (for example `billing.ts`, `habit.ts`,
-  `achievements.ts`); in the CLI, `apps/importer/src/learn-cli.ts`.
+  `achievements.ts`); in the CLI, `apps/importer/src/arcadia-cli.ts`.
 
 ## Enforcement
 
@@ -48,7 +48,7 @@ An npm-workspaces monorepo in layers, with dependencies pointing inward:
 
 - A new rule goes in the domain with its tests first; the web and the CLI then share it.
 - Infrastructure has separate entries so the Worker bundles only what it needs:
-  `@learn/infrastructure/edge` (Web-API-only adapters), `/stripe` (billing routes only) and
+  `@arcadia/infrastructure/edge` (Web-API-only adapters), `/stripe` (billing routes only) and
   `/enrich` (the CLI only; the Anthropic SDK never reaches the Worker).
 - `packages/platform` exists because vibey-bootstrap is Python-only, a capability gap stated in
   each file header. `ActionTokenSigner` stays wire-compatible with `vibey_bootstrap.tokens`; a

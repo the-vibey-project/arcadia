@@ -1,18 +1,18 @@
 // content/sources/<book>/enrich-cache.json (practice) or slides-cache.json (decks): the last
 // draft the model wrote for each lesson,
-// keyed by a hash of the lesson text, model and prompt. A re-run of learn enrich reuses a
+// keyed by a hash of the lesson text, model and prompt. A re-run of arcadia enrich reuses a
 // matching draft instead of paying for it again. Committed with the book (the repository is
 // private); keys are sorted so the file diffs cleanly.
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
-import type { EnrichCacheInterface, PracticeDraft } from '@learn/application';
+import type { EnrichCacheInterface, PracticeDraft } from '@arcadia/application';
 import type { ZodType } from 'zod';
-import { confineToRoot } from '@learn/platform';
+import { confineToRoot } from '@arcadia/platform';
 import { PracticeDraftSchema } from './practice-loader';
 import { writeFileAtomic } from './atomic-write';
 
 interface CacheFile<D> {
-  contract: 'learn.enrich-cache/v1';
+  contract: 'arcadia.enrich-cache/v1';
   entries: Record<string, { key: string; draft: D }>;
 }
 
@@ -25,7 +25,7 @@ export class FsEnrichCache<D = PracticeDraft> implements EnrichCacheInterface<D>
     private readonly draftSchema: ZodType<D> = PracticeDraftSchema as unknown as ZodType<D>,
   ) {
     this.#file = z.strictObject({
-      contract: z.literal('learn.enrich-cache/v1'),
+      contract: z.literal('arcadia.enrich-cache/v1'),
       entries: z.record(z.string(), z.strictObject({ key: z.string(), draft: draftSchema })),
     });
   }
@@ -68,7 +68,7 @@ export class FsEnrichCache<D = PracticeDraft> implements EnrichCacheInterface<D>
       return this.#file.parse(JSON.parse(await readFile(this.#path(bookSlug), 'utf8')));
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-      return { contract: 'learn.enrich-cache/v1', entries: {} };
+      return { contract: 'arcadia.enrich-cache/v1', entries: {} };
     }
   }
 }

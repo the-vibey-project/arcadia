@@ -2,7 +2,7 @@
 // one RSS template per narrated course, and its cover. A template holds TOKEN and ORIGIN where
 // the member's token and the site's address go; the Worker fills them in after its checks, so
 // a feed costs no XML building per request. Episode notes carry titles only, never lesson text.
-import type { MediaEntry } from '@learn/application';
+import type { MediaEntry } from '@arcadia/application';
 import type { SiteBook } from '../lib/catalog-types';
 
 export const TOKEN = '@@TOKEN@@';

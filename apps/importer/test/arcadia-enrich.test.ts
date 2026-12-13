@@ -1,10 +1,10 @@
-// learn enrich and learn review end to end, with a fake model and the real file adapters.
+// arcadia enrich and arcadia review end to end, with a fake model and the real file adapters.
 import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { DeckDraft, DraftOutcome, EnricherInterface, LessonText } from '@learn/application';
-import { LearnCli } from '../src/learn-cli';
+import type { DeckDraft, DraftOutcome, EnricherInterface, LessonText } from '@arcadia/application';
+import { LearnCli } from '../src/arcadia-cli';
 
 class FakeEnricher implements EnricherInterface {
   calls = 0;
@@ -117,7 +117,7 @@ const setup = async (enricher = new FakeEnricher()) => {
   };
 };
 
-describe('learn slides and learn approve', () => {
+describe('arcadia slides and arcadia approve', () => {
   it('drafts a deck per lesson, then approves practice and decks that still check out', async () => {
     const { cli, lines, repo } = await setup();
     expect(await cli.main(['slides', 'b', '--yes'])).toBe(0);
@@ -141,7 +141,7 @@ describe('learn slides and learn approve', () => {
   });
 });
 
-describe('learn enrich', () => {
+describe('arcadia enrich', () => {
   it('prints the estimate and stops without --yes', async () => {
     const { cli, lines, enricher, models } = await setup();
     expect(await cli.main(['enrich', 'b', '--model', 'claude-sonnet-5-5'])).toBe(0);
@@ -190,7 +190,7 @@ describe('learn enrich', () => {
     expect(await cli.main(['enrich', 'b', '--yes', '--only', 'b/ch/three'])).toBe(0);
     await writeFile(
       join(repo, 'content/sources/b/practice.yaml'),
-      'contract: learn.practice/v2\nlessons: {}\n',
+      'contract: arcadia.practice/v2\nlessons: {}\n',
     );
     expect(await cli.main(['enrich', 'b', '--yes', '--only', 'b/ch/three,b/ch/two'])).toBe(0);
     expect(enricher.calls).toBe(2);
@@ -234,13 +234,13 @@ describe('learn enrich', () => {
     expect(await cli.main(['review', 'b', '--via', 'api'])).toBe(2);
     expect(await cli.main(['review', 'b', '--port', '99999'])).toBe(2);
     expect(await cli.main(['import', 'b', '--yes'])).toBe(2);
-    expect(lines.at(-1)).toMatch(/^ERR usage: learn check/);
+    expect(lines.at(-1)).toMatch(/^ERR usage: arcadia check/);
     expect(await cli.main(['enrich', 'missing', '--yes'])).toBe(1);
     expect(lines.at(-1)).toMatch(/^ERR ✘ missing: /);
   });
 });
 
-describe('learn review', () => {
+describe('arcadia review', () => {
   it('serves the review screen until stopped', async () => {
     const s = await setup();
     await s.cli.main(['enrich', 'b', '--yes', '--limit', '1']);

@@ -7,7 +7,7 @@ import {
   StudyGuidePlanner,
   type RightsPolicyInterface,
   type StudyGuidePlannerInterface,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import type { ClockInterface } from './interfaces/import-ports.interface';
 import type {
   GroupGuideWriterInterface,
@@ -35,7 +35,7 @@ export class ImportStudyGuide implements ImportStudyGuideInterface {
     const textIncluded = this.rights.decide(request.rights, [], today).text === 'full';
     const plan = this.planner.plan(sources, request.chapters, textIncluded);
     await this.writer.write({
-      contract: 'learn.group-guide/v1',
+      contract: 'arcadia.group-guide/v1',
       bookSlug: request.bookSlug,
       generatedOn: today,
       textIncluded,

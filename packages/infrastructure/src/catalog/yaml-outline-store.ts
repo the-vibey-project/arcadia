@@ -1,21 +1,21 @@
-// content/sources/<book>/coursework-outline.yaml: the plan `learn coursework` drafts first, one
+// content/sources/<book>/coursework-outline.yaml: the plan `arcadia coursework` drafts first, one
 // unit per week with the lessons it covers and the one assignment (a quiz) it asks for. The author may
 // edit it before the quizzes are drafted, so it is strict: a typo fails rather than vanishing.
 // It is written as v2, whose assignments name no kind; a v1 file, whose assignments named
 // written or code, is still read, the kind dropped.
 import { Document, parse } from 'yaml';
 import { z } from 'zod';
-import type { CourseworkOutline } from '@learn/domain';
-import type { OutlineStoreInterface } from '@learn/application';
-import { confineToRoot } from '@learn/platform';
+import type { CourseworkOutline } from '@arcadia/domain';
+import type { OutlineStoreInterface } from '@arcadia/application';
+import { confineToRoot } from '@arcadia/platform';
 import { AS_WRITTEN } from './as-written-formatter';
 import { writeFileAtomic } from './atomic-write';
 import { readIfPresent } from './read-if-present';
 import type { TextFormatterInterface } from './interfaces/text-formatter.interface';
 
-const CONTRACT = 'learn.coursework-outline/v2';
+const CONTRACT = 'arcadia.coursework-outline/v2';
 const HEADER = [
-  ' The coursework outline for this book. It comes from `npm run learn -- coursework <book>`',
+  ' The coursework outline for this book. It comes from `npm run arcadia -- coursework <book>`',
   ' and may be edited before the quizzes are drafted from it.',
 ].join('\n');
 
@@ -41,7 +41,7 @@ const fileOf = <A extends z.ZodType>(contract: string, shape: A) =>
 export const OutlineFileSchema = z.discriminatedUnion('contract', [
   fileOf(CONTRACT, z.strictObject(assignment)),
   fileOf(
-    'learn.coursework-outline/v1',
+    'arcadia.coursework-outline/v1',
     z
       .strictObject({ ...assignment, kind: z.enum(['written', 'code']) })
       .transform(({ id, title, brief }) => ({ id, title, brief })),

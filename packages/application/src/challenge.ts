@@ -13,7 +13,7 @@ import {
   type ChallengePolicyInterface,
   type Instant,
   type IsoWeekInterface,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import type { EarnXp } from './habit';
 import type { ProgressStoreInterface } from './interfaces/account-ports.interface';
 import type {

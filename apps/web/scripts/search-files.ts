@@ -3,7 +3,7 @@
 // catalog alone. Both list only public pages this site owns: never a locked lesson or session, a
 // lesson published elsewhere first (it carries `original`), or an unlisted course (the demo).
 // Paths are built here rather than through lib/catalog, which loads the catalog this build writes.
-import type { LlmsDoc, SitemapEntry } from '@learn/domain';
+import type { LlmsDoc, SitemapEntry } from '@arcadia/domain';
 import type { SiteBook, SiteCatalog, SiteLesson } from '../lib/catalog-types';
 import { SITE_NAME } from '../lib/site';
 import { STATIC_PAGES } from '../lib/static-pages';

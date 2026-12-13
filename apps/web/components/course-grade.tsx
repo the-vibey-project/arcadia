@@ -3,8 +3,8 @@
 // claimed here with the name to print once the grade passes, then linked and downloadable.
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import type { CourseGradeView, IssueResult, PublicCertificate } from '@learn/application';
-import type { GradeGap } from '@learn/domain';
+import type { CourseGradeView, IssueResult, PublicCertificate } from '@arcadia/application';
+import type { GradeGap } from '@arcadia/domain';
 import { useAccount } from './account';
 import { habitChanged } from './habit-events';
 

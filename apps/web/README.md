@@ -1,4 +1,4 @@
-# @learn/web
+# @arcadia/web
 
 The site: a [vinext](https://github.com/cloudflare/vinext) app (Next.js's App Router on Vite) that
 runs as one Cloudflare Worker on the free plan. It is also the composition root: the only place
@@ -22,17 +22,17 @@ migrations    live at the repository root (../../migrations)
 1. `cp .dev.vars.example .dev.vars` and fill it in. `SITE_ENV=development` and
    `AUTH_URL=http://localhost:8787` are the local values; every secret is optional and switches
    its feature off when missing ([environment reference](../../docs/reference/environment.md)).
-2. `npm run db:migrate:local -w @learn/web` creates the local D1 database.
+2. `npm run db:migrate:local -w @arcadia/web` creates the local D1 database.
 3. Either:
-   - `npm run dev -w @learn/web`: the Vite dev server, fastest for pages and components; or
-   - `npm run build -w @learn/web` then `npm start -w @learn/web`: the built Worker in
+   - `npm run dev -w @arcadia/web`: the Vite dev server, fastest for pages and components; or
+   - `npm run build -w @arcadia/web` then `npm start -w @arcadia/web`: the built Worker in
      `wrangler dev` on http://localhost:8787, the same code Cloudflare runs. Sign-in links print
      in this terminal. Use this for auth, payments and anything touching bindings.
-4. Premium lessons are read from the local bucket: `npm run premium:publish -w @learn/web --
+4. Premium lessons are read from the local bucket: `npm run premium:publish -w @arcadia/web --
 --local` after a content build.
 
 Better Auth refuses to start without its tables: after changing `lib/auth-options.ts`, run
-`npm run db:auth-migration -w @learn/web` and commit the new migration. After editing
+`npm run db:auth-migration -w @arcadia/web` and commit the new migration. After editing
 `wrangler.jsonc`, run `npx wrangler types`.
 
 ## Scripts

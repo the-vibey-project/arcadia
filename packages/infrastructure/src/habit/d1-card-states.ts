@@ -1,8 +1,8 @@
 // Each learner's FSRS state per flashcard in D1's `card_state` (migrations/0008). A rating
 // batch is one D1 batch. Instants are stored as full ISO strings (toISOString), so "due"
 // compares correctly as text and the (userId, due) index serves the due-card query.
-import type { CardStateStoreInterface, StoredCard } from '@learn/application';
-import { instant, type Instant } from '@learn/domain';
+import type { CardStateStoreInterface, StoredCard } from '@arcadia/application';
+import { instant, type Instant } from '@arcadia/domain';
 import type { D1Like, D1StatementLike } from '../account/d1-progress-store';
 
 /** D1 allows 100 bound values a statement: rows of four, so 24 a statement. */

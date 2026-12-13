@@ -5,7 +5,7 @@ import type {
   OutlineUnit,
   QuizDraft,
   QuizPolicyInterface,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import {
   AssignmentSource,
   DraftOutline,
@@ -300,7 +300,7 @@ describe('AssignmentSource', () => {
   it('asks for the outline first', async () => {
     const drafting = draftQuizzes(new MemoryOutlines(), new MemoryCourses(), () => quiz([]));
     await expect(drafting.plan('b', {})).rejects.toThrow(
-      'b: no outline yet; run learn coursework b first',
+      'b: no outline yet; run arcadia coursework b first',
     );
   });
 });

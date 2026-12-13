@@ -1,4 +1,4 @@
-import type { CourseGrade, GradeParts, Instant, Letter } from '@learn/domain';
+import type { CourseGrade, GradeParts, Instant, Letter } from '@arcadia/domain';
 
 /**
  * A multiple-choice item the server asks and grades: a reviewed check (the weekly challenge) or a

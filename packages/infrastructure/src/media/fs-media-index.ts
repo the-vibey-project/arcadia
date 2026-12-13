@@ -2,8 +2,8 @@
 // up in review as a changed line, and let a later upload check it sends the same bytes.
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
-import type { EncodedSample, MediaIndexFile, MediaIndexStoreInterface } from '@learn/application';
-import { confineToRoot } from '@learn/platform';
+import type { EncodedSample, MediaIndexFile, MediaIndexStoreInterface } from '@arcadia/application';
+import { confineToRoot } from '@arcadia/platform';
 
 export class FsMediaIndex implements MediaIndexStoreInterface {
   constructor(private readonly generatedRoot: string) {}
@@ -26,7 +26,7 @@ export class FsMediaIndex implements MediaIndexStoreInterface {
         sha256,
       });
     }
-    const file: MediaIndexFile = { contract: 'learn.media-index/v1', bookSlug, items };
+    const file: MediaIndexFile = { contract: 'arcadia.media-index/v1', bookSlug, items };
     const dir = confineToRoot(bookSlug, this.generatedRoot);
     await mkdir(dir, { recursive: true });
     await writeFile(confineToRoot('media.json', dir), `${JSON.stringify(file, null, 2)}\n`);

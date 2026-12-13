@@ -28,9 +28,9 @@ export interface LessonPractice {
   readonly reviewed: boolean;
   readonly summary: string;
   readonly checks: readonly QuickCheck[];
-  /** Empty for a `learn.practice/v1` file. */
+  /** Empty for a `arcadia.practice/v1` file. */
   readonly cards: readonly Flashcard[];
-  /** Empty for a `learn.practice/v1` file. */
+  /** Empty for a `arcadia.practice/v1` file. */
   readonly exam: readonly ExamItem[];
 }
 

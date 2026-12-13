@@ -26,7 +26,7 @@ The same day, a plan approved by the owner replaced all of it
     third of the questions (`MAX_LENGTH_TELL_SHARE`);
   - it takes 0.25 to 2 hours, and its scenario is at most 250 words;
   - no prompt copies a practice check of the unit's lessons.
-- **`course.yaml` is `learn.course/v2`**, quizzes only; a v1 file is refused. Each reviewed
+- **`course.yaml` is `arcadia.course/v2`**, quizzes only; a v1 file is refused. Each reviewed
   quiz publishes as one private file, `assignments/<id>.json` (ADR 0005); the catalog lists
   titles and hours only.
 - **Serving and scoring** (`OpenQuiz`, `SubmitQuiz`, `packages/application/src/quiz.ts`):
@@ -48,7 +48,7 @@ The same day, a plan approved by the owner replaced all of it
 - The D1 tables from migration 0010 (`submission`, `grade` and the grading queue and budget
   tables) stay in place, unused. No migration was written and nothing was dropped.
   `notice_log` (migration 0011) stays for the usage alarms.
-- Quizzes are drafted at import time by `learn coursework` (outline first, then one quiz per
+- Quizzes are drafted at import time by `arcadia coursework` (outline first, then one quiz per
   unit) and reviewed before they publish.
 
 ## Alternatives considered

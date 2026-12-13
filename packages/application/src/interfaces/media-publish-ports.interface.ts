@@ -3,7 +3,7 @@ import type { MediaEntry } from './media-ports.interface';
 
 /** content/generated/<book>/media.json: what is published, reviewed like the lessons. */
 export interface MediaIndexFile {
-  readonly contract: 'learn.media-index/v1';
+  readonly contract: 'arcadia.media-index/v1';
   readonly bookSlug: string;
   readonly items: readonly MediaEntry[];
 }

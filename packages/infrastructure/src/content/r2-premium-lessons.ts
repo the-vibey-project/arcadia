@@ -2,8 +2,8 @@
 // scripts/publish-premium.ts. Opened only after ReadPremiumLesson's entitlement check, and
 // handed back as R2's own stream: the Worker never parses the JSON, so a premium lesson
 // costs the request almost no CPU.
-import type { PremiumLessonsInterface } from '@learn/application';
-import { premiumLessonKey } from '@learn/application';
+import type { PremiumLessonsInterface } from '@arcadia/application';
+import { premiumLessonKey } from '@arcadia/application';
 
 /** The slice of an R2 bucket binding this adapter needs. */
 export interface R2LessonBucketLike {

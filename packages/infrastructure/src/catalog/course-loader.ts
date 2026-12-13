@@ -1,18 +1,18 @@
-// Loads content/sources/<book>/course.yaml (learn.course/v2): a book's quiz assignments and
+// Loads content/sources/<book>/course.yaml (arcadia.course/v2): a book's quiz assignments and
 // the units that set them. Strict like practice.yaml, so a typo fails rather than dropping a
-// question. A learn.course/v1 file (written, code and project assignments) is refused with a
+// question. A arcadia.course/v1 file (written, code and project assignments) is refused with a
 // message that says to rewrite it.
 import { readFile } from 'node:fs/promises';
 import { parse } from 'yaml';
 import { z } from 'zod';
-import type { AssignmentKey, Course } from '@learn/application';
-import { confineToRoot } from '@learn/platform';
+import type { AssignmentKey, Course } from '@arcadia/application';
+import { confineToRoot } from '@arcadia/platform';
 import { Quiz } from './quiz-schema';
 
 export { Quiz } from './quiz-schema';
 
 const Text = z.string().min(1);
-export const COURSE_CONTRACT = 'learn.course/v2';
+export const COURSE_CONTRACT = 'arcadia.course/v2';
 
 export const CourseFileSchema = z.strictObject({
   contract: z.literal(COURSE_CONTRACT),
@@ -32,9 +32,9 @@ export type CourseFile = z.infer<typeof CourseFileSchema>;
 
 /** The parsed file; a v1 file gets its own message rather than the schema's. */
 export function parseCourseFile(bookSlug: string, raw: unknown): CourseFile {
-  if ((raw as { contract?: unknown } | null)?.contract === 'learn.course/v1') {
+  if ((raw as { contract?: unknown } | null)?.contract === 'arcadia.course/v1') {
     throw new Error(
-      `${bookSlug}/course.yaml is learn.course/v1, which held written, code and project assignments; rewrite it as ${COURSE_CONTRACT}, which holds quizzes only`,
+      `${bookSlug}/course.yaml is arcadia.course/v1, which held written, code and project assignments; rewrite it as ${COURSE_CONTRACT}, which holds quizzes only`,
     );
   }
   return CourseFileSchema.parse(raw);

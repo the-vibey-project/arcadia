@@ -6,7 +6,7 @@ next-env.d.ts
 .vinext/
 .wrangler/
 .content/
-# Narration samples, encoded by `learn audio`; audio never enters git.
+# Narration samples, encoded by `arcadia audio`; audio never enters git.
 .media/
 # Pyodide runtime, copied from node_modules at build time (scripts/vendor-pyodide.ts).
 public/pyodide/

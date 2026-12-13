@@ -1,8 +1,8 @@
 import type Stripe from 'stripe';
 import { describe, expect, it } from 'vitest';
-import { instant, isoDate } from '@learn/domain';
-import type { CheckoutRequest } from '@learn/application';
-import { PLAN_OFFERS } from '@learn/domain';
+import { instant, isoDate } from '@arcadia/domain';
+import type { CheckoutRequest } from '@arcadia/application';
+import { PLAN_OFFERS } from '@arcadia/domain';
 import { D1BillingStore, R2PremiumLessons } from '../src/edge';
 import {
   createStripeClient,

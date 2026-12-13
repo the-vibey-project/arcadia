@@ -40,7 +40,7 @@ export interface SiteLesson {
   readonly minutes: number;
   /** Free: its LessonBody is a static file. Locked: the body is in the private R2 bucket. */
   readonly free: boolean;
-  /** This lesson's stretch of the audiobook, once `learn audio` has published it. */
+  /** This lesson's stretch of the audiobook, once `arcadia audio` has published it. */
   readonly audio?: { readonly src: string; readonly seconds: number };
   /** A free lesson's description: its reviewed summary, cut to 155 characters. Never on a locked one. */
   readonly summary?: string;
@@ -149,6 +149,6 @@ export interface CourseFacts {
 }
 
 export interface SiteCatalog {
-  readonly contract: 'learn.site-catalog/v1';
+  readonly contract: 'arcadia.site-catalog/v1';
   readonly books: readonly SiteBook[];
 }

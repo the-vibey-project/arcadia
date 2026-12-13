@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isoDate, type GuideSessionSource } from '@learn/domain';
+import { isoDate, type GuideSessionSource } from '@arcadia/domain';
 import { ImportStudyGuide } from '../src/import-study-guide';
 import type { GroupGuide } from '../src/interfaces/study-guide-ports.interface';
 
@@ -45,7 +45,7 @@ describe('ImportStudyGuide', () => {
     const { result, guide } = await run([session]);
     expect(result).toEqual({ sessions: 1, textIncluded: false, unresolved: [] });
     expect(guide).toMatchObject({
-      contract: 'learn.group-guide/v1',
+      contract: 'arcadia.group-guide/v1',
       bookSlug: 'b',
       generatedOn: '2026-12-09',
       textIncluded: false,

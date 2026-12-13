@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DAILY_EMAIL_CAP } from '@learn/domain';
-import { isoDate, type IsoDate } from '@learn/domain';
+import { DAILY_EMAIL_CAP } from '@arcadia/domain';
+import { isoDate, type IsoDate } from '@arcadia/domain';
 import {
   RationedSignInLink,
   SIGN_IN_LINKS_PER_ADDRESS,

@@ -1,4 +1,4 @@
-contract: learn.source-catalog/v1
+contract: arcadia.source-catalog/v1
 books:
   b:
     manuscript: { root: drive, path: book }

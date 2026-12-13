@@ -1,4 +1,4 @@
-// Drafts a lesson's practice with Claude (learn enrich). Estimates are local, from the text's
+// Drafts a lesson's practice with Claude (arcadia enrich). Estimates are local, from the text's
 // length and max_tokens, so the CLI can print them before any call and before credentials
 // are read. The answer comes back as JSON matching PracticeOutput (structured outputs); the
 // limits (counts, lengths, quotes) are left to the domain PracticePolicy, which checks the
@@ -12,7 +12,7 @@ import type {
   EnricherInterface,
   LessonText,
   PracticeDraft,
-} from '@learn/application';
+} from '@arcadia/application';
 import type {
   DraftRequest,
   DraftResponse,
@@ -166,7 +166,7 @@ export class AnthropicMessagesClient implements MessagesClientInterface {
 }
 
 /**
- * Builds the enricher learn enrich uses. Credentials come from the SDK's own lookup
+ * Builds the enricher arcadia enrich uses. Credentials come from the SDK's own lookup
  * (ANTHROPIC_API_KEY, or a profile from `ant auth login`); nothing here reads or stores them.
  */
 export function createClaudeEnricher(
@@ -176,17 +176,17 @@ export function createClaudeEnricher(
   return new ClaudeEnricher(new AnthropicMessagesClient(sdk), model);
 }
 
-/** The API route for slide decks (learn slides --via api). */
+/** The API route for slide decks (arcadia slides --via api). */
 export function createDeckApiEnricher(model?: string, sdk: Anthropic = new Anthropic()) {
   return new ClaudeEnricher(new AnthropicMessagesClient(sdk), model, DECK_SPEC);
 }
 
-/** The API route for course outlines (learn coursework --via api). */
+/** The API route for course outlines (arcadia coursework --via api). */
 export function createOutlineApiEnricher(model?: string, sdk: Anthropic = new Anthropic()) {
   return new ClaudeEnricher(new AnthropicMessagesClient(sdk), model, OUTLINE_SPEC);
 }
 
-/** The API route for quizzes (learn coursework --via api). */
+/** The API route for quizzes (arcadia coursework --via api). */
 export function createQuizApiEnricher(model?: string, sdk: Anthropic = new Anthropic()) {
   return new ClaudeEnricher(new AnthropicMessagesClient(sdk), model, QUIZ_SPEC);
 }

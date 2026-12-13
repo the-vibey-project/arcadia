@@ -1,16 +1,16 @@
-// learn coursework and learn approve end to end: fake models, the real file adapters, on a temp
+// arcadia coursework and arcadia approve end to end: fake models, the real file adapters, on a temp
 // copy of a small book whose manifest lists its chapters and lessons out of order (readers sort
 // them by index). Every outlined assignment is drafted as a quiz.
 import { access, cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { DraftOutcome, EnricherInterface, LessonText } from '@learn/application';
-import type { CourseworkOutline, QuizDraft } from '@learn/domain';
-import { isGradedCourse } from '@learn/application';
-import { QuizPolicy } from '@learn/domain';
-import { CourseLoader, YamlCourseStore, YamlOutlineStore } from '@learn/infrastructure';
-import { LearnCli } from '../src/learn-cli';
+import type { DraftOutcome, EnricherInterface, LessonText } from '@arcadia/application';
+import type { CourseworkOutline, QuizDraft } from '@arcadia/domain';
+import { isGradedCourse } from '@arcadia/application';
+import { QuizPolicy } from '@arcadia/domain';
+import { CourseLoader, YamlCourseStore, YamlOutlineStore } from '@arcadia/infrastructure';
+import { LearnCli } from '../src/arcadia-cli';
 
 const fixture = join(import.meta.dirname, 'fixtures/coursework');
 const LESSONS = [
@@ -148,7 +148,7 @@ const drafted = async (cli: LearnCli) => {
   expect(await cli.main(['coursework', 'b', '--yes'])).toBe(0);
 };
 
-describe('learn coursework', () => {
+describe('arcadia coursework', () => {
   it('prints the outline estimate and spends nothing without --yes', async () => {
     const { cli, lines, outlines, routes } = await setup();
     expect(await cli.main(['coursework', 'b', '--via', 'api'])).toBe(0);
@@ -172,7 +172,7 @@ describe('learn coursework', () => {
     // No book is a code book any more: the message starts with the first chapter.
     expect(outlines.seen[0]?.body.split('\n')[0]).toBe('## Basics');
     const outline = await readFile(join(sources, 'b/coursework-outline.yaml'), 'utf8');
-    expect(outline).toContain('contract: learn.coursework-outline/v2');
+    expect(outline).toContain('contract: arcadia.coursework-outline/v2');
     expect(outline).not.toContain('kind');
     expect([...outline.matchAll(/b\/(?:basics|middle|end)\/\w+/g)].map((m) => m[0])).toEqual(
       LESSONS,
@@ -266,7 +266,7 @@ describe('learn coursework', () => {
     const { cli, lines, outlines, quizzes, sources } = await setup();
     // What the essay drafts left behind: a cache of written work, and outline drafts with kinds.
     const old = JSON.stringify({
-      contract: 'learn.enrich-cache/v1',
+      contract: 'arcadia.enrich-cache/v1',
       entries: { 'b/week-1': { key: 'old', draft: { kind: 'written', title: 'Essay' } } },
     });
     await writeFile(join(sources, 'b/coursework-cache.json'), old);
@@ -279,7 +279,7 @@ describe('learn coursework', () => {
     await writeFile(
       join(sources, 'b/coursework-outline-cache.json'),
       JSON.stringify({
-        contract: 'learn.enrich-cache/v1',
+        contract: 'arcadia.enrich-cache/v1',
         entries: { 'b#outline': { key: 'outline-v2 key', draft: { units: [unit] } } },
       }),
     );
@@ -380,7 +380,7 @@ describe('learn coursework', () => {
     ]);
   });
 
-  it('learn check fails after a partial run, naming the week left out', async () => {
+  it('arcadia check fails after a partial run, naming the week left out', async () => {
     const { cli, lines, quizzes } = await setup();
     expect(await cli.main(['coursework', 'b', '--yes'])).toBe(0);
     quizzes.answer = (l) =>
@@ -391,16 +391,16 @@ describe('learn coursework', () => {
     );
     expect(await cli.main(['check'])).toBe(1);
     expect(lines.at(-1)).toBe(
-      'ERR ✘ catalog: b: course.yaml has no week 2 quiz b/week-2, which coursework-outline.yaml asks for; draft it (learn coursework b) or the book is not graded',
+      'ERR ✘ catalog: b: course.yaml has no week 2 quiz b/week-2, which coursework-outline.yaml asks for; draft it (arcadia coursework b) or the book is not graded',
     );
   });
 
-  it('takes the flags of learn enrich and no others', async () => {
+  it('takes the flags of arcadia enrich and no others', async () => {
     const { cli, lines } = await setup();
     expect(await cli.main(['coursework'])).toBe(2);
     expect(await cli.main(['coursework', 'b', '--port', '9'])).toBe(2);
     expect(await cli.main(['coursework', 'b', '--via', 'fax'])).toBe(2);
-    expect(lines.at(-1)).toMatch(/learn coursework <book> \[same flags as enrich\]/);
+    expect(lines.at(-1)).toMatch(/arcadia coursework <book> \[same flags as enrich\]/);
     expect(await cli.main(['coursework', 'missing'])).toBe(1);
     expect(lines.at(-1)).toMatch(/^ERR ✘ missing: /);
   });
@@ -410,7 +410,7 @@ describe('a skipped week', () => {
   const OK =
     '✔ catalog: 1 book(s), every path allowed, every book.yaml valid, 1 course.yaml checked';
   const missing = (week: number) =>
-    `ERR ✘ catalog: b: course.yaml has no week ${String(week)} quiz b/week-${String(week)}, which coursework-outline.yaml asks for; draft it (learn coursework b) or the book is not graded`;
+    `ERR ✘ catalog: b: course.yaml has no week ${String(week)} quiz b/week-${String(week)}, which coursework-outline.yaml asks for; draft it (arcadia coursework b) or the book is not graded`;
   /** What the build decides (build-content.ts): course.yaml and the outline, as the files hold them. */
   const graded = async (sources: string, outline = true) => {
     const course = await new CourseLoader(sources).load('b');
@@ -418,7 +418,7 @@ describe('a skipped week', () => {
     return course !== null && isGradedCourse(course, outlined);
   };
 
-  it('fails learn check and is not graded when one of five quizzes was never written', async () => {
+  it('fails arcadia check and is not graded when one of five quizzes was never written', async () => {
     const { cli, lines, outlines, quizzes, sources } = await setup();
     outlines.answer = fiveWeeks;
     expect(await cli.main(['coursework', 'b', '--yes'])).toBe(0);
@@ -450,7 +450,7 @@ describe('a skipped week', () => {
     expect(await graded(sources)).toBe(true);
   });
 
-  it('fails learn check and is not graded when a quiz is dropped', async () => {
+  it('fails arcadia check and is not graded when a quiz is dropped', async () => {
     const { cli, lines, outlines, sources } = await setup();
     outlines.answer = fiveWeeks;
     await drafted(cli);
@@ -467,7 +467,7 @@ describe('a skipped week', () => {
   });
 });
 
-describe('learn approve', () => {
+describe('arcadia approve', () => {
   it("approves quizzes whose quotes are in their unit's lessons, and lists the rest", async () => {
     const { cli, lines, sources } = await setup();
     await drafted(cli);
@@ -502,7 +502,7 @@ describe('learn approve', () => {
     await writeFile(
       join(sources, 'b/practice.yaml'),
       [
-        'contract: learn.practice/v2',
+        'contract: arcadia.practice/v2',
         'lessons:',
         ...[
           ['b/basics/start', 'What does the start lesson say?'],
@@ -533,7 +533,7 @@ describe('learn approve', () => {
     expect(lines[0]).toBe(
       "  kept unreviewed: assignment b/week-1: question 2: its prompt copies a practice question of the unit's lessons; write a new question rather than reuse the lesson's practice question",
     );
-    // learn coursework redrafts it, and only it.
+    // arcadia coursework redrafts it, and only it.
     await rm(join(sources, 'b/quiz-cache.json'));
     lines.length = 0;
     expect(await cli.main(['coursework', 'b'])).toBe(0);

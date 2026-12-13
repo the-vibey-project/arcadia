@@ -1,7 +1,7 @@
 // The achievements' composition root for the Worker: three D1 reads and the catalog's chapters.
 import { env } from 'cloudflare:workers';
-import { DescribeAchievements, type ChapterIndexInterface } from '@learn/application';
-import { D1AchievementCounts, D1Activity, D1ProgressStore } from '@learn/infrastructure/edge';
+import { DescribeAchievements, type ChapterIndexInterface } from '@arcadia/application';
+import { D1AchievementCounts, D1Activity, D1ProgressStore } from '@arcadia/infrastructure/edge';
 import { catalog } from './catalog';
 
 const chapters: ChapterIndexInterface = {

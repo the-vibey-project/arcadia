@@ -1,7 +1,7 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { AudioEncodeJob } from '@learn/application';
+import type { AudioEncodeJob } from '@arcadia/application';
 import { KokoroNarrator, speakableText } from '../src/media/kokoro-narrator';
 import { tempDir } from './helpers';
 

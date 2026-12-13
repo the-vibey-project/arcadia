@@ -1,7 +1,7 @@
 'use client';
 // A certificate as anyone with its link sees it, read from /api/verify/<id> in the browser.
 import { useEffect, useState } from 'react';
-import type { PublicCertificate } from '@learn/application';
+import type { PublicCertificate } from '@arcadia/application';
 
 export function VerifyCertificate({ id }: { id: string }) {
   const [found, setFound] = useState<PublicCertificate | 'loading' | 'missing'>('loading');

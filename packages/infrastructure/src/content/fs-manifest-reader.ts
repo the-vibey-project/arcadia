@@ -2,10 +2,10 @@
 // build) need, validated, so a hand-edited manifest fails loudly instead of half-working.
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
-import { confineToRoot } from '@learn/platform';
+import { confineToRoot } from '@arcadia/platform';
 
 const ManifestFile = z.object({
-  contract: z.literal('learn.content-manifest/v1'),
+  contract: z.literal('arcadia.content-manifest/v1'),
   bookSlug: z.string().min(1),
   chapters: z.array(
     z.object({

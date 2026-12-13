@@ -1,4 +1,4 @@
-import type { Instant, IsoDate, Level, ReviewRating, StreakState } from '@learn/domain';
+import type { Instant, IsoDate, Level, ReviewRating, StreakState } from '@arcadia/domain';
 
 /** A flashcard as the review serves it. `id` is `<lessonId>#<8 hex of SHA-256(front)>`. */
 export interface Card {

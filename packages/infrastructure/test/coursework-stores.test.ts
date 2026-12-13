@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { CourseworkOutline, OutlineUnit, QuizDraft } from '@learn/domain';
+import type { CourseworkOutline, OutlineUnit, QuizDraft } from '@arcadia/domain';
 import { CourseLoader } from '../src/catalog/course-loader';
 import { PracticeSummaries } from '../src/catalog/practice-summaries';
 import { YamlOutlineStore } from '../src/catalog/yaml-outline-store';
@@ -76,8 +76,8 @@ describe('YamlOutlineStore', () => {
     await store.save('b', outline);
     expect(await store.load('b')).toEqual(outline);
     const text = await readFile(join(root, 'b/coursework-outline.yaml'), 'utf8');
-    expect(text).toMatch(/^# .*learn -- coursework <book>/m);
-    expect(text).toContain('contract: learn.coursework-outline/v2');
+    expect(text).toMatch(/^# .*arcadia -- coursework <book>/m);
+    expect(text).toContain('contract: arcadia.coursework-outline/v2');
     expect(text).not.toContain('kind:');
   });
 
@@ -86,7 +86,7 @@ describe('YamlOutlineStore', () => {
     await mkdir(join(root, 'b'), { recursive: true });
     const path = join(root, 'b/coursework-outline.yaml');
     const v1 = [
-      'contract: learn.coursework-outline/v1',
+      'contract: arcadia.coursework-outline/v1',
       'units:',
       ...outline.units.flatMap((u, i) => [
         `  - week: ${String(u.week)}`,
@@ -110,7 +110,7 @@ describe('YamlOutlineStore', () => {
     await expect(store.load('b')).rejects.toThrow();
     // Saving writes v2.
     await store.save('b', outline);
-    expect(await readFile(path, 'utf8')).toContain('contract: learn.coursework-outline/v2');
+    expect(await readFile(path, 'utf8')).toContain('contract: arcadia.coursework-outline/v2');
   });
 
   it('surfaces a read error other than a missing file', async () => {
@@ -151,7 +151,7 @@ describe('YamlCourseStore', () => {
     expect(await store.load('b')).toBeNull();
     await store.add('b', outline, 'b/explain', quiz('Explain'));
     const text = await readFile(file, 'utf8');
-    expect(text).toMatch(/^# .*learn -- coursework <book>.*\n# reviewed: false/m);
+    expect(text).toMatch(/^# .*arcadia -- coursework <book>.*\n# reviewed: false/m);
     const first = await loaded(root);
     expect(first.units).toEqual([
       { week: 1, title: 'Retrieval', lessons: ['b/one/a', 'b/one/b'], assignments: ['b/explain'] },
@@ -185,7 +185,7 @@ describe('YamlCourseStore', () => {
     const { root, file, store } = await setup();
     const original = [
       '# The author wrote this by hand.',
-      'contract: learn.course/v2',
+      'contract: arcadia.course/v2',
       'units:',
       '  # the first week',
       '  - week: 1',
@@ -291,7 +291,7 @@ describe('YamlCourseStore', () => {
 
   it('refuses an id a hand-edited file lists under another week', async () => {
     const { file, store } = await setup();
-    const text = `contract: learn.course/v2\nunits:\n  - {week: 2, title: Two, lessons: [], assignments: [b/explain]}\nassignments:\n${flowEntry('b/explain')}\n`;
+    const text = `contract: arcadia.course/v2\nunits:\n  - {week: 2, title: Two, lessons: [], assignments: [b/explain]}\nassignments:\n${flowEntry('b/explain')}\n`;
     await writeFile(file, text);
     await expect(store.add('b', outline, 'b/explain', quiz('Schedule'))).rejects.toThrow(
       'b/explain is already listed under week 2',
@@ -323,7 +323,7 @@ describe('YamlCourseStore', () => {
     await expect(store.drop('b', 'b/explain')).rejects.toThrow('no assignment b/explain');
     await store.add('b', outline, 'b/schedule', quiz('Schedule'));
     expect((await loaded(root)).units.map((u) => u.week)).toEqual([2]);
-    expect(await readFile(file, 'utf8')).toMatch(/learn -- coursework/);
+    expect(await readFile(file, 'utf8')).toMatch(/arcadia -- coursework/);
     await expect(new YamlCourseStore(root).drop('x', 'x/a')).rejects.toThrow('no assignment x/a');
   });
 
@@ -332,7 +332,7 @@ describe('YamlCourseStore', () => {
     await writeFile(
       file,
       [
-        'contract: learn.course/v2',
+        'contract: arcadia.course/v2',
         'units:',
         '  - week: 1',
         '    title: One',
@@ -364,7 +364,7 @@ describe('YamlCourseStore', () => {
     const { root, file, store } = await setup();
     await writeFile(
       file,
-      'contract: learn.course/v2\nunits:\n  - week: 1\n    title: Mine\n    lessons: [b/one/a]\n    assignments: []\nassignments: {}\n',
+      'contract: arcadia.course/v2\nunits:\n  - week: 1\n    title: Mine\n    lessons: [b/one/a]\n    assignments: []\nassignments: {}\n',
     );
     await store.add('b', outline, 'b/explain', quiz('Explain'));
     expect((await loaded(root)).units).toEqual([
@@ -374,7 +374,7 @@ describe('YamlCourseStore', () => {
 
   it('adds the keys a hand-written file lacks', async () => {
     const { root, file, store } = await setup();
-    await writeFile(file, 'contract: learn.course/v2\n');
+    await writeFile(file, 'contract: arcadia.course/v2\n');
     await store.add('b', outline, 'b/explain', quiz('Explain'));
     expect((await loaded(root)).units.map((u) => u.assignments)).toEqual([['b/explain']]);
   });
@@ -383,7 +383,7 @@ describe('YamlCourseStore', () => {
     const { root, file, store } = await setup();
     await writeFile(
       file,
-      `contract: learn.course/v2\nunits:\n  - {week: 1, title: One, lessons: [], assignments: [b/explain]}\nassignments:\n${flowEntry('b/explain')}`,
+      `contract: arcadia.course/v2\nunits:\n  - {week: 1, title: One, lessons: [], assignments: [b/explain]}\nassignments:\n${flowEntry('b/explain')}`,
     );
     await store.add('b', outline, 'b/schedule', quiz('Schedule'));
     const course = await loaded(root);
@@ -395,7 +395,7 @@ describe('YamlCourseStore', () => {
     const { root, file, store } = await setup();
     await writeFile(
       file,
-      'contract: learn.course/v2\nunits: [{week: 1, title: One, lessons: [], assignments: []}]\nassignments: {}\n',
+      'contract: arcadia.course/v2\nunits: [{week: 1, title: One, lessons: [], assignments: []}]\nassignments: {}\n',
     );
     await store.add('b', outline, 'b/schedule', quiz('Schedule'));
     expect((await loaded(root)).units.map((u) => u.week)).toEqual([1, 2]);
@@ -406,7 +406,7 @@ describe('YamlCourseStore', () => {
     await writeFile(
       file,
       [
-        'contract: learn.course/v2',
+        'contract: arcadia.course/v2',
         'units: [{week: 1, title: One, lessons: [], assignments: [b/explain, b/schedule]}, {week: 2, title: Two, lessons: [], assignments: [b/mix]}]',
         'assignments:',
         flowEntry('b/explain'),
@@ -427,7 +427,7 @@ describe('YamlCourseStore', () => {
   it('rewrites flow-style units to list an assignment, and inserts a unit among them', async () => {
     const { root, file, store } = await setup();
     const flowUnits =
-      'contract: learn.course/v2\nunits: [{week: 1, title: One, lessons: [], assignments: []}, {week: 3, title: Three, lessons: [], assignments: []}]\nassignments: {}\n';
+      'contract: arcadia.course/v2\nunits: [{week: 1, title: One, lessons: [], assignments: []}, {week: 3, title: Three, lessons: [], assignments: []}]\nassignments: {}\n';
     await writeFile(file, flowUnits);
     await store.add('b', outline, 'b/explain', quiz('Explain'));
     expect((await loaded(root)).units.map((u) => [u.week, u.assignments])).toEqual([
@@ -451,7 +451,7 @@ describe('YamlCourseStore', () => {
     await writeFile(
       file,
       [
-        'contract: learn.course/v2',
+        'contract: arcadia.course/v2',
         'units: [{week: 1, title: One, lessons: [], assignments: [b/explain, b/schedule]}]',
         `assignments: {${entry('b/explain')}, ${entry('b/schedule')}}`,
         '',
@@ -463,12 +463,12 @@ describe('YamlCourseStore', () => {
     expect((await loaded(root)).assignments.map((a) => a.id)).toEqual(['b/explain']);
   });
 
-  it('refuses to touch a learn.course/v1 file, which held other kinds', async () => {
+  it('refuses to touch a arcadia.course/v1 file, which held other kinds', async () => {
     const { file, store } = await setup();
-    const v1 = 'contract: learn.course/v1\nunits: []\nassignments: {}\n';
+    const v1 = 'contract: arcadia.course/v1\nunits: []\nassignments: {}\n';
     await writeFile(file, v1);
     await expect(store.add('b', outline, 'b/explain', quiz())).rejects.toThrow(
-      /learn\.course\/v1.*rewrite it as learn\.course\/v2/,
+      /arcadia\.course\/v1.*rewrite it as arcadia\.course\/v2/,
     );
     expect(await readFile(file, 'utf8')).toBe(v1);
   });
@@ -551,7 +551,7 @@ describe('PracticeSummaries', () => {
     await writeFile(
       join(root, 'b/practice.yaml'),
       [
-        'contract: learn.practice/v1',
+        'contract: arcadia.practice/v1',
         'lessons:',
         '  b/one/a: { reviewed: true, summary: First, checks: [] }',
         '  b/one/b: { reviewed: false, summary: Second, checks: [] }',

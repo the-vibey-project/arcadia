@@ -4,7 +4,7 @@
 // (/api/challenge); the server grades the signed set it served. One scored attempt a week.
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import type { ChallengeResult, ChallengeView } from '@learn/application';
+import type { ChallengeResult, ChallengeView } from '@arcadia/application';
 import { openSignIn, useAccount } from './account';
 import { habitChanged } from './habit-events';
 

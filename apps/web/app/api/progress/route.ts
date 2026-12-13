@@ -3,9 +3,9 @@
 // merged record, so the browser and every other device converge on one set. Guests never call
 // this: their progress stays in localStorage until they sign in.
 import { env } from 'cloudflare:workers';
-import { SyncProgress } from '@learn/application';
-import { MAX_COMPLETIONS, type Completion, type CompletionClaim } from '@learn/domain';
-import { D1ProgressStore, SystemClock } from '@learn/infrastructure/edge';
+import { SyncProgress } from '@arcadia/application';
+import { MAX_COMPLETIONS, type Completion, type CompletionClaim } from '@arcadia/domain';
+import { D1ProgressStore, SystemClock } from '@arcadia/infrastructure/edge';
 import { currentUser } from '../../../lib/auth';
 import { findLesson } from '../../../lib/catalog';
 import { earnQuietly, rememberZone } from '../../../lib/habit';

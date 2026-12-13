@@ -8,7 +8,7 @@ import {
   BillingPolicy,
   type AccessPolicyInterface,
   type BillingPolicyInterface,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import type {
   AccountPlan,
   BillingClockInterface,

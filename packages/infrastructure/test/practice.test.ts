@@ -1,13 +1,13 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { instant } from '@learn/domain';
+import { instant } from '@arcadia/domain';
 import { PracticeLoader } from '../src/catalog/practice-loader';
 import { D1CheckAttempts, R2PracticeKeys } from '../src/edge';
 import { tempDir } from './helpers';
 import { SqliteD1 } from './sqlite-d1';
 
-const YAML = `contract: learn.practice/v1
+const YAML = `contract: arcadia.practice/v1
 lessons:
   b/intro/start:
     reviewed: false
@@ -19,7 +19,7 @@ lessons:
         explain: Because B.
 `;
 
-const V2 = `contract: learn.practice/v2
+const V2 = `contract: arcadia.practice/v2
 lessons:
   b/intro/start:
     reviewed: true

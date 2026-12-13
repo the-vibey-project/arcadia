@@ -2,7 +2,7 @@
 // practice.yaml passes `prettier --check` (a quality gate) without a manual format step.
 // Prettier is idempotent on text it already formatted, so only the newly written entry changes.
 import { format, resolveConfig } from 'prettier';
-import type { TextFormatterInterface } from '@learn/infrastructure';
+import type { TextFormatterInterface } from '@arcadia/infrastructure';
 
 export class PrettierFormatter implements TextFormatterInterface {
   async format(text: string, path: string): Promise<string> {

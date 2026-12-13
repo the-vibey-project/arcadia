@@ -1,8 +1,8 @@
 // Practice answer keys in the private R2 bucket, written there at deploy by
 // scripts/publish-premium.ts. Read only by GradeCheck, after its access check. A key is a few
 // hundred bytes of our own build output, so it is parsed as it is, without a schema.
-import type { PracticeKey, PracticeKeysInterface } from '@learn/application';
-import { practiceKeyPath } from '@learn/application';
+import type { PracticeKey, PracticeKeysInterface } from '@arcadia/application';
+import { practiceKeyPath } from '@arcadia/application';
 
 /** The slice of an R2 bucket binding this adapter needs. */
 export interface R2KeyBucketLike {

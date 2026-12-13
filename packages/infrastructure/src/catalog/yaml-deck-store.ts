@@ -1,21 +1,21 @@
-// content/sources/<book>/slides.yaml: each lesson's drafted slide deck (learn slides),
+// content/sources/<book>/slides.yaml: each lesson's drafted slide deck (arcadia slides),
 // reviewed like code. Only a reviewed deck replaces the slides the build makes on its own.
 // Writes splice the touched entry's text (practice-yaml-splice) and are validated, formatted
 // and atomic, like practice.yaml; approval flips only the flag's own characters.
 import { readFile } from 'node:fs/promises';
 import { Document, isScalar, parseDocument } from 'yaml';
 import { z } from 'zod';
-import type { LessonDeck } from '@learn/domain';
-import type { DeckStoreInterface } from '@learn/application';
-import { confineToRoot } from '@learn/platform';
+import type { LessonDeck } from '@arcadia/domain';
+import type { DeckStoreInterface } from '@arcadia/application';
+import { confineToRoot } from '@arcadia/platform';
 import { AS_WRITTEN } from './as-written-formatter';
 import { writeFileAtomic } from './atomic-write';
 import { withContract, withLesson } from './practice-yaml-splice';
 import type { TextFormatterInterface } from './interfaces/text-formatter.interface';
 
-const CONTRACT = 'learn.slides/v1';
+const CONTRACT = 'arcadia.slides/v1';
 const HEADER = [
-  ' Slide decks for this book. Drafts come from `npm run learn -- slides <book>` with',
+  ' Slide decks for this book. Drafts come from `npm run arcadia -- slides <book>` with',
   ' reviewed: false. Only reviewed decks are published; the rest use the built slides.',
 ].join('\n');
 

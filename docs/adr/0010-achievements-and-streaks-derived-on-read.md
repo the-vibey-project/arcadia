@@ -26,7 +26,7 @@ a D1 write against the free plan's 100,000 a day.
   `assessment_attempt` and `certificate`. `/api/achievements` makes three D1 reads. There is no
   achievements table and no migration.
 - **The browser remembers what it has celebrated**, in `localStorage` under
-  `learn:achievements:<userId>` (`apps/web/lib/achievement-seen.ts`). A device that has seen
+  `arcadia:achievements:<userId>` (`apps/web/lib/achievement-seen.ts`). A device that has seen
   none records the ones already held silently, so only later ones celebrate. The celebration
   loads `canvas-confetti` by `import()`, and never for reduced motion.
 

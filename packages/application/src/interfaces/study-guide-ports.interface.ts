@@ -1,4 +1,4 @@
-import type { BookRights, CourseChapterRef, GroupSession, GuideSessionSource } from '@learn/domain';
+import type { BookRights, CourseChapterRef, GroupSession, GuideSessionSource } from '@arcadia/domain';
 
 /** Reads a discussion guide from a staged manuscript file into its sessions. */
 export interface StudyGuideReaderInterface {
@@ -7,7 +7,7 @@ export interface StudyGuideReaderInterface {
 
 /** What the site build reads to offer small-group mode for one book. */
 export interface GroupGuide {
-  readonly contract: 'learn.group-guide/v1';
+  readonly contract: 'arcadia.group-guide/v1';
   readonly bookSlug: string;
   readonly generatedOn: string;
   /** Whether the guide's own words are included (the book's text may be published in full). */

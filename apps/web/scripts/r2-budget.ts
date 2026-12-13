@@ -3,7 +3,7 @@
 // use count too. Runs in the deploy workflows before anything is uploaded, under the account
 // wrangler is logged in to (CLOUDFLARE_API_TOKEN in CI).
 //
-//   npm run r2:budget -w @learn/web
+//   npm run r2:budget -w @arcadia/web
 //
 // wrangler reads sizes from the analytics API, so the token needs Account Analytics read as well
 // as R2. Without it every bucket reads empty: that is reported as a warning, not a pass.

@@ -2,8 +2,8 @@
 // same section parser as a Markdown manuscript. LaTeX is preferred over PDF wherever both
 // exist, because a PDF has lost its heading structure.
 import { extname } from 'node:path';
-import type { SourceDocument } from '@learn/domain';
-import type { SourceReaderInterface } from '@learn/application';
+import type { SourceDocument } from '@arcadia/domain';
+import type { SourceReaderInterface } from '@arcadia/application';
 import { MarkdownSectionParser } from './markdown-sections';
 import type { MarkdownSectionParserInterface } from './interfaces/markdown-sections.interface';
 import type { CommandRunnerInterface } from '../system/interfaces/command-runner.interface';

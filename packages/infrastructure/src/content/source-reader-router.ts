@@ -1,7 +1,7 @@
 import { readdir, stat } from 'node:fs/promises';
 import { extname, join } from 'node:path';
-import type { SourceDocument } from '@learn/domain';
-import type { SourceReaderInterface } from '@learn/application';
+import type { SourceDocument } from '@arcadia/domain';
+import type { SourceReaderInterface } from '@arcadia/application';
 import { MARKDOWN_FILE } from './markdown-reader';
 import { PANDOC_FILE } from './pandoc-reader';
 

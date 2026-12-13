@@ -14,15 +14,15 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "npm run content -w @learn/web && tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/web/tsconfig.json",
+    "typecheck": "npm run content -w @arcadia/web && tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/web/tsconfig.json",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "arch": "depcruise packages apps --config .dependency-cruiser.cjs",
     "audit": "npm audit --audit-level=high",
     "gates": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run arch && npm run audit && npm run build:web && npm run size",
-    "build:web": "npm run build -w @learn/web",
+    "build:web": "npm run build -w @arcadia/web",
     "size": "node scripts/check-worker-size.mjs",
-    "learn": "node --import tsx apps/importer/src/main.ts"
+    "arcadia": "node --import tsx apps/importer/src/main.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

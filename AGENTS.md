@@ -47,14 +47,14 @@ apps/importer          `learn` CLI: the second composition root (M1)
 - `RightsPolicy` (domain) is the single source of the KDP Select / ACX caps: while a book's text
   is `excerpt`, at most 10% of its words are published. Never bypass it.
 - Importer workflow (`apps/importer`, the `learn` CLI):
-  - `npm run learn -- check` validates `catalog.yaml` and every `book.yaml`, privacy guard included.
-  - `npm run learn -- stage <book>` copies allow-listed manuscript files into
+  - `npm run arcadia -- check` validates `catalog.yaml` and every `book.yaml`, privacy guard included.
+  - `npm run arcadia -- stage <book>` copies allow-listed manuscript files into
     `content/sources/<book>/manuscript/` and indexes the audiobook into `audio-index.json`.
     Catalog roots map to real folders in `content/sources/roots.local.yaml` (gitignored) or
-    `LEARN_ROOT_<NAME>`; absolute paths never go in committed files. Audio files never enter git.
-  - `npm run learn -- import <book>|--all` writes `content/generated/<book>/` (manifest + one
+    `ARCADIA_ROOT_<NAME>`; absolute paths never go in committed files. Audio files never enter git.
+  - `npm run arcadia -- import <book>|--all` writes `content/generated/<book>/` (manifest + one
     Markdown file per lesson). `.github/workflows/import.yml` does this on push and opens a PR.
-  - `npm run learn -- enrich <book>` drafts missing practice with Claude (`claude-opus-5-5` by
+  - `npm run arcadia -- enrich <book>` drafts missing practice with Claude (`claude-opus-5-5` by
     default, `--model` to change). It prints the estimate and spends nothing without `--yes`;
     `--max-usd` caps a run (default $5, counted at list price) and it never makes a call whose
     worst case would pass the cap. Drafts land in `practice.yaml` with `reviewed: false`;
@@ -63,20 +63,20 @@ apps/importer          `learn` CLI: the second composition root (M1)
     (`claude auth login`); API keys in the shell are kept away from it. `--via api` uses the
     Anthropic API instead (`ANTHROPIC_API_KEY` or `ant auth login`). Either way a sign-in check
     runs before the first lesson. CI never drafts. Only `apps/importer` imports
-    `@learn/infrastructure/enrich`, so neither the SDK nor this code reaches the Worker.
-  - `npm run learn -- audio <book>` (`--push local|preview|production` to upload) narrates every
+    `@arcadia/infrastructure/enrich`, so neither the SDK nor this code reaches the Worker.
+  - `npm run arcadia -- audio <book>` (`--push local|preview|production` to upload) narrates every
     lesson: the audiobook's stretch where the import aligned one, otherwise Kokoro
     (`tools/kokoro`, the portfolio essays' model and voice, run locally through `uv`; a narration
     is remade only when its text changes). Free and Pro lessons alike go to the private premium
-    bucket (`learn-premium`, `learn-premium-preview` on preview); the media route links Pro audio
+    bucket (`arcadia-premium`, `arcadia-premium-preview` on preview); the media route links Pro audio
     only for Pro listeners.
-  - `npm run learn -- slides <book>` drafts each lesson's slide deck the same way (same flags,
+  - `npm run arcadia -- slides <book>` drafts each lesson's slide deck the same way (same flags,
     estimate, cap and sign-in check; `slides.yaml`, `slides-cache.json`). `DeckPolicy` keeps a
     deck only when every `##` section has a slide, there is a slide per ~350 words, and every
     slide has 3 or 4 points. A reviewed deck replaces the slides the build makes from the text.
-  - `npm run learn -- coursework <book>` drafts a book's units and multiple-choice quizzes with
+  - `npm run arcadia -- coursework <book>` drafts a book's units and multiple-choice quizzes with
     the same flags, estimate, cap and sign-in check as `enrich`. The first run drafts
-    `content/sources/<book>/coursework-outline.yaml` (`learn.coursework-outline/v2`: 3 to 5
+    `content/sources/<book>/coursework-outline.yaml` (`arcadia.coursework-outline/v2`: 3 to 5
     units, one assignment each, no kind) and stops so the author can edit it; the next run drafts one
     quiz per outlined unit into `course.yaml` with `reviewed: false`, against that unit's lessons
     only. Caches: `coursework-outline-cache.json` and `quiz-cache.json`. `QuizPolicy` keeps a quiz
@@ -88,12 +88,12 @@ apps/importer          `learn` CLI: the second composition root (M1)
     is left alone and not priced. Drop a
     quiz on the review screen and re-run to redraft just that one. No quiz prompt may copy (case
     and spacing aside) a practice check of its unit's lessons, reviewed or not. Once `course.yaml`
-    has a quiz, `learn check` fails, and the build grades nothing, while a quiz the outline asks
+    has a quiz, `arcadia check` fails, and the build grades nothing, while a quiz the outline asks
     for is missing from its week (one that failed twice, or was dropped).
-  - `npm run learn -- approve <book>` approves every unreviewed practice entry, deck and quiz
+  - `npm run arcadia -- approve <book>` approves every unreviewed practice entry, deck and quiz
     that still passes its policy (`QuizPolicy` for quizzes), and lists any it keeps unreviewed or
     has not drafted yet.
-  - `npm run learn -- review <book>` serves a review screen on `http://127.0.0.1:4321/`
+  - `npm run arcadia -- review <book>` serves a review screen on `http://127.0.0.1:4321/`
     (`--port` to change): the lesson beside each draft, and each quiz beside its unit (scenario,
     questions, the right choice marked, quotes), with Approve, Save edit and Drop. `QuizPolicy`
     checks a quiz on every approve and edit. It answers only its own page (Host check and a
@@ -115,9 +115,9 @@ apps/importer          `learn` CLI: the second composition root (M1)
    (`env`) in page or layout code that prerenders; use a build-time `define` instead.
 
 Browser tests sit outside `npm run gates` (they need a served build): after `npm run build:web`,
-`npm run e2e -w @learn/web` runs Playwright + axe (WCAG 2.1 AA) on every page in the sitemap,
+`npm run e2e -w @arcadia/web` runs Playwright + axe (WCAG 2.1 AA) on every page in the sitemap,
 the signed-in screens and the 404, desktop and mobile; with the build served (`npm start`),
-`npm run lighthouse -w @learn/web` holds a sample of pages to `lib/lighthouse-floors.ts`.
+`npm run lighthouse -w @arcadia/web` holds a sample of pages to `lib/lighthouse-floors.ts`.
 `.github/workflows/browser.yml` runs both on release PRs into `main` and on demand.
 Coverage floors: the four packages at 100%; `apps/web/lib` and `apps/importer/src` at what they
 reached (`APP_FLOORS` in `vitest.config.ts`), raised as tests are added, never lowered.
@@ -131,9 +131,9 @@ golden test vector was produced by the Python implementation. Keep it byte-ident
 ## Local development (apps/web)
 
 - Copy `apps/web/.dev.vars.example` to `.dev.vars` (gitignored) and fill in local values.
-- `npm run db:migrate:local -w @learn/web`, then `npm run dev -w @learn/web`.
+- `npm run db:migrate:local -w @arcadia/web`, then `npm run dev -w @arcadia/web`.
 - Better Auth refuses to start without its tables. After changing `lib/auth-options.ts`, run
-  `npm run db:auth-migration -w @learn/web` and commit the new `migrations/*.sql`.
+  `npm run db:auth-migration -w @arcadia/web` and commit the new `migrations/*.sql`.
 - After editing `wrangler.jsonc`, rerun `npx wrangler types` in `apps/web`.
 - Sign-in (M3): Google, Microsoft, GitHub and Apple each appear only once their keys are
   secrets; passkeys always; email links where `BREVO_API_KEY` is set and `EMAIL_FROM`'s domain
@@ -152,11 +152,11 @@ golden test vector was produced by the Python implementation. Keep it byte-ident
   Access changes only in the webhook, which re-reads the customer from Stripe and rewrites D1's
   `entitlement`; never grant anything on the success page. Prices are found by lookup key
   (`learn_pro_monthly`, `learn_pro_annual`, `learn_founding_lifetime`, see `BillingPolicy`):
-  create them with `npm run stripe:setup -w @learn/web`. The Founding Member pass is behind the
+  create them with `npm run stripe:setup -w @arcadia/web`. The Founding Member pass is behind the
   `FOUNDING_MEMBER` build flag (`apps/web/lib/flags.ts`), off unless the GitHub variable is `on`:
   off, the pricing page has no Founding card and checkout refuses the plan. Secrets: `STRIPE_RESTRICTED_KEY` (an
   `rk_` key) and `STRIPE_WEBHOOK_SECRET`; without the key the billing routes say payments are
-  not open. Only the billing routes import `@learn/infrastructure/stripe`, so the Stripe SDK
+  not open. Only the billing routes import `@arcadia/infrastructure/stripe`, so the Stripe SDK
   stays out of the lesson and media routes.
   Stripe Tax: prices are before tax (`tax_behavior: exclusive`) and both products carry
   `txcd_20060358` (written online courses); `npm run stripe:setup` applies both. Checkout turns on
@@ -171,7 +171,7 @@ golden test vector was produced by the Python implementation. Keep it byte-ident
   owner's own sign-ins lifetime Pro with no Stripe row (`ComplimentaryBillingStore`, applied
   only to the entitlement read); checkout tells them they already have Pro. Preview has none.
 - Premium lessons: `npm run content` writes their bodies to `.content/premium` (never under
-  `public/`); `npm run premium:publish -w @learn/web -- --local|--preview|--production` uploads
+  `public/`); `npm run premium:publish -w @arcadia/web -- --local|--preview|--production` uploads
   what changed to the private bucket, and the deploy workflows do this before deploying. The
   page is prerendered locked; for a Pro member the browser fetches `/api/lessons/<id>`.
 - Progress: guests keep it in localStorage; signed in, it syncs to D1's `lesson_progress`. A
@@ -202,11 +202,11 @@ golden test vector was produced by the Python implementation. Keep it byte-ident
   `EmailKit` (`packages/application/src/email`, M6): the approved design in
   `docs/superpowers/specs/email-mockups/`, table layout and inline styles, a solid colour under
   each gradient, no remote fonts or images, every text and link escaped. To see all five in a real
-  inbox: `BREVO_API_KEY=… npm run email:samples -w @learn/web -- --to <address>
+  inbox: `BREVO_API_KEY=… npm run email:samples -w @arcadia/web -- --to <address>
 [--site preview|production]` (subjects start "[Sample]"; made-up data, no learner).
 
 - Quiz assignments (M5 Plan 5; quizzes only since 2026-12-12): a book's
-  `content/sources/<book>/course.yaml` is `learn.course/v2` and holds its units and
+  `content/sources/<book>/course.yaml` is `arcadia.course/v2` and holds its units and
   multiple-choice quizzes only (a v1 file is refused). Each `reviewed: true` quiz publishes as one
   private file (`assignments/<id>.json` in the premium bucket, questions and answers together);
   the catalog lists titles and hours only. `/api/assignments/<book>/<slug>` (Pro) serves a signed
@@ -215,7 +215,7 @@ golden test vector was produced by the Python implementation. Keep it byte-ident
   the result in counts only. Attempts live in `assessment_attempt` as `quiz:<id>`; the first
   earns XP. A book becomes a graded course (assessment, grade, certificate) only once its
   `course.yaml` defines at least one quiz, every unit sets one, every one is reviewed and none
-  its coursework outline asks for is missing (`isGradedCourse`); drafts alone grant nothing, and `learn check` names a unit left without a
+  its coursework outline asks for is missing (`isGradedCourse`); drafts alone grant nothing, and `arcadia check` names a unit left without a
   quiz while another unit has one. The essay and code grading tables from migration 0010 stay in D1, unused.
 
 - Challenges, final assessment, grades and certificates (M5 Plan 6): the build writes two private
@@ -229,7 +229,7 @@ golden test vector was produced by the Python implementation. Keep it byte-ident
   (checked and written in one D1 statement), best score kept; the result shows counts, never answers. The set served is signed with
   `ActionTokenSigner` (`ACTION_TOKEN_SECRET`, actions `challenge` and `final`), never stored: the
   server grades exactly what it served. A book that declares `credits` needs 25 reviewed exam
-  items or `learn check` fails. The course grade (`GradePolicy`): assignments (quizzes) 45%,
+  items or `arcadia check` fails. The course grade (`GradePolicy`): assignments (quizzes) 45%,
   hours-weighted best, final 30%, challenges 15%, checks 10%; a pass at 70% with nothing missing. A
   passing learner claims a certificate with the name to print (one per learner and book, frozen
   at issue; `/verify/<id>`, public, one D1 read). Tables: migration 0013.
@@ -239,12 +239,12 @@ golden test vector was produced by the Python implementation. Keep it byte-ident
   `activity_day` (the best streak, freezes applied, and its `reviews`),
   `assessment_attempt` and `certificate`: never stored, no table (`/api/achievements`, three D1
   reads). The browser remembers which it has celebrated (`localStorage`
-  `learn:achievements:<userId>`): a device that has seen none records them silently. The
+  `arcadia:achievements:<userId>`): a device that has seen none records them silently. The
   celebration fetches after a `HABIT_CHANGED` that may have earned one; a page-load sync
   (`habitChanged('sync')`) fetches only to take a device's first baseline, and `canvas-confetti` loads by `import()`,
   never for reduced motion. `/account` shows level, streak, achievements, and each started
   course's grade and certificate (one `/api/grade/<book>` each). The M5 exit
-  test is `docs/m5-exit-test.md`; `npm run exit-test:seed -w @learn/web -- --email <address>`
+  test is `docs/m5-exit-test.md`; `npm run exit-test:seed -w @arcadia/web -- --email <address>`
   writes the preview seed SQL (gitignored `.exit-test/`) for the operator to run.
 
 - Usage alarms (M6): the production Worker's hourly Cron Trigger reads the Cloudflare account's
@@ -273,8 +273,8 @@ content` writes `public/robots.txt`, `sitemap.xml`, `llms.txt` and a 1200×630 c
   `SearchText`) and keeps everyone out of `/api/` only; answer and search bots stay allowed.
   Essays credit the portfolio and the two docs courses their GitHub pages as canonical
   (`original:` in `book.yaml`; an essay is matched by its front-matter title and the build fails
-  unless that is exactly one file; after retitling an essay, run `learn stage` and
-  `learn import` for its book so the lesson title follows, and keep every essay's title unique).
+  unless that is exactly one file; after retitling an essay, run `arcadia stage` and
+  `arcadia import` for its book so the lesson title follows, and keep every essay's title unique).
   Those, locked lessons and sessions, and `learn-demo` stay out of the sitemap and `llms.txt`.
   Every page's title, description, canonical, card and noindex come from `lib/seo.ts` (the
   static pages' descriptions are in `lib/static-pages.ts`); a locked lesson's description is its

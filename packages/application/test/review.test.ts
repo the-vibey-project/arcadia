@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { instant, type Completion, type Instant, type ReviewRating } from '@learn/domain';
+import { instant, type Completion, type Instant, type ReviewRating } from '@arcadia/domain';
 import {
   BuildReviewSession,
   EarnXp,
@@ -18,7 +18,7 @@ import {
   type StoredCard,
 } from '../src';
 import { FakeClock, MemoryActivity, MemoryLearners } from './habit.test';
-import type { IsoDate } from '@learn/domain';
+import type { IsoDate } from '@arcadia/domain';
 
 const cards = (lessonId: string, n: number): Card[] =>
   Array.from({ length: n }, (_, i) => ({

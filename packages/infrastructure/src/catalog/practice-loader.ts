@@ -1,11 +1,11 @@
-// Loads content/sources/<book>/practice.yaml (learn.practice/v1 or v2): hand-written or
+// Loads content/sources/<book>/practice.yaml (arcadia.practice/v1 or v2): hand-written or
 // generated practice, reviewed like code. Strict, so a typo in a key fails rather than
 // silently dropping a question.
 import { readFile } from 'node:fs/promises';
 import { parse } from 'yaml';
 import { z } from 'zod';
-import type { LessonPractice } from '@learn/domain';
-import { confineToRoot } from '@learn/platform';
+import type { LessonPractice } from '@arcadia/domain';
+import { confineToRoot } from '@arcadia/platform';
 
 const Check = {
   prompt: z.string(),
@@ -39,11 +39,11 @@ export const PracticeDraftSchema = z.strictObject({
 // v1 files keep loading unchanged; a v1 file that uses a v2 key fails like any other typo.
 export const PracticeFileSchema = z.discriminatedUnion('contract', [
   z.strictObject({
-    contract: z.literal('learn.practice/v1'),
+    contract: z.literal('arcadia.practice/v1'),
     lessons: z.record(z.string().min(1), z.strictObject(LessonV1)),
   }),
   z.strictObject({
-    contract: z.literal('learn.practice/v2'),
+    contract: z.literal('arcadia.practice/v2'),
     lessons: z.record(z.string().min(1), z.strictObject(LessonV2)),
   }),
 ]);

@@ -1,4 +1,4 @@
-import type { Section } from '@learn/domain';
+import type { Section } from '@arcadia/domain';
 
 /** Splits Markdown into heading sections, the shape every reader hands the domain. */
 export interface MarkdownSectionParserInterface {

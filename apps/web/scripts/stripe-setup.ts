@@ -5,18 +5,18 @@
 // The key comes from STRIPE_SETUP_KEY, else STRIPE_RESTRICTED_KEY in apps/web/.dev.vars. It
 // needs Products and Prices write access. Live keys are refused unless --live is given.
 //
-//   npm run stripe:setup -w @learn/web
+//   npm run stripe:setup -w @arcadia/web
 import { readFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PLAN_OFFERS, type PlanOffer } from '@learn/domain';
+import { PLAN_OFFERS, type PlanOffer } from '@arcadia/domain';
 import {
   STRIPE_PRODUCTS,
   StripePriceSync,
   createStripeClient,
   productOf,
   type StripeProductId,
-} from '@learn/infrastructure/stripe';
+} from '@arcadia/infrastructure/stripe';
 
 const web = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 

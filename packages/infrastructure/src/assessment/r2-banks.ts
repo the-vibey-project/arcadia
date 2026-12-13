@@ -7,7 +7,7 @@ import {
   type ChallengeBankInterface,
   type ExamBankInterface,
   type QuizItem,
-} from '@learn/application';
+} from '@arcadia/application';
 import type { R2KeyBucketLike } from '../content/r2-practice-keys';
 
 export class R2ChallengeBank implements ChallengeBankInterface {

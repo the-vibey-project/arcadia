@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, type Completion, type IsoDate, type Instant } from '@learn/domain';
+import { addDays, type Completion, type IsoDate, type Instant } from '@arcadia/domain';
 import {
   DescribeAchievements,
   type AchievementCountsInterface,

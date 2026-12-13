@@ -5,8 +5,8 @@ import type {
   ChallengeView,
   IssueResult,
   PublicCertificate,
-} from '@learn/application';
-import { ActionTokenSigner } from '@learn/platform';
+} from '@arcadia/application';
+import { ActionTokenSigner } from '@arcadia/platform';
 import {
   ActionSignedSet,
   CHALLENGE_TOKEN_SECONDS,

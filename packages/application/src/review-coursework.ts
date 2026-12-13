@@ -1,10 +1,10 @@
-// Approving drafted quizzes (learn approve, and learn review's assignment sections). Approval
+// Approving drafted quizzes (arcadia approve, and arcadia review's assignment sections). Approval
 // and edits are checked as drafting checks them, by QuizPolicy against the text of the quiz's
 // unit's lessons and their practice checks' prompts, so nothing approved here fails later. An
 // edit leaves the quiz unreviewed; approving what the screen shows saves any unsaved edit with
-// it. Dropping a draft also forgets its cached copy, so the next learn coursework drafts it
+// it. Dropping a draft also forgets its cached copy, so the next arcadia coursework drafts it
 // afresh.
-import { QuizPolicy, type QuizDraft, type QuizPolicyInterface } from '@learn/domain';
+import { QuizPolicy, type QuizDraft, type QuizPolicyInterface } from '@arcadia/domain';
 import { draftOf, unitPracticePrompts, unitText } from './draft-coursework';
 import type { Course } from './interfaces/assignment-ports.interface';
 import type {

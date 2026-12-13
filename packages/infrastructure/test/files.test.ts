@@ -1,15 +1,15 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { isoDate } from '@learn/domain';
-import type { BookManifest } from '@learn/application';
+import { isoDate } from '@arcadia/domain';
+import type { BookManifest } from '@arcadia/application';
 import { FsManifestReader } from '../src/content/fs-manifest-reader';
 import { FsManifestWriter } from '../src/content/fs-manifest-writer';
 import { FsSourceStager } from '../src/content/fs-source-stager';
 import { tempDir } from './helpers';
 
 const manifest: BookManifest = {
-  contract: 'learn.content-manifest/v1',
+  contract: 'arcadia.content-manifest/v1',
   bookSlug: 'b',
   title: 'B',
   generatedOn: isoDate('2026-12-09'),

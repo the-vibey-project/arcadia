@@ -34,7 +34,7 @@ import {
   PracticePolicy,
   SearchText,
   type LessonPractice,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import { essayTitles, matchEssays } from './essay-originals';
 import {
   CatalogLoader,
@@ -43,7 +43,7 @@ import {
   YamlDeckStore,
   YamlOutlineStore,
   bodyOf,
-} from '@learn/infrastructure';
+} from '@arcadia/infrastructure';
 import type {
   LessonBody,
   SiteAssignment,
@@ -64,7 +64,7 @@ import {
   type GroupGuide,
   type MediaEntry,
   type MediaIndexFile,
-} from '@learn/application';
+} from '@arcadia/application';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const generated = join(repo, 'content/generated');
@@ -274,7 +274,7 @@ async function groupFor(
   const path = join(dir, 'group.json');
   if (!existsSync(path)) return undefined;
   const raw: unknown = JSON.parse(await readFile(path, 'utf8'));
-  if ((raw as { contract?: unknown }).contract !== 'learn.group-guide/v1') {
+  if ((raw as { contract?: unknown }).contract !== 'arcadia.group-guide/v1') {
     throw new Error(`${path}: unknown contract`);
   }
   const guide = raw as GroupGuide;
@@ -344,7 +344,7 @@ async function buildBook(
   const config = await loader.book(slug);
   const practice = await practiceFor(slug, manifest, dir);
   const originals = await originalsFor(slug, manifest, config.original, loader);
-  // A reviewed deck (learn slides, then review) replaces the slides built from the text.
+  // A reviewed deck (arcadia slides, then review) replaces the slides built from the text.
   const decks = new Map(
     (await new YamlDeckStore(join(repo, 'content/sources')).load(slug))
       .filter((deck) => deck.reviewed)
@@ -437,7 +437,7 @@ async function buildBook(
         // premium and stays in the private bucket with its body.
         ...(free && p?.reviewed ? { summary: searchText.description(p.summary) } : {}),
         ...(original === undefined ? {} : { original }),
-        // A lesson has a Listen tab once `learn audio` lists its clip in media.json; the
+        // A lesson has a Listen tab once `arcadia audio` lists its clip in media.json; the
         // route checks access and sends the player to the file in R2.
         ...(listed.has(lesson.id)
           ? { audio: { src: `/api/media/${lesson.id}`, seconds: listed.get(lesson.id) as number } }
@@ -462,7 +462,7 @@ async function buildBook(
   const course = graded ? coursework.course : null;
   const assignments = graded ? coursework.listed : [];
   // A course's facts for the grade and the certificate: its lessons, its reviewed checks and exam
-  // items, and the hours it asks (domain CourseHours, the same sum `learn check` uses).
+  // items, and the hours it asks (domain CourseHours, the same sum `arcadia check` uses).
   const reviewed = [...practice.values()].filter((p) => p.reviewed);
   const checks = reviewed.reduce((n, p) => n + p.checks.length, 0);
   const facts = course
@@ -525,7 +525,7 @@ const slugs = (await readdir(generated))
 const loader = new CatalogLoader(join(repo, 'content/sources'));
 const books: SiteBook[] = [];
 for (const slug of slugs) books.push(await buildBook(slug, loader, new AccessPolicy()));
-const catalog: SiteCatalog = { contract: 'learn.site-catalog/v1', books };
+const catalog: SiteCatalog = { contract: 'arcadia.site-catalog/v1', books };
 await mkdir(dirname(out), { recursive: true });
 await writeFile(out, `${JSON.stringify(catalog)}\n`);
 await writeFile(mediaOut, `${JSON.stringify(media)}\n`);
@@ -537,7 +537,7 @@ const feeds = books.flatMap((b) => {
   const etag = createHash('sha256').update(template).digest('hex').slice(0, 16);
   return [{ slug: b.slug, title: b.title, etag, template, lessons }];
 });
-await writeFile(podcastOut, `${JSON.stringify({ contract: 'learn.podcast/v1', books: feeds })}\n`);
+await writeFile(podcastOut, `${JSON.stringify({ contract: 'arcadia.podcast/v1', books: feeds })}\n`);
 // A cover is drawn only when it is missing or its course was renamed: sharp is the slow part.
 await mkdir(coversOut, { recursive: true });
 const drawn: Record<string, string> = existsSync(coverTitles)

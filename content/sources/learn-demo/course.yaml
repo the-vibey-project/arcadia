@@ -1,7 +1,7 @@
-# The demo course's coursework (learn.course/v2): two quizzes, hand-written and reviewed.
+# The demo course's coursework (arcadia.course/v2): two quizzes, hand-written and reviewed.
 # Each question rests on a sentence its unit's lesson really contains (QuizPolicy).
 
-contract: learn.course/v2
+contract: arcadia.course/v2
 units:
   - week: 1
     title: Retrieval practice

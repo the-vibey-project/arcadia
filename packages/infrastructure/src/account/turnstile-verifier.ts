@@ -2,7 +2,7 @@
 // token, and only Cloudflare can say whether it came from a person. A token is single-use and
 // short-lived. A failed request throws, so the use case answers "try again" rather than
 // treating an outage as a bot.
-import type { CaptchaInterface } from '@learn/application';
+import type { CaptchaInterface } from '@arcadia/application';
 
 export const TURNSTILE_ENDPOINT = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 

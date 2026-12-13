@@ -19,7 +19,7 @@ import {
   type RightsPolicyInterface,
   type SegmentationPolicyInterface,
   type SourceOutlineInterface,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import type {
   BookManifest,
   ChapterAudio,
@@ -106,7 +106,7 @@ export class ImportBook implements ImportBookInterface {
       publishedWords: sum(published.flatMap((c) => c.lessons)),
     };
     const manifest: BookManifest = {
-      contract: 'learn.content-manifest/v1',
+      contract: 'arcadia.content-manifest/v1',
       bookSlug: chapters[0]?.id.split('/')[0] ?? request.bookSlug,
       title: request.title,
       generatedOn: today,

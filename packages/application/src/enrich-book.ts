@@ -1,5 +1,5 @@
-// Drafts the practice a book is missing (learn enrich): DraftBook with practice's checks.
-import type { LessonPractice, PracticePolicyInterface } from '@learn/domain';
+// Drafts the practice a book is missing (arcadia enrich): DraftBook with practice's checks.
+import type { LessonPractice, PracticePolicyInterface } from '@arcadia/domain';
 import { DraftBook } from './draft-book';
 import type {
   DraftKindInterface,

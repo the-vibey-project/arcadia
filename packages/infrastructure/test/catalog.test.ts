@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { CatalogLoader } from '../src/catalog/catalog-loader';
 import { tempDir } from './helpers';
 
-const CATALOG = `contract: learn.source-catalog/v1
+const CATALOG = `contract: arcadia.source-catalog/v1
 books:
   sample-book:
     manuscript: { root: private-drive, path: manuscripts/sample-book }
@@ -84,14 +84,14 @@ describe('CatalogLoader', () => {
     ).rejects.toThrow();
   });
 
-  it('resolves roots from roots.local.yaml, ~ and LEARN_ROOT_ variables (which win)', async () => {
+  it('resolves roots from roots.local.yaml, ~ and ARCADIA_ROOT_ variables (which win)', async () => {
     const root = await sources({
       'catalog.yaml': CATALOG,
       'roots.local.yaml': 'private-drive: ~/Drive/Books\ngit: /old/git\n',
     });
     const loader = new CatalogLoader(
       root,
-      { LEARN_ROOT_GIT: '/src', LEARN_ROOT_EMPTY: '', PATH: '/bin' },
+      { ARCADIA_ROOT_GIT: '/src', ARCADIA_ROOT_EMPTY: '', PATH: '/bin' },
       '/home/a',
     );
     expect(await loader.stageEntry('sample-book')).toEqual({
@@ -114,10 +114,10 @@ describe('CatalogLoader', () => {
   it('explains how to set a missing root, and refuses a book outside the catalog', async () => {
     const loader = new CatalogLoader(await sources({ 'catalog.yaml': CATALOG }));
     await expect(loader.stageEntry('vibey-paper')).rejects.toThrow(
-      'root "git" is not set on this machine: add it to content/sources/roots.local.yaml or set LEARN_ROOT_GIT',
+      'root "git" is not set on this machine: add it to content/sources/roots.local.yaml or set ARCADIA_ROOT_GIT',
     );
     await expect(loader.stageEntry('sample-book')).rejects.toThrow(
-      'LEARN_ROOT_PRIVATE_DRIVE',
+      'ARCADIA_ROOT_PRIVATE_DRIVE',
     );
     await expect(loader.stageEntry('nope')).rejects.toThrow('nope is not in catalog.yaml');
   });
@@ -249,7 +249,7 @@ describe('CatalogLoader', () => {
   });
 
   it('resolves the reserved repo root to the repository, and refuses to redefine it', async () => {
-    const catalog = `contract: learn.source-catalog/v1
+    const catalog = `contract: arcadia.source-catalog/v1
 books:
   demo:
     manuscript: { root: repo, path: content/fixtures/demo }
@@ -268,7 +268,7 @@ books:
     ).rejects.toThrow(/reserved/);
     const fromEnv = new CatalogLoader(
       await sources({ 'catalog.yaml': catalog }),
-      { LEARN_ROOT_REPO: '/x' },
+      { ARCADIA_ROOT_REPO: '/x' },
       '/home/a',
       '/repo',
     );

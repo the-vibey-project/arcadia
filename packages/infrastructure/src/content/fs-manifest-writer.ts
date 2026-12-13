@@ -3,9 +3,9 @@
 // changed paragraph shows up as a one-file diff rather than a change to a huge JSON string.
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import type { Lesson } from '@learn/domain';
-import type { BookManifest, ManifestWriterInterface } from '@learn/application';
-import { confineToRoot } from '@learn/platform';
+import type { Lesson } from '@arcadia/domain';
+import type { BookManifest, ManifestWriterInterface } from '@arcadia/application';
+import { confineToRoot } from '@arcadia/platform';
 import { keepDateIfUnchanged } from './kept-date';
 
 const pad = (n: number) => String(n + 1).padStart(2, '0');

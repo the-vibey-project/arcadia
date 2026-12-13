@@ -1,5 +1,5 @@
-// Ports for drafting practice with a model (learn enrich) and approving it (learn review).
-import type { LessonDeck, LessonPractice } from '@learn/domain';
+// Ports for drafting practice with a model (arcadia enrich) and approving it (arcadia review).
+import type { LessonDeck, LessonPractice } from '@arcadia/domain';
 
 /** One lesson as the build sees it: the body that quotes are checked against. */
 export interface LessonText {

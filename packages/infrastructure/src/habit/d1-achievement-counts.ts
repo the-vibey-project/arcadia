@@ -1,6 +1,6 @@
 // The counts the achievements need, in one D1 statement: assignment quizzes taken (the 'quiz:'
 // rows), scored weekly challenges (the 'boss:' rows, never a final) and certificates.
-import type { AchievementCountsInterface } from '@learn/application';
+import type { AchievementCountsInterface } from '@arcadia/application';
 import type { D1Like } from '../account/d1-progress-store';
 
 const COUNTS = `SELECT

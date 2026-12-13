@@ -3,8 +3,8 @@
 // public), TURNSTILE_SECRET_KEY and CONTACT_TO (secrets; the inbox is never published). Until
 // then the form says contact is not open yet, rather than taking messages nobody receives.
 import { env } from 'cloudflare:workers';
-import { SendContactMessage } from '@learn/application';
-import { D1ContactQuota, SystemClock, TurnstileVerifier } from '@learn/infrastructure/edge';
+import { SendContactMessage } from '@arcadia/application';
+import { D1ContactQuota, SystemClock, TurnstileVerifier } from '@arcadia/infrastructure/edge';
 import { emailSender } from './sign-in-config';
 
 interface ContactSettings {

@@ -1,6 +1,6 @@
 // A page's structured data (lib/seo.ts) as one JSON-LD script, prerendered with the page. The
 // JSON is escaped by SearchText.jsonLd, so no title can close the script tag.
-import { SearchText } from '@learn/domain';
+import { SearchText } from '@arcadia/domain';
 
 const text = new SearchText();
 

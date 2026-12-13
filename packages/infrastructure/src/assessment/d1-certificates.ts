@@ -1,7 +1,7 @@
 // Certificates in D1's `certificate` (migration 0013): one per learner and book, frozen when
 // issued. `/verify/<id>` reads one by its id; deleting the account deletes it (cascade).
-import type { Certificate, CertificateStoreInterface } from '@learn/application';
-import { instant, type Letter } from '@learn/domain';
+import type { Certificate, CertificateStoreInterface } from '@arcadia/application';
+import { instant, type Letter } from '@arcadia/domain';
 import type { D1Like } from '../account/d1-progress-store';
 
 type Row = Omit<Certificate, 'issuedAt' | 'letter'> & { issuedAt: string; letter: string };

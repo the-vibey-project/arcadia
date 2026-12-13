@@ -1,4 +1,4 @@
-import type { Instant } from '@learn/domain';
+import type { Instant } from '@arcadia/domain';
 
 /**
  * What a lesson's practice keeps private: the answers and explanations to its checks, its

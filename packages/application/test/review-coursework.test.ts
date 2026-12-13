@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CourseworkOutline, OutlineUnit, QuizDraft } from '@learn/domain';
+import type { CourseworkOutline, OutlineUnit, QuizDraft } from '@arcadia/domain';
 import { ReviewCoursework } from '../src/review-coursework';
 import type {
   AssignmentKey,
@@ -294,7 +294,7 @@ describe('ReviewCoursework', () => {
     expect(await review.approve('b', 'b/start')).toEqual({ ok: true });
   });
 
-  it('refuses a stored quiz that copies a practice check when learn approve approves it', async () => {
+  it('refuses a stored quiz that copies a practice check when arcadia approve approves it', async () => {
     const courses = new MemoryCourses([
       ['b/later', asking(quiz(six('The full text of lesson 4.')), FOUR)],
     ]);

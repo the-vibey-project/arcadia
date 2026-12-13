@@ -3,7 +3,7 @@
 // allowance); any other lesson is spoken by the narrator, a generated voice. Free and Pro
 // chapters are built alike: the files go to the private media bucket, and the media route
 // links a Pro chapter's file only for a Pro listener (GetMediaLink, AccessPolicy).
-import type { LessonClip } from '@learn/domain';
+import type { LessonClip } from '@arcadia/domain';
 import { audioKey } from './get-media-link';
 import type {
   AudioEncoderInterface,

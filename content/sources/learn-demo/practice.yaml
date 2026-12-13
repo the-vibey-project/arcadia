@@ -2,7 +2,7 @@
 # (M5 Plan 5, Task 9; the third checks and the exam items in M5 Plan 6, ruling 10), so it is
 # reviewed with them; it quotes only the demo chapters.
 
-contract: learn.practice/v2
+contract: arcadia.practice/v2
 lessons:
   learn-demo/retrieval-practice/why-rereading-feels-better-than-it-works:
     reviewed: true

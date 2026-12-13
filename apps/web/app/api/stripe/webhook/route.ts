@@ -2,9 +2,9 @@
 // is checked over the raw body first; then each event re-reads the customer from Stripe and
 // rewrites their entitlement (see HandleBillingEvent). A failure answers 500, and Stripe
 // retries the event later, for up to three days.
-import { HandleBillingEvent, type BillingEvent } from '@learn/application';
+import { HandleBillingEvent, type BillingEvent } from '@arcadia/application';
 import { env } from 'cloudflare:workers';
-import { webhookBucket } from '@learn/platform';
+import { webhookBucket } from '@arcadia/platform';
 import { billingStore, clock } from '../../../../lib/billing';
 import { paymentsReady, stripeGateway, webhookReader } from '../../../../lib/stripe';
 

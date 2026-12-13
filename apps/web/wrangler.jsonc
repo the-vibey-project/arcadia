@@ -10,7 +10,7 @@
 //   Sign in with Apple APPLE_CLIENT_ID, APPLE_CLIENT_SECRET, APPLE_APP_BUNDLE_ID
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "learn",
+  "name": "arcadia",
   "compatibility_date": "2026-12-09",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "main": "./worker/index.ts",
@@ -27,22 +27,22 @@
   },
   // The zone is already on Cloudflare (the portfolio uses custom domains on it).
   "routes": [{ "pattern": "arcadia.example.com", "custom_domain": true }],
-  // Created once with `wrangler d1 create learn` / `wrangler r2 bucket create learn-premium`;
+  // Created once with `wrangler d1 create arcadia` / `wrangler r2 bucket create arcadia-premium`;
   // paste the D1 database_id after creation. Local dev uses a local SQLite copy.
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "learn",
+      "database_name": "arcadia",
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "../../migrations",
     },
   ],
   // Private bucket: premium lessons and audio. Nothing premium ever goes into ASSETS.
-  "r2_buckets": [{ "binding": "PREMIUM", "bucket_name": "learn-premium" }],
+  "r2_buckets": [{ "binding": "PREMIUM", "bucket_name": "arcadia-premium" }],
   "vars": {
     "SITE_ENV": "production",
     "AUTH_URL": "https://arcadia.example.com",
-    "R2_BUCKET": "learn-premium",
+    "R2_BUCKET": "arcadia-premium",
     // Magic links are sent from here (as "Arcadia") once BREVO_API_KEY is set. Brevo sends
     // only from a domain authenticated in its account: example.com (DKIM brevo1/brevo2).
     // mail.arcadia.example.com is Brevo's link-branding domain, not a sender.
@@ -69,7 +69,7 @@
   "env": {
     // develop -> preview. Environments do not inherit routes, vars, assets or bindings.
     "preview": {
-      "name": "learn-preview",
+      "name": "arcadia-preview",
       "assets": {
         "directory": "dist/client",
         "html_handling": "none",
@@ -83,16 +83,16 @@
       "d1_databases": [
         {
           "binding": "DB",
-          "database_name": "learn-preview",
+          "database_name": "arcadia-preview",
           "database_id": "00000000-0000-0000-0000-000000000001",
           "migrations_dir": "../../migrations",
         },
       ],
-      "r2_buckets": [{ "binding": "PREMIUM", "bucket_name": "learn-premium-preview" }],
+      "r2_buckets": [{ "binding": "PREMIUM", "bucket_name": "arcadia-premium-preview" }],
       "vars": {
         "SITE_ENV": "preview",
         "AUTH_URL": "https://preview.arcadia.example.com",
-        "R2_BUCKET": "learn-premium-preview",
+        "R2_BUCKET": "arcadia-premium-preview",
         "EMAIL_FROM": "signin@example.com",
         "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
         "ADMIN_NOTIFY_EMAIL": "owner@example.com",

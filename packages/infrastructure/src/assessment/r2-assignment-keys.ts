@@ -10,7 +10,7 @@ import {
   assignmentKeyPath,
   type AssignmentKey,
   type AssignmentKeysInterface,
-} from '@learn/application';
+} from '@arcadia/application';
 import { Quiz } from '../catalog/quiz-schema';
 import type { R2KeyBucketLike } from '../content/r2-practice-keys';
 

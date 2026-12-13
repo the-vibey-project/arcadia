@@ -4,7 +4,7 @@
 // nothing off; POST turns the email off, which is also what a mail app's one-click
 // List-Unsubscribe-Post sends (RFC 8058). No session is needed and none is read: the token is
 // the proof. The account page's switch turns it back on.
-import { ActionTokenSigner } from '@learn/platform';
+import { ActionTokenSigner } from '@arcadia/platform';
 
 export const UNSUBSCRIBE_TTL_SECONDS = 365 * 24 * 60 * 60;
 const ACTION = 'unsubscribe';

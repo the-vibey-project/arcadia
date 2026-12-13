@@ -1,4 +1,4 @@
-import type { Instant, IsoDate } from '@learn/domain';
+import type { Instant, IsoDate } from '@arcadia/domain';
 
 /** A time zone in its morning, and the date there. */
 export interface ZoneDay {

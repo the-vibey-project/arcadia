@@ -2,8 +2,8 @@
 // deny-list. Adding a personal, legal, medical, financial or client folder fails here.
 import { describe, expect, it } from 'vitest';
 import { fileURLToPath } from 'node:url';
-import { SourceCatalogPolicy } from '@learn/domain';
-import { CatalogLoader } from '@learn/infrastructure';
+import { SourceCatalogPolicy } from '@arcadia/domain';
+import { CatalogLoader } from '@arcadia/infrastructure';
 
 const sources = fileURLToPath(new URL('../content/sources', import.meta.url));
 

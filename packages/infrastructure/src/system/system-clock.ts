@@ -1,9 +1,9 @@
-import { instant, isoDate, type Instant, type IsoDate } from '@learn/domain';
+import { instant, isoDate, type Instant, type IsoDate } from '@arcadia/domain';
 import type {
   ClockInterface,
   InstantClockInterface,
   LearnerClockInterface,
-} from '@learn/application';
+} from '@arcadia/application';
 
 const UTC = 'UTC';
 

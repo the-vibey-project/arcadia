@@ -4,7 +4,7 @@
 // it, so removing an entry from the list takes the access away at once. Checkout then answers
 // "already" (BillingPolicy refuses to sell to a lifetime plan), so a listed account is never
 // charged.
-import type { Entitlement, Instant, PaidAccessListInterface } from '@learn/domain';
+import type { Entitlement, Instant, PaidAccessListInterface } from '@arcadia/domain';
 import type {
   AccountIdentityReaderInterface,
   BillingStoreInterface,

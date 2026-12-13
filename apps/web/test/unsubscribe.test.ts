@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ActionTokenSigner } from '@learn/platform';
+import { ActionTokenSigner } from '@arcadia/platform';
 import { unsubscribe, unsubscribeLink, UNSUBSCRIBE_TTL_SECONDS } from '../lib/unsubscribe';
 
 const SECRET = 'test-secret';

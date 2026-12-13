@@ -1,6 +1,6 @@
 // Lighthouse on the built site, mobile and desktop, against the floors in lib/lighthouse-floors.ts.
 // Serve the build first (`npm start`, or the browser tests' server), then:
-//   npm run lighthouse -w @learn/web [-- --base http://localhost:8787]
+//   npm run lighthouse -w @arcadia/web [-- --base http://localhost:8787]
 // It measures the home page, pricing, help, and the first course's page, syllabus and lesson
 // from the sitemap. Locally it finds the installed Chrome; CI points CHROME_PATH at Playwright's.
 import { readFileSync } from 'node:fs';

@@ -22,15 +22,15 @@ describe('parseSize', () => {
 describe('budgetReport', () => {
   it('passes while the buckets together stay under 8 GB', () => {
     const report = budgetReport([
-      { name: 'learn-premium', bytes: 1.29e9, objects: 1491 },
-      { name: 'portfolio-audio', bytes: 2e9, objects: 40 },
+      { name: 'arcadia-premium', bytes: 1.29e9, objects: 1491 },
+      { name: 'podcast-audio', bytes: 2e9, objects: 40 },
     ]);
     expect(R2_BUDGET_BYTES).toBe(8e9);
     expect(report.totalBytes).toBe(3.29e9);
     expect(report.verdict).toBe('within');
     expect(report.lines).toEqual([
-      'learn-premium      1.29 GB  1491 objects',
-      'portfolio-audio    2.00 GB  40 objects',
+      'arcadia-premium    1.29 GB  1491 objects',
+      'podcast-audio      2.00 GB  40 objects',
       'total              3.29 GB  of 8.00 GB (41%)',
     ]);
   });
@@ -46,8 +46,8 @@ describe('budgetReport', () => {
   it('says it measured nothing when every bucket reads empty', () => {
     // wrangler reads sizes from the analytics API and prints "0 B" when it cannot.
     const report = budgetReport([
-      { name: 'learn-premium', bytes: 0, objects: 0 },
-      { name: 'learn-premium-preview', bytes: 0, objects: 0 },
+      { name: 'arcadia-premium', bytes: 0, objects: 0 },
+      { name: 'arcadia-premium-preview', bytes: 0, objects: 0 },
     ]);
     expect(report.verdict).toBe('unmeasured');
   });

@@ -1,8 +1,8 @@
 // The contact form's daily count, in D1's `contact_day` table (migrations/0006). One statement
 // per message, atomic under concurrent requests: the first message of a day inserts the row,
 // later ones raise it only while it is under the limit, and RETURNING says which happened.
-import type { ContactQuotaInterface } from '@learn/application';
-import type { IsoDate } from '@learn/domain';
+import type { ContactQuotaInterface } from '@arcadia/application';
+import type { IsoDate } from '@arcadia/domain';
 import type { D1Like } from './d1-progress-store';
 
 const TAKE = `INSERT INTO contact_day (day, sent) VALUES (?, 1)

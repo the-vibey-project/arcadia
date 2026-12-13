@@ -1,7 +1,7 @@
 // The facts the terms, privacy and refund pages state, kept in one place so the pages, the
 // pricing page and the footer never disagree. Not legal advice: a lawyer should
 // read the pages before Stripe goes live.
-import { PLAN_OFFERS } from '@learn/domain';
+import { PLAN_OFFERS } from '@arcadia/domain';
 
 /** Who sells Pro. Its employer number is deliberately not published. */
 export const SELLER = 'Example Learning LLC';

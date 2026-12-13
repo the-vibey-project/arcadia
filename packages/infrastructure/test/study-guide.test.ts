@@ -113,7 +113,7 @@ describe('FsGroupGuideWriter', () => {
   it('writes group.json beside the manifest', async () => {
     const out = await tempDir();
     await new FsGroupGuideWriter(out).write({
-      contract: 'learn.group-guide/v1',
+      contract: 'arcadia.group-guide/v1',
       bookSlug: 'b',
       generatedOn: '2026-12-09',
       textIncluded: false,
@@ -127,7 +127,7 @@ describe('FsGroupGuideWriter', () => {
     const out = await tempDir();
     const writer = new FsGroupGuideWriter(out);
     const guide = {
-      contract: 'learn.group-guide/v1' as const,
+      contract: 'arcadia.group-guide/v1' as const,
       bookSlug: 'b',
       generatedOn: '2026-12-09',
       textIncluded: false,

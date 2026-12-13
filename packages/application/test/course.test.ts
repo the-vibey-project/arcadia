@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CourseworkOutline, OutlineUnit } from '@learn/domain';
+import type { CourseworkOutline, OutlineUnit } from '@arcadia/domain';
 import {
   CheckCourse,
   assignmentKeyPath,
@@ -165,7 +165,7 @@ describe('CheckCourse', () => {
 
     it('names the book and each outlined quiz course.yaml is missing', () => {
       expect(new CheckCourse().run('demo', fourOfFive, FIVE, weekLessons, none)).toEqual([
-        'demo: course.yaml has no week 3 quiz demo/a3, which coursework-outline.yaml asks for; draft it (learn coursework demo) or the book is not graded',
+        'demo: course.yaml has no week 3 quiz demo/a3, which coursework-outline.yaml asks for; draft it (arcadia coursework demo) or the book is not graded',
       ]);
     });
 

@@ -5,7 +5,7 @@
 // out over its last two seconds, since clip edges are estimates, not sentence breaks.
 import { mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import type { AudioEncodeJob, AudioEncoderInterface } from '@learn/application';
+import type { AudioEncodeJob, AudioEncoderInterface } from '@arcadia/application';
 import type { CommandRunnerInterface } from '../system/interfaces/command-runner.interface';
 
 const FADE_IN_SECONDS = 0.5;

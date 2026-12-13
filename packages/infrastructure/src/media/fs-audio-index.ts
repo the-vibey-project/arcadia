@@ -4,12 +4,12 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { z } from 'zod';
-import type { AudioTrack } from '@learn/domain';
-import type { AudioIndexInterface } from '@learn/application';
-import { confineToRoot } from '@learn/platform';
+import type { AudioTrack } from '@arcadia/domain';
+import type { AudioIndexInterface } from '@arcadia/application';
+import { confineToRoot } from '@arcadia/platform';
 
 const AudioIndexFile = z.object({
-  contract: z.literal('learn.audio-index/v1'),
+  contract: z.literal('arcadia.audio-index/v1'),
   tracks: z.array(z.object({ file: z.string().min(1), durationSeconds: z.number().nonnegative() })),
 });
 
@@ -19,7 +19,7 @@ export class FsAudioIndex implements AudioIndexInterface {
   async write(bookSlug: string, tracks: readonly AudioTrack[]): Promise<void> {
     const path = this.#path(bookSlug);
     await mkdir(dirname(path), { recursive: true });
-    const body = { contract: 'learn.audio-index/v1', tracks };
+    const body = { contract: 'arcadia.audio-index/v1', tracks };
     await writeFile(path, `${JSON.stringify(body, null, 2)}\n`);
   }
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CONTACT_TOPICS, MAX_CONTACT_MESSAGE } from '@learn/application';
+import { CONTACT_TOPICS, MAX_CONTACT_MESSAGE } from '@arcadia/application';
 import { ContactForm } from '../../components/contact-form';
 import { staticMeta } from '../../lib/seo';
 import { COMMUNITY } from '../../lib/community';

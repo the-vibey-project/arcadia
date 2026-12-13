@@ -1,5 +1,5 @@
-import type { BookRights, Theme } from '@learn/domain';
-import type { BookAccess, StageEntry } from '@learn/application';
+import type { BookRights, Theme } from '@arcadia/domain';
+import type { BookAccess, StageEntry } from '@arcadia/application';
 
 /** A folder on one of the named roots (`private-drive`, `git`), never an absolute path. */
 export interface RootedPath {
@@ -76,7 +76,7 @@ export interface BookGroupConfig {
 
 export interface CatalogLoaderInterface {
   catalog(): Promise<SourceCatalog>;
-  /** Resolves a book's rooted paths against this machine's roots, for `learn stage`. */
+  /** Resolves a book's rooted paths against this machine's roots, for `arcadia stage`. */
   stageEntry(bookSlug: string): Promise<StageEntry>;
   book(bookSlug: string): Promise<BookConfig>;
 }

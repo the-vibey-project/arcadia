@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { CollectionEntry, Section, ThemedCollectionInterface } from '@learn/domain';
+import type { CollectionEntry, Section, ThemedCollectionInterface } from '@arcadia/domain';
 import { EssayCollectionReader } from '../src/content/essay-collection-reader';
 import { tempDir } from './helpers';
 

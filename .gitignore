@@ -9,7 +9,7 @@ dist/
 !.env.example
 *.log
 .DS_Store
-# Staged sources are copied in by `learn stage` from an allow-list; originals never live here.
+# Staged sources are copied in by `arcadia stage` from an allow-list; originals never live here.
 content/sources/**/*.m4b
 content/sources/**/*.mp3
 *.tsbuildinfo
@@ -19,7 +19,7 @@ content/sources/roots.local.yaml
 # Plan-execution scratch (superpowers): ledgers and briefs, never committed
 .superpowers/
 
-# The Kokoro narration environment (uv creates it on the first learn audio run).
+# The Kokoro narration environment (uv creates it on the first arcadia audio run).
 tools/kokoro/.venv/
 
 # Playwright

@@ -1,7 +1,7 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { LessonPractice } from '@learn/domain';
+import type { LessonPractice } from '@arcadia/domain';
 import { bodyOf } from '../src/content/lesson-body';
 import { FsLessonSource } from '../src/content/fs-lesson-source';
 import { PracticeLoader } from '../src/catalog/practice-loader';
@@ -24,7 +24,7 @@ const entry = (lessonId: string, reviewed = false): LessonPractice => ({
 });
 
 const V1 = `# Hand-written practice; keep this note.
-contract: learn.practice/v1
+contract: arcadia.practice/v1
 lessons:
   b/one/start:
     reviewed: true # approved by the author
@@ -118,7 +118,7 @@ const OLD = `  b/one/old:
     summary: Old.
     checks: []
 `;
-const WRAPPED = `# Hand-written practice; keep this note.\ncontract: learn.practice/v1\nlessons:\n${START}${OLD}`;
+const WRAPPED = `# Hand-written practice; keep this note.\ncontract: arcadia.practice/v1\nlessons:\n${START}${OLD}`;
 
 describe('YamlPracticeStore', () => {
   const setup = async (text?: string) => {
@@ -134,7 +134,7 @@ describe('YamlPracticeStore', () => {
     const text = await readFile(file, 'utf8');
     expect(text).toContain('# Hand-written practice; keep this note.');
     expect(text).toContain('# approved by the author');
-    expect(text).toContain('contract: learn.practice/v2');
+    expect(text).toContain('contract: arcadia.practice/v2');
     const loaded = await new PracticeLoader(root).load('b');
     expect(loaded.map((p) => p.lessonId)).toEqual(['b/one/start', 'b/one/next']);
     expect(loaded[0]).toMatchObject({ reviewed: true, summary: 'A short summary.', cards: [] });
@@ -150,7 +150,7 @@ describe('YamlPracticeStore', () => {
     text = await readFile(file, 'utf8');
     expect(
       text.startsWith(
-        `# Hand-written practice; keep this note.\ncontract: learn.practice/v2\nlessons:\n${START}  b/one/old:\n    reviewed: true\n    summary: Edited.\n`,
+        `# Hand-written practice; keep this note.\ncontract: arcadia.practice/v2\nlessons:\n${START}  b/one/old:\n    reviewed: true\n    summary: Edited.\n`,
       ),
     ).toBe(true);
     await store.drop('b', 'b/one/old');
@@ -158,7 +158,7 @@ describe('YamlPracticeStore', () => {
     text = await readFile(file, 'utf8');
     expect(
       text.startsWith(
-        `# Hand-written practice; keep this note.\ncontract: learn.practice/v2\nlessons:\n${START}  b/one/next:\n`,
+        `# Hand-written practice; keep this note.\ncontract: arcadia.practice/v2\nlessons:\n${START}  b/one/next:\n`,
       ),
     ).toBe(true);
     expect((await store.load('b')).map((p) => p.lessonId)).toEqual(['b/one/start', 'b/one/next']);
@@ -167,13 +167,13 @@ describe('YamlPracticeStore', () => {
   it('adds a contract that is missing and empties the last entry cleanly', async () => {
     const { store, file } = await setup(`lessons:\n${OLD}`);
     await store.drop('b', 'b/one/old');
-    expect(await readFile(file, 'utf8')).toBe('lessons: {}\ncontract: learn.practice/v2\n');
+    expect(await readFile(file, 'utf8')).toBe('lessons: {}\ncontract: arcadia.practice/v2\n');
     await store.addDrafts('b', [entry('b/one/next')]);
     expect(await store.load('b')).toEqual([entry('b/one/next')]);
   });
 
   it('appends after a last line with no newline', async () => {
-    const { store } = await setup(`contract: learn.practice/v2\nlessons:\n${OLD.trimEnd()}`);
+    const { store } = await setup(`contract: arcadia.practice/v2\nlessons:\n${OLD.trimEnd()}`);
     await store.addDrafts('b', [entry('b/one/next')]);
     expect((await store.load('b')).map((p) => p.lessonId)).toEqual(['b/one/old', 'b/one/next']);
   });
@@ -201,8 +201,8 @@ describe('YamlPracticeStore', () => {
     expect(await store.load('b')).toEqual([]);
     await store.addDrafts('b', [entry('b/one/start')]);
     const text = await readFile(file, 'utf8');
-    expect(text).toMatch(/^# .*learn -- enrich/m);
-    expect(text).toContain('contract: learn.practice/v2');
+    expect(text).toMatch(/^# .*arcadia -- enrich/m);
+    expect(text).toContain('contract: arcadia.practice/v2');
     expect(await store.load('b')).toEqual([entry('b/one/start')]);
   });
 
@@ -238,7 +238,7 @@ describe('YamlPracticeStore', () => {
   });
 
   it('approves without touching the rest of the entry', async () => {
-    const text = `contract: learn.practice/v2
+    const text = `contract: arcadia.practice/v2
 lessons:
   b/a:
     reviewed: false
@@ -285,7 +285,7 @@ describe('FsEnrichCache', () => {
       contract: string;
       entries: Record<string, unknown>;
     };
-    expect(file.contract).toBe('learn.enrich-cache/v1');
+    expect(file.contract).toBe('arcadia.enrich-cache/v1');
     expect(Object.keys(file.entries)).toEqual(['b/a', 'b/z']);
     expect(await readdir(join(root, 'b'))).toEqual(['enrich-cache.json']);
   });

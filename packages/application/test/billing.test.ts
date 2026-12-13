@@ -6,7 +6,7 @@ import {
   isoDate,
   type Entitlement,
   type Instant,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import {
   DescribeAccountPlan,
   HandleBillingEvent,

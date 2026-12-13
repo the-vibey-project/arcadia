@@ -1,4 +1,4 @@
-// learn review's local server. It writes to the working tree, so only the author's own page may
+// arcadia review's local server. It writes to the working tree, so only the author's own page may
 // drive it: it listens on 127.0.0.1, answers only requests addressed to 127.0.0.1 or
 // localhost on its port (a DNS-rebinding page arrives with its own Host), and every write
 // needs the per-run token embedded in the page plus, when the browser sends one, a same-site
@@ -6,8 +6,8 @@
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import type { ReviewCoursework, ReviewPractice, ReviewResult } from '@learn/application';
-import { courseworkFromYaml, draftFromYaml } from '@learn/infrastructure';
+import type { ReviewCoursework, ReviewPractice, ReviewResult } from '@arcadia/application';
+import { courseworkFromYaml, draftFromYaml } from '@arcadia/infrastructure';
 import { renderReviewPage } from './review-page';
 import type { ReviewServerInterface, RunningServer } from './interfaces/review-server.interface';
 

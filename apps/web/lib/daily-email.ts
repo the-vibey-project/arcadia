@@ -2,8 +2,8 @@
 // account switch). Without a Brevo key or ACTION_TOKEN_SECRET (no unsubscribe links) no
 // email is sent at all.
 import { env } from 'cloudflare:workers';
-import { SendDailyEmails } from '@learn/application';
-import { D1DailyEmails } from '@learn/infrastructure/edge';
+import { SendDailyEmails } from '@arcadia/application';
+import { D1DailyEmails } from '@arcadia/infrastructure/edge';
 import { clock } from './billing';
 import { emailSender } from './sign-in-config';
 import { unsubscribeLink } from './unsubscribe';

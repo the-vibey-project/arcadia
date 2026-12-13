@@ -7,11 +7,11 @@ import { useSyncExternalStore } from 'react';
 import type { AuthClient } from './auth-client';
 import { forgetProgress, syncProgress } from './progress';
 
-const HINT = 'learn.account.v1';
+const HINT = 'arcadia.account.v1';
 const SIGNED_IN = 'signed-in';
 const SIGN_IN_ERROR = 'sign-in-error';
 /** Any component can ask the header to open the sign-in sheet. */
-export const OPEN_SIGN_IN = 'learn:sign-in';
+export const OPEN_SIGN_IN = 'arcadia:sign-in';
 
 export interface AccountUser {
   readonly id: string;

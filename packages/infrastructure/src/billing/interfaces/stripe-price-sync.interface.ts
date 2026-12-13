@@ -1,4 +1,4 @@
-import type { PlanOffer } from '@learn/domain';
+import type { PlanOffer } from '@arcadia/domain';
 
 /** The fields of a Stripe Price this sync reads. */
 export interface StripePriceLike {

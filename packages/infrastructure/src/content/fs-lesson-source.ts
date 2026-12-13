@@ -1,9 +1,9 @@
 // Reads a generated book's lessons in reading order (chapter index, then lesson index), each
-// with the body the build publishes, for learn enrich and learn review.
+// with the body the build publishes, for arcadia enrich and arcadia review.
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
-import type { LessonSourceInterface, LessonText } from '@learn/application';
-import { confineToRoot } from '@learn/platform';
+import type { LessonSourceInterface, LessonText } from '@arcadia/application';
+import { confineToRoot } from '@arcadia/platform';
 import { bodyOf } from './lesson-body';
 
 const Manifest = z.object({

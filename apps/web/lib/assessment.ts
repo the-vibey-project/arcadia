@@ -13,7 +13,7 @@ import {
   SubmitQuiz,
   MyCertificate,
   VerifyCertificate,
-} from '@learn/application';
+} from '@arcadia/application';
 import {
   D1Activity,
   D1Assessments,
@@ -24,8 +24,8 @@ import {
   R2ChallengeBank,
   R2AssignmentKeys,
   R2ExamBank,
-} from '@learn/infrastructure/edge';
-import { AccessPolicy } from '@learn/domain';
+} from '@arcadia/infrastructure/edge';
+import { AccessPolicy } from '@arcadia/domain';
 import { ActionSignedSet, CatalogFacts, type ProRouteDeps } from './assessment-routes';
 import { currentUser } from './auth';
 import { accessStore, clock, sameOrigin } from './billing';

@@ -3,8 +3,8 @@
 // production checks them, and only with both secrets (an Account Analytics: Read token and the
 // account id) and a Brevo sender.
 import { env } from 'cloudflare:workers';
-import { CheckUsage } from '@learn/application';
-import { CloudflareUsage, D1NoticeLog } from '@learn/infrastructure/edge';
+import { CheckUsage } from '@arcadia/application';
+import { CloudflareUsage, D1NoticeLog } from '@arcadia/infrastructure/edge';
 import { clock } from './billing';
 import { emailSender } from './sign-in-config';
 

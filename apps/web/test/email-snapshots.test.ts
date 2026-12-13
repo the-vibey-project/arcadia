@@ -3,7 +3,7 @@
 // __snapshots__/emails/: a change to any email shows up as a diff there, and each .html opens
 // in a browser as the inbox would show it. After an intended change, rerun with `-u`.
 import { describe, expect, it } from 'vitest';
-import type { EmailMessage } from '@learn/application';
+import type { EmailMessage } from '@arcadia/application';
 import { sendSamples } from '../scripts/email-samples';
 
 const NAMES = ['sign-in', 'daily', 'usage-alert', 'weekly-report', 'contact'] as const;

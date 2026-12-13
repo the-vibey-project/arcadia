@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { instant, type Completion } from '@learn/domain';
+import { instant, type Completion } from '@arcadia/domain';
 import { SendSignInLink, SyncProgress } from '../src';
 import type {
   EmailMessage,

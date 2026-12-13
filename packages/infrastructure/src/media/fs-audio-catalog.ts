@@ -1,7 +1,7 @@
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { AudioTrack } from '@learn/domain';
-import type { AudioCatalogInterface } from '@learn/application';
+import type { AudioTrack } from '@arcadia/domain';
+import type { AudioCatalogInterface } from '@arcadia/application';
 import { naturalOrder } from '../content/markdown-reader';
 import { MusicMetadataProbe } from './music-metadata-probe';
 import type { AudioProbeInterface } from './interfaces/audio-probe.interface';

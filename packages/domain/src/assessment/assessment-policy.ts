@@ -8,7 +8,7 @@ import type {
 } from './interfaces/assessment.interface';
 
 export const FINAL_MAX_ITEMS = 40;
-/** A book that declares credits needs this many reviewed exam items (`learn check`). */
+/** A book that declares credits needs this many reviewed exam items (`arcadia check`). */
 export const FINAL_MIN_ITEMS_FOR_CREDIT = 25;
 export const CHALLENGES_TO_UNLOCK = 3;
 export const RETAKE_HOURS = 24;

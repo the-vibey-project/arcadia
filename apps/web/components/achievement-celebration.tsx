@@ -4,7 +4,7 @@
 // take this device's first baseline (shouldCheck), and remembers what this browser has already
 // celebrated (lib/achievement-seen).
 import { useEffect, useState } from 'react';
-import type { AchievementView } from '@learn/application';
+import type { AchievementView } from '@arcadia/application';
 import { newlyEarned, seenKey, shouldCheck } from '../lib/achievement-seen';
 import { useAccount } from './account';
 import { HABIT_CHANGED } from './habit-events';

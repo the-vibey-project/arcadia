@@ -1,7 +1,7 @@
 // A learner's email and linked sign-ins, from Better Auth's own tables (migrations/0001), for
 // the preview site's paid-access list. One statement: the user row joined to its accounts.
-import type { AccountIdentityReaderInterface } from '@learn/application';
-import type { AccountIdentity } from '@learn/domain';
+import type { AccountIdentityReaderInterface } from '@arcadia/application';
+import type { AccountIdentity } from '@arcadia/domain';
 import type { D1Like } from './d1-progress-store';
 
 const IDENTITY = `SELECT u.email, u.emailVerified, a.providerId, a.accountId

@@ -2,8 +2,8 @@
 // count against the cap, who got one, and each learner's switch. One read finds the learners
 // in the zones whose morning it is, with their cards due and recent streak days; only verified
 // addresses with the email on and no email yet today are read.
-import type { DailyEmailRow, DailyEmailStoreInterface, ZoneDay } from '@learn/application';
-import { isoDate, type Instant, type IsoDate } from '@learn/domain';
+import type { DailyEmailRow, DailyEmailStoreInterface, ZoneDay } from '@arcadia/application';
+import { isoDate, type Instant, type IsoDate } from '@arcadia/domain';
 import type { D1Like } from '../account/d1-progress-store';
 
 /** Two bound values a zone, inside D1's 100 a statement. */

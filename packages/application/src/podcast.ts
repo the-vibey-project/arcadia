@@ -2,7 +2,7 @@
 // token naming the member and their link version. It works only while that version is still
 // theirs (a reset moves it on) and while they are Pro, so cancelling Pro or resetting stops
 // every app at its next fetch. The token never expires on its own: these checks revoke it.
-import { AccessPolicy, type AccessPolicyInterface, type IsoDate } from '@learn/domain';
+import { AccessPolicy, type AccessPolicyInterface, type IsoDate } from '@arcadia/domain';
 import type {
   PodcastAccessInterface,
   PodcastCheck,

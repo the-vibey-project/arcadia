@@ -1,24 +1,24 @@
 // The importer's composition root: the only place that builds concrete adapters, and the
 // command surface the author (and the import.yml workflow) actually runs.
 //
-//   learn check                   validate catalog.yaml and every book.yaml, privacy guard included
-//   learn stage <book...>|--all   copy allow-listed manuscripts in, index the audiobook
-//   learn import <book...>|--all  segment, apply rights, align audio, write content/generated
-//   learn audio <book...>|--all   narrate every lesson (the audiobook, else Kokoro) and
+//   arcadia check                   validate catalog.yaml and every book.yaml, privacy guard included
+//   arcadia stage <book...>|--all   copy allow-listed manuscripts in, index the audiobook
+//   arcadia import <book...>|--all  segment, apply rights, align audio, write content/generated
+//   arcadia audio <book...>|--all   narrate every lesson (the audiobook, else Kokoro) and
 //       [--push <where>]          list them in media.json; --push uploads them to the media
 //                                 bucket: local (the state `wrangler dev` reads), preview or
 //                                 production (your wrangler login)
-//   learn enrich <book>           draft missing practice with Claude: prints the estimate,
+//   arcadia enrich <book>           draft missing practice with Claude: prints the estimate,
 //       [--yes] [--max-usd N]     spends only with --yes, never past the cap (default $5);
 //       [--model id] [--limit N]  drafts land in practice.yaml with reviewed: false. It runs
 //       [--only id,id]            through Claude Code on its own login (--via claude-code,
 //       [--via claude-code|api]   the default) or through the API with a key (--via api)
-//   learn coursework <book>       draft the course's units and quizzes with Claude: the first run
+//   arcadia coursework <book>       draft the course's units and quizzes with Claude: the first run
 //       [--yes] [--max-usd N]     drafts coursework-outline.yaml, the next one quiz per unit into
-//       [--model id] [--via …]    course.yaml (reviewed: false); flags and spending as learn enrich
-//   learn approve <book>          approve every unreviewed draft that still passes its checks:
+//       [--model id] [--via …]    course.yaml (reviewed: false); flags and spending as arcadia enrich
+//   arcadia approve <book>          approve every unreviewed draft that still passes its checks:
 //                                 practice, slide decks and quizzes; lists the rest
-//   learn review <book>           a review screen on http://127.0.0.1:<port>/ to approve,
+//   arcadia review <book>           a review screen on http://127.0.0.1:<port>/ to approve,
 //       [--port N]                edit or drop drafts (default port 4321)
 import { randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -43,7 +43,7 @@ import {
   type ImportBookResult,
   type NarratorInterface,
   type StageBookResult,
-} from '@learn/application';
+} from '@arcadia/application';
 import {
   ExcerptCutter,
   LatexFences,
@@ -63,7 +63,7 @@ import {
   type LatexFenceOptions,
   type LinkBases,
   type OutlineRules,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import {
   CatalogLoader,
   CourseLoader,
@@ -96,7 +96,7 @@ import {
   PracticeSummaries,
   type BookConfig,
   type UploadTarget,
-} from '@learn/infrastructure';
+} from '@arcadia/infrastructure';
 import {
   OutlineDraftSchema,
   QuizDraftSchema,
@@ -108,7 +108,7 @@ import {
   createOutlineEnricher,
   createQuizApiEnricher,
   createQuizEnricher,
-} from '@learn/infrastructure/enrich';
+} from '@arcadia/infrastructure/enrich';
 import {
   BudgetGuard,
   PhaseRunner,
@@ -116,7 +116,7 @@ import {
   usdToMicros,
   type Phase,
   type PhaseResult,
-} from '@learn/platform';
+} from '@arcadia/platform';
 import { ReviewServer } from './review/review-server';
 import { PrettierFormatter } from './prettier-formatter';
 
@@ -125,20 +125,20 @@ export interface Output {
   error(line: string): void;
 }
 
-/** How learn enrich reaches Claude: Claude Code's own login, or the API with a key. */
+/** How arcadia enrich reaches Claude: Claude Code's own login, or the API with a key. */
 export type EnrichVia = 'claude-code' | 'api';
 const VIAS: readonly EnrichVia[] = ['claude-code', 'api'];
 
 /** What the composition root builds for real and tests replace. */
 export interface LearnCliDeps {
-  /** The model adapter for learn enrich; nothing is called until a run passes --yes. */
+  /** The model adapter for arcadia enrich; nothing is called until a run passes --yes. */
   enricher(model: string | undefined, via: EnrichVia): EnricherInterface;
-  /** The model adapter for learn slides, the same way. */
+  /** The model adapter for arcadia slides, the same way. */
   deckEnricher(model: string | undefined, via: EnrichVia): EnricherInterface<DeckDraft>;
-  /** The model adapters for learn coursework: the outline, then each unit's quiz. */
+  /** The model adapters for arcadia coursework: the outline, then each unit's quiz. */
   outlineEnricher(model: string | undefined, via: EnrichVia): EnricherInterface<CourseworkOutline>;
   quizEnricher(model: string | undefined, via: EnrichVia): EnricherInterface<QuizDraft>;
-  /** Resolves when learn review should stop (Ctrl-C). */
+  /** Resolves when arcadia review should stop (Ctrl-C). */
   untilStopped(): Promise<void>;
 }
 
@@ -160,7 +160,7 @@ const DEFAULT_DEPS: LearnCliDeps = {
 };
 
 const USAGE =
-  'usage: learn check | learn stage|import <book...>|--all | learn audio <book...>|--all [--push local|preview|production] | learn enrich <book> [--yes] [--max-usd N] [--model id] [--limit N] [--only id,id] [--via claude-code|api] | learn slides <book> [same flags as enrich] | learn coursework <book> [same flags as enrich] | learn review <book> [--port N] | learn approve <book>';
+  'usage: arcadia check | arcadia stage|import <book...>|--all | arcadia audio <book...>|--all [--push local|preview|production] | arcadia enrich <book> [--yes] [--max-usd N] [--model id] [--limit N] [--only id,id] [--via claude-code|api] | arcadia slides <book> [same flags as enrich] | arcadia coursework <book> [same flags as enrich] | arcadia review <book> [--port N] | arcadia approve <book>';
 const DEFAULT_CAP_USD = 5;
 const DEFAULT_REVIEW_PORT = 4321;
 const usd = (micros: number, places = 2) => `$${(micros / 1e6).toFixed(places)}`;
@@ -168,7 +168,7 @@ const usd = (micros: number, places = 2) => `$${(micros / 1e6).toFixed(places)}`
 const plural = (noun: string, count: number) =>
   count === 1 ? noun : noun.endsWith('z') ? `${noun}zes` : `${noun}s`;
 /** Media shares the private bucket (wrangler.jsonc): free samples go to anyone, the rest to Pro. */
-const MEDIA_BUCKETS = { production: 'learn-premium', preview: 'learn-premium-preview' } as const;
+const MEDIA_BUCKETS = { production: 'arcadia-premium', preview: 'arcadia-premium-preview' } as const;
 const n = (value: number) => value.toLocaleString('en-US');
 
 interface EnrichOptions {
@@ -605,7 +605,7 @@ export class LearnCli {
     return clean ? 0 : 1;
   }
 
-  /** Quiz review, for learn approve and learn review alike. */
+  /** Quiz review, for arcadia approve and arcadia review alike. */
   #reviewCoursework(lessons: FsLessonSource): ReviewCoursework {
     return new ReviewCoursework(
       lessons,

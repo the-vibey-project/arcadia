@@ -4,7 +4,7 @@ export interface CatalogViolation {
 }
 
 /**
- * The privacy guard in front of `learn stage`. Every path the importer would read (the
+ * The privacy guard in front of `arcadia stage`. Every path the importer would read (the
  * catalog's folders and each file inside them) passes through it before anything is copied.
  */
 export interface SourceCatalogPolicyInterface {

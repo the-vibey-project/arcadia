@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isoDate } from '@learn/domain';
+import { isoDate } from '@arcadia/domain';
 import { EmailKit, weekStrip } from '../src';
 
 const kit = new EmailKit();

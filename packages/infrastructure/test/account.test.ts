@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { instant, isoDate } from '@learn/domain';
+import { instant, isoDate } from '@arcadia/domain';
 import {
   ConsoleEmailSender,
   D1ProgressStore,

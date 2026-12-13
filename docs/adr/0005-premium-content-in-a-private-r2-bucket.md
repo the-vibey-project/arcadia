@@ -14,10 +14,10 @@ requests a day and the 10 ms CPU budget.
 
 - **Nothing premium goes in `ASSETS`.** Premium lesson bodies, practice answer keys, each
   book's card bank, challenge and exam banks, and quiz files live in the private R2 bucket
-  bound as `PREMIUM` (`learn-premium`, and `learn-premium-preview` on preview).
+  bound as `PREMIUM` (`arcadia-premium`, and `arcadia-premium-preview` on preview).
 - **The build splits the content.** `npm run content` writes free lesson bodies to
   `public/_lessons/` and premium ones to `.content/premium`, never under `public/`.
-  `npm run premium:publish -w @learn/web -- --local|--preview|--production` uploads what
+  `npm run premium:publish -w @arcadia/web -- --local|--preview|--production` uploads what
   changed; the deploy workflows run it before deploying, so a new page never asks for a missing
   body.
 - **Pages are prerendered locked.** A premium lesson's page ships without its body. For a

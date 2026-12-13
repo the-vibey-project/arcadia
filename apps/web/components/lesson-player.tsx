@@ -276,7 +276,7 @@ function Finish({ lessonId, next, previous, mapHref }: LessonPlayerProps) {
   );
 }
 
-const NUDGE_DISMISSED = 'learn.nudge.dismissed';
+const NUDGE_DISMISSED = 'arcadia.nudge.dismissed';
 
 /**
  * The moment of value: a guest just finished a lesson. Offer to keep that progress beyond this

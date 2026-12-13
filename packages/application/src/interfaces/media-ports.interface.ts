@@ -1,4 +1,4 @@
-import type { Entitlement } from '@learn/domain';
+import type { Entitlement } from '@arcadia/domain';
 
 /** One published media file, as listed in content/generated/<book>/media.json. */
 export interface MediaEntry {

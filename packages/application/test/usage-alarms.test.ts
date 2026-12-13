@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { instant, type Instant, type IsoDate, type Usage } from '@learn/domain';
+import { instant, type Instant, type IsoDate, type Usage } from '@arcadia/domain';
 import { CheckUsage, USAGE_WEEKLY } from '../src';
 import type {
   EmailMessage,

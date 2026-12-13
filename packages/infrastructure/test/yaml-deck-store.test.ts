@@ -1,7 +1,7 @@
 import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { LessonDeck } from '@learn/domain';
+import type { LessonDeck } from '@arcadia/domain';
 import { YamlDeckStore } from '../src/catalog/yaml-deck-store';
 import { FsEnrichCache } from '../src/catalog/fs-enrich-cache';
 import { DeckDraftSchema } from '../src/catalog/yaml-deck-store';
@@ -26,7 +26,7 @@ describe('YamlDeckStore', () => {
     expect(await store.load('b')).toEqual([]);
     await store.addDrafts('b', [deck('b/c/one'), deck('b/c/two')]);
     const before = await readFile(file, 'utf8');
-    expect(before).toMatch(/^# .*learn -- slides/m);
+    expect(before).toMatch(/^# .*arcadia -- slides/m);
     await store.setReviewed('b', 'b/c/two', true);
     const after = await readFile(file, 'utf8');
     expect(after).toBe(before.replace(/(b\/c\/two:\n\s+reviewed: )false/, '$1true'));
@@ -71,7 +71,7 @@ describe('FsEnrichCache for decks', () => {
     await cache.put('b', 'b/c/one', 'k', draft);
     expect(await cache.get('b', 'b/c/one', 'k')).toEqual(draft);
     expect(JSON.parse(await readFile(join(root, 'b/slides-cache.json'), 'utf8'))).toMatchObject({
-      contract: 'learn.enrich-cache/v1',
+      contract: 'arcadia.enrich-cache/v1',
     });
   });
 });

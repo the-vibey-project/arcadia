@@ -1,4 +1,4 @@
-// content/sources/<book>/course.yaml (learn.course/v2) as `learn coursework` and its review
+// content/sources/<book>/course.yaml (arcadia.course/v2) as `arcadia coursework` and its review
 // screen change it: drafts arrive with reviewed: false, each listed in the unit that owns it.
 // Writes splice only the touched entry's and unit's own text, so the author's comments and every
 // other entry stay byte for byte; the result is formatted, checked by what CourseLoader checks
@@ -14,9 +14,9 @@ import {
   type YAMLMap,
   type YAMLSeq,
 } from 'yaml';
-import type { Course, CourseStoreInterface } from '@learn/application';
-import type { CourseworkOutline, OutlineUnit, QuizDraft } from '@learn/domain';
-import { confineToRoot } from '@learn/platform';
+import type { Course, CourseStoreInterface } from '@arcadia/application';
+import type { CourseworkOutline, OutlineUnit, QuizDraft } from '@arcadia/domain';
+import { confineToRoot } from '@arcadia/platform';
 import { AS_WRITTEN } from './as-written-formatter';
 import { writeFileAtomic } from './atomic-write';
 import {
@@ -32,7 +32,7 @@ import type { TextFormatterInterface } from './interfaces/text-formatter.interfa
 
 const WIDTH = 100;
 const HEADER = [
-  ' Coursework for this book. Drafts come from `npm run learn -- coursework <book>` with',
+  ' Coursework for this book. Drafts come from `npm run arcadia -- coursework <book>` with',
   ' reviewed: false. Only reviewed quizzes are published.',
 ].join('\n');
 

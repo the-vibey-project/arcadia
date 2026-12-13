@@ -1,4 +1,4 @@
-import type { Instant, IsoDate, Usage } from '@learn/domain';
+import type { Instant, IsoDate, Usage } from '@arcadia/domain';
 
 /** When each kind of notice to the site owner last went out. */
 export interface NoticeLogInterface {

@@ -9,8 +9,8 @@ import {
   RateCards,
   SetTimeZone,
   type ReviewAccess,
-} from '@learn/application';
-import { AccessPolicy, type XpEvent } from '@learn/domain';
+} from '@arcadia/application';
+import { AccessPolicy, type XpEvent } from '@arcadia/domain';
 import {
   D1Activity,
   D1CardStates,
@@ -18,7 +18,7 @@ import {
   D1ProgressStore,
   R2CardBank,
   TsFsrsScheduler,
-} from '@learn/infrastructure/edge';
+} from '@arcadia/infrastructure/edge';
 import { accessStore, clock } from './billing';
 import { findLesson } from './catalog';
 

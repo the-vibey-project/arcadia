@@ -4,8 +4,8 @@
 // milliseconds of CPU on a fresh Worker instance, against the free plan's 10 ms per request.
 import type { betterAuth } from 'better-auth';
 import { env } from 'cloudflare:workers';
-import type { EmailSenderInterface } from '@learn/application';
-import { BrevoEmailSender, ConsoleEmailSender } from '@learn/infrastructure/edge';
+import type { EmailSenderInterface } from '@arcadia/application';
+import { BrevoEmailSender, ConsoleEmailSender } from '@arcadia/infrastructure/edge';
 import { SITE_NAME } from './site';
 
 type Providers = NonNullable<Parameters<typeof betterAuth>[0]['socialProviders']>;

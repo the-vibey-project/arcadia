@@ -13,8 +13,8 @@ import { readFile, readdir } from 'node:fs/promises';
 import { basename, extname, join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
-import type { CollectionEntry, SourceDocument, ThemedCollectionInterface } from '@learn/domain';
-import type { SourceReaderInterface } from '@learn/application';
+import type { CollectionEntry, SourceDocument, ThemedCollectionInterface } from '@arcadia/domain';
+import type { SourceReaderInterface } from '@arcadia/application';
 import { MARKDOWN_FILE, naturalOrder } from './markdown-reader';
 
 const FRONT_MATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { EmailMessage } from '@learn/application';
+import type { EmailMessage } from '@arcadia/application';
 import { sendSamples } from '../scripts/email-samples';
 
 const collect = () => {

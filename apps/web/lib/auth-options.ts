@@ -9,7 +9,7 @@ import type { BetterAuthOptions } from 'better-auth';
 import { passkey } from '@better-auth/passkey';
 import { lastLoginMethod } from 'better-auth/plugins';
 import { magicLink } from 'better-auth/plugins/magic-link';
-import { SIGN_IN_LINK_MINUTES } from '@learn/application';
+import { SIGN_IN_LINK_MINUTES } from '@arcadia/application';
 import { SITE_NAME } from './site';
 
 export interface AuthRuntime {

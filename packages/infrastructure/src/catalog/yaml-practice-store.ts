@@ -1,13 +1,13 @@
-// Writes content/sources/<book>/practice.yaml for learn enrich and learn review. The file is
+// Writes content/sources/<book>/practice.yaml for arcadia enrich and arcadia review. The file is
 // reviewed like code and the author edits it by hand, so a write splices only the touched entry's
 // text (practice-yaml-splice): comments, key order and hand formatting elsewhere keep their bytes.
 // A v1 file becomes v2 on its first write (every v1 entry is already a valid v2 entry).
 // Every write is validated against the loader's schema first and lands atomically.
 import { readFile } from 'node:fs/promises';
 import { Document, isScalar, parseDocument } from 'yaml';
-import type { LessonPractice } from '@learn/domain';
-import type { PracticeStoreInterface } from '@learn/application';
-import { confineToRoot } from '@learn/platform';
+import type { LessonPractice } from '@arcadia/domain';
+import type { PracticeStoreInterface } from '@arcadia/application';
+import { confineToRoot } from '@arcadia/platform';
 import { PracticeFileSchema, PracticeLoader } from './practice-loader';
 import { AS_WRITTEN } from './as-written-formatter';
 import { writeFileAtomic } from './atomic-write';
@@ -15,8 +15,8 @@ import { withContract, withLesson, withoutLesson } from './practice-yaml-splice'
 import type { TextFormatterInterface } from './interfaces/text-formatter.interface';
 
 const HEADER = [
-  ' Practice for this book. Drafts come from `npm run learn -- enrich <book>` with',
-  ' reviewed: false; approve them with `npm run learn -- review <book>` or by hand.',
+  ' Practice for this book. Drafts come from `npm run arcadia -- enrich <book>` with',
+  ' reviewed: false; approve them with `npm run arcadia -- review <book>` or by hand.',
   ' Only reviewed entries are published.',
 ].join('\n');
 
@@ -92,7 +92,7 @@ export class YamlPracticeStore implements PracticeStoreInterface {
   }
 
   async #write(path: string, change: (text: string) => string): Promise<void> {
-    const spliced = change(withContract(await this.#read(path), 'learn.practice/v2'));
+    const spliced = change(withContract(await this.#read(path), 'arcadia.practice/v2'));
     const next = await this.formatter.format(spliced, path);
     PracticeFileSchema.parse(parseDocument(next).toJS());
     await writeFileAtomic(path, next);
@@ -103,7 +103,7 @@ export class YamlPracticeStore implements PracticeStoreInterface {
       return await readFile(path, 'utf8');
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-      const doc = new Document({ contract: 'learn.practice/v2', lessons: {} });
+      const doc = new Document({ contract: 'arcadia.practice/v2', lessons: {} });
       doc.commentBefore = HEADER;
       return doc.toString();
     }

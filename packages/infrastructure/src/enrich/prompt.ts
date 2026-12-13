@@ -1,5 +1,5 @@
 // The instructions Claude drafts practice from. Changing them changes PROMPT_VERSION, which
-// changes every cache key, so the next learn enrich run drafts afresh instead of reusing
+// changes every cache key, so the next arcadia enrich run drafts afresh instead of reusing
 // answers written to the old instructions.
 export const PROMPT_VERSION = 'practice-v2.2';
 

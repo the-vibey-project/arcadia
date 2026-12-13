@@ -141,7 +141,7 @@ describe('unsent answers kept on this device', () => {
   it('keep only questions the page serves now, with a whole-number choice', () => {
     const store = memory();
     store.setItem(
-      `learn:quiz-draft:${quiz}`,
+      `arcadia:quiz-draft:${quiz}`,
       JSON.stringify({ 'q#0': 1, 'q#9': 3, 'q#1': -1, 'q#2': 1.5, 'q#3': '2' }),
     );
     expect(loadDraft(store, quiz, ['q#0', 'q#1', 'q#2', 'q#3'])).toEqual({ 'q#0': 1 });
@@ -163,7 +163,7 @@ describe('unsent answers kept on this device', () => {
   it('read as none when what was kept is not a set of answers', () => {
     const store = memory();
     for (const kept of ['not json', '[1,2]', 'null', '7']) {
-      store.setItem(`learn:quiz-draft:${quiz}`, kept);
+      store.setItem(`arcadia:quiz-draft:${quiz}`, kept);
       expect(loadDraft(store, quiz, ['q#0']), kept).toEqual({});
     }
   });

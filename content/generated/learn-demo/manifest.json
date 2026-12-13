@@ -1,5 +1,5 @@
 {
-  "contract": "learn.content-manifest/v1",
+  "contract": "arcadia.content-manifest/v1",
   "bookSlug": "learn-demo",
   "title": "Learning to Learn (demo)",
   "generatedOn": "2026-12-12",

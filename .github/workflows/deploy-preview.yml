@@ -65,17 +65,17 @@ jobs:
           cache: npm
       - run: npm ci
       # Before the deploy, so new code never meets an old schema. Migrations only add.
-      - name: Apply D1 migrations (learn-preview)
-        run: npm run db:migrate:preview -w @learn/web
+      - name: Apply D1 migrations (arcadia-preview)
+        run: npm run db:migrate:preview -w @arcadia/web
       # Every bucket on the account together under 8 GB, inside R2's 10 GB free plan
       # (scripts/r2-budget.ts). Fails only when over; a size it cannot read is a warning.
       - name: Check the R2 storage budget
-        run: npm run r2:budget -w @learn/web
+        run: npm run r2:budget -w @arcadia/web
       # Premium lesson bodies go to the private bucket before the pages that ask for them.
       # Needs R2 edit permission on CLOUDFLARE_API_TOKEN; uploads only what changed.
-      - name: Publish premium lessons (learn-premium-preview)
-        run: npm run content -w @learn/web && npm run premium:publish -w @learn/web -- --preview
+      - name: Publish premium lessons (arcadia-premium-preview)
+        run: npm run content -w @arcadia/web && npm run premium:publish -w @arcadia/web -- --preview
       - name: Build and deploy (env preview)
-        run: npm run deploy:preview -w @learn/web
+        run: npm run deploy:preview -w @arcadia/web
       - name: Smoke test
         run: scripts/smoke-test.sh https://preview.arcadia.example.com

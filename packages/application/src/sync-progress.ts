@@ -7,7 +7,7 @@ import {
   type Completion,
   type CompletionClaim,
   type ProgressPolicyInterface,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import type {
   InstantClockInterface,
   ProgressStoreInterface,

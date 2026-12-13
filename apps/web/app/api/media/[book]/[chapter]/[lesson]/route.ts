@@ -2,7 +2,7 @@
 // rest for Pro. A free clip is answered without reading the session; only a locked one
 // looks up who is listening and what they have paid for. The answer itself (a ten-minute R2
 // link, or the streamed object locally) is lib/media-answer.ts.
-import { type MediaLinkRequest } from '@learn/application';
+import { type MediaLinkRequest } from '@arcadia/application';
 import { entitlementOf } from '../../../../../../lib/billing';
 import { mediaAnswer, mediaLinks } from '../../../../../../lib/media-answer';
 

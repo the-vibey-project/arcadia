@@ -1,6 +1,6 @@
 // GET /api/achievements: the signed-in learner's twelve achievements, each with `earned`,
 // derived on this read. No bindings here, so it is tested with doubles.
-import type { AchievementView } from '@learn/application';
+import type { AchievementView } from '@arcadia/application';
 
 export interface AchievementsRouteDeps {
   userId(request: Request): Promise<string | null>;

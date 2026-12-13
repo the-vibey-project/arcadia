@@ -33,12 +33,12 @@ Needs Node 22 or later.
 ```bash
 npm ci
 cp apps/web/.dev.vars.example apps/web/.dev.vars   # then fill in local values
-npm run db:migrate:local -w @learn/web
-npm run dev -w @learn/web                          # vite dev server
+npm run db:migrate:local -w @arcadia/web
+npm run dev -w @arcadia/web                          # vite dev server
 ```
 
-To run the built Worker the way Cloudflare does, `npm run build -w @learn/web` then
-`npm start -w @learn/web` (http://localhost:8787). With `SITE_ENV=development`, sign-in links
+To run the built Worker the way Cloudflare does, `npm run build -w @arcadia/web` then
+`npm start -w @arcadia/web` (http://localhost:8787). With `SITE_ENV=development`, sign-in links
 print in that terminal instead of being emailed. [`apps/web/README.md`](apps/web/README.md) has
 the rest.
 
@@ -52,7 +52,7 @@ and a gzipped Worker under 2.8 MiB.
 ## Content
 
 The `learn` CLI reads only the folders allow-listed in `content/sources/catalog.yaml`:
-`npm run learn -- check`, then `stage`, `import`, `enrich`, `slides`, `coursework`, `review`,
+`npm run arcadia -- check`, then `stage`, `import`, `enrich`, `slides`, `coursework`, `review`,
 `approve` and `audio`. [`AGENTS.md`](AGENTS.md) describes each command and its rules.
 
 ## Branches and deploys

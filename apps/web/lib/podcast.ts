@@ -1,9 +1,9 @@
 // The Pro podcast feed's request half (docs/superpowers/specs/2026-12-12-podcast-feed-design.md):
 // what a feed or episode URL answers, after PodcastAccess's checks. No Worker bindings here, so
 // it is tested directly; lib/podcast-wiring.ts connects it to D1, the secret and the templates.
-import type { PodcastAccessInterface, PodcastTokensInterface } from '@learn/application';
-import type { Entitlement } from '@learn/domain';
-import { ActionTokenSigner } from '@learn/platform';
+import type { PodcastAccessInterface, PodcastTokensInterface } from '@arcadia/application';
+import type { Entitlement } from '@arcadia/domain';
+import { ActionTokenSigner } from '@arcadia/platform';
 
 /** Every link is issued as at 2026-01-01, so a member's link is the same until they reset it. */
 export const PODCAST_ISSUED_AT = 1_767_225_600;
@@ -11,7 +11,7 @@ const TEN_YEARS = 10 * 365 * 24 * 60 * 60;
 const ACTION = 'podcast';
 
 export interface PodcastFile {
-  readonly contract: 'learn.podcast/v1';
+  readonly contract: 'arcadia.podcast/v1';
   readonly books: readonly {
     readonly slug: string;
     readonly title: string;

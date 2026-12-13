@@ -2,7 +2,7 @@
 // day): one HTTPS call, no SDK, so the Worker stays small. Locally there is no mail server, so
 // the console sender prints the message to the dev server's terminal instead; the site only
 // wires it up when SITE_ENV is "development", never where a real learner could be signing in.
-import type { EmailMessage, EmailSenderInterface } from '@learn/application';
+import type { EmailMessage, EmailSenderInterface } from '@arcadia/application';
 
 export const BREVO_ENDPOINT = 'https://api.brevo.com/v3/smtp/email';
 

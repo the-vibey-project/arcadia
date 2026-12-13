@@ -1,5 +1,5 @@
 // In-memory doubles for the assessment ports, shared by the challenge, final and certificate tests.
-import type { Instant } from '@learn/domain';
+import type { Instant } from '@arcadia/domain';
 import type {
   AssessmentStoreInterface,
   CourseFacts,

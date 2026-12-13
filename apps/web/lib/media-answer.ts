@@ -3,8 +3,8 @@
 // the object streamed from the binding without them (local development), ranges included. The
 // lesson player's route and the podcast episode route both answer this way.
 import { env } from 'cloudflare:workers';
-import { GetMediaLink, type MediaLinkRequest } from '@learn/application';
-import { R2BindingMedia, R2Presigner, SystemClock } from '@learn/infrastructure/edge';
+import { GetMediaLink, type MediaLinkRequest } from '@arcadia/application';
+import { R2BindingMedia, R2Presigner, SystemClock } from '@arcadia/infrastructure/edge';
 import { mediaIndex } from './media';
 
 interface SigningKeys {

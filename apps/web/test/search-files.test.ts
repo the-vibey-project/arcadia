@@ -42,7 +42,7 @@ const session = (slug: string, free: boolean) => ({
 });
 
 const fixture: SiteCatalog = {
-  contract: 'learn.site-catalog/v1',
+  contract: 'arcadia.site-catalog/v1',
   books: [
     book({
       chapters: [

@@ -3,8 +3,8 @@
 // The body streams from the private R2 bucket untouched, so the request spends its CPU on
 // the session and entitlement reads only. 401: sign in. 402: Pro opens it.
 import { env } from 'cloudflare:workers';
-import { ReadPremiumLesson } from '@learn/application';
-import { R2PremiumLessons } from '@learn/infrastructure/edge';
+import { ReadPremiumLesson } from '@arcadia/application';
+import { R2PremiumLessons } from '@arcadia/infrastructure/edge';
 import { currentUser } from '../../../../../../lib/auth';
 import { accessStore, clock } from '../../../../../../lib/billing';
 

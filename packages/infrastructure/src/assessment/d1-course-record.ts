@@ -1,7 +1,7 @@
 // What a learner has done in one book, for the course grade: first attempts at its checks
 // (`check_attempt`) and the best score of each assignment quiz they took. A book's ids all
 // start `<book>/`, so each query is a range scan on the primary key or an index.
-import type { CourseRecordInterface } from '@learn/application';
+import type { CourseRecordInterface } from '@arcadia/application';
 import type { D1Like } from '../account/d1-progress-store';
 
 const QUIZ_PREFIX = 'quiz:';

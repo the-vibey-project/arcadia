@@ -7,9 +7,9 @@ import {
   ComplimentaryBillingStore,
   PaidAccessGate,
   type BillingStoreInterface,
-} from '@learn/application';
-import { PaidAccessList, type Entitlement } from '@learn/domain';
-import { D1AccountIdentities, D1BillingStore, SystemClock } from '@learn/infrastructure/edge';
+} from '@arcadia/application';
+import { PaidAccessList, type Entitlement } from '@arcadia/domain';
+import { D1AccountIdentities, D1BillingStore, SystemClock } from '@arcadia/infrastructure/edge';
 import { currentUser } from './auth';
 
 export const clock = new SystemClock();

@@ -6,7 +6,7 @@ import {
   createWebhookCrypto,
   StripeEventReader,
   StripeGateway,
-} from '@learn/infrastructure/stripe';
+} from '@arcadia/infrastructure/stripe';
 
 /** Payments stay off until the restricted key is a secret; the routes then say so. */
 export const paymentsReady = () => Boolean(env.STRIPE_RESTRICTED_KEY);

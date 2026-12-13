@@ -1,6 +1,6 @@
 // The numbers the help page (/help) states, read from the rules that enforce them, so the page
 // can never promise one thing while the site does another.
-import { REVIEW_DUE, REVIEW_NEW } from '@learn/application';
+import { REVIEW_DUE, REVIEW_NEW } from '@arcadia/application';
 import {
   CHALLENGE_SIZE,
   CHALLENGE_WINDOW_DAYS,
@@ -11,7 +11,7 @@ import {
   RETAKE_HOURS,
   STARTING_FREEZES,
   XpRules,
-} from '@learn/domain';
+} from '@arcadia/domain';
 
 const xp = new XpRules();
 const levels = new LevelCurve();

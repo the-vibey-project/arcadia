@@ -2,8 +2,8 @@
 // its unit, as one self-contained HTML page. Every value from the book or the model is escaped
 // (a lesson can contain markup, and a draft is model output); the only script is the page's
 // own, allowed by its nonce.
-import type { CourseworkReviewItem, ReviewItem } from '@learn/application';
-import { courseworkToYaml, entryToYaml } from '@learn/infrastructure';
+import type { CourseworkReviewItem, ReviewItem } from '@arcadia/application';
+import { courseworkToYaml, entryToYaml } from '@arcadia/infrastructure';
 
 const ESCAPES: Record<string, string> = {
   '&': '&amp;',
@@ -47,7 +47,7 @@ document.addEventListener('click', async (event) => {
   const action = button.dataset.action;
   // A practice section carries data-lesson-id, an assignment section data-assignment.
   const assignment = section.dataset.assignment;
-  const again = assignment === undefined ? 'The next learn enrich drafts this lesson afresh.' : 'The next learn coursework drafts it afresh.';
+  const again = assignment === undefined ? 'The next arcadia enrich drafts this lesson afresh.' : 'The next arcadia coursework drafts it afresh.';
   if (action === 'drop' && !confirm('Drop this draft? ' + again)) return;
   const payload = assignment === undefined ? { lessonId: section.dataset.lessonId } : { id: assignment };
   // Approve sends what is on screen, so an unsaved edit is approved as shown, never lost.

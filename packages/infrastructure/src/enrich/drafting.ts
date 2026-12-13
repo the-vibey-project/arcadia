@@ -4,8 +4,8 @@
 // is reused by the cache the other way, and both print the same estimate.
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
-import type { DeckDraft, LessonText, PracticeDraft } from '@learn/application';
-import type { CourseworkOutline, QuizDraft } from '@learn/domain';
+import type { DeckDraft, LessonText, PracticeDraft } from '@arcadia/application';
+import type { CourseworkOutline, QuizDraft } from '@arcadia/domain';
 import {
   OUTLINE_PROMPT,
   OUTLINE_PROMPT_VERSION,

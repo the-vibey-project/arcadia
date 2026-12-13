@@ -1,4 +1,4 @@
-import type { AudioTrack } from '@learn/domain';
+import type { AudioTrack } from '@arcadia/domain';
 
 /** One book's line in `content/sources/catalog.yaml`, with its roots already resolved. */
 export interface StageEntry {

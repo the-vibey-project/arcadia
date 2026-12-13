@@ -1,6 +1,6 @@
 // Draws a certificate on a canvas for download as a PNG. Loaded only when the learner asks for
 // the image (import() on the button), so none of this is in the page's own bundle.
-import type { PublicCertificate } from '@learn/application';
+import type { PublicCertificate } from '@arcadia/application';
 
 export const CERTIFICATE_WIDTH = 1600;
 export const CERTIFICATE_HEIGHT = 1130;

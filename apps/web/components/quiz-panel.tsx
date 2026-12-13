@@ -8,7 +8,7 @@
 // Answers chosen so far are also kept on this device until the attempt counts, so a sign-in that
 // leaves the page (Google, an email link) brings them back.
 import { useEffect, useState, type ReactNode } from 'react';
-import type { FinalResult, FinalView, QuizResult, QuizView } from '@learn/application';
+import type { FinalResult, FinalView, QuizResult, QuizView } from '@arcadia/application';
 import {
   SUBMIT_PROBLEM,
   answeredLabel,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { MediaEntry } from '@learn/application';
+import type { MediaEntry } from '@arcadia/application';
 import type { SiteBook } from '../lib/catalog-types';
 import { coverSvg, feedTemplate, ORIGIN, TOKEN } from '../scripts/podcast-feed';
 

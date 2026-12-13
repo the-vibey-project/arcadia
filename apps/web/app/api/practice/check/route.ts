@@ -5,8 +5,8 @@
 // 400: bad body. 401: sign in. 402: Pro opens it. 403: cross-site. 404: no such check.
 // 503: the key or the plan could not be read just now.
 import { env } from 'cloudflare:workers';
-import { GradeCheck } from '@learn/application';
-import { D1CheckAttempts, R2PracticeKeys } from '@learn/infrastructure/edge';
+import { GradeCheck } from '@arcadia/application';
+import { D1CheckAttempts, R2PracticeKeys } from '@arcadia/infrastructure/edge';
 import { currentUser } from '../../../../lib/auth';
 import { accessStore, clock } from '../../../../lib/billing';
 import { findLesson } from '../../../../lib/catalog';

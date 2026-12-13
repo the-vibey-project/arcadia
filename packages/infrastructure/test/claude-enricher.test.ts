@@ -2,7 +2,7 @@ import { createServer, type IncomingMessage } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import Anthropic from '@anthropic-ai/sdk';
 import { describe, expect, it } from 'vitest';
-import type { LessonText, PracticeDraft } from '@learn/application';
+import type { LessonText, PracticeDraft } from '@arcadia/application';
 import {
   AnthropicMessagesClient,
   ClaudeEnricher,

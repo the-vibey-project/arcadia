@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PaidAccessList, type AccountIdentity, type Entitlement } from '@learn/domain';
+import { PaidAccessList, type AccountIdentity, type Entitlement } from '@arcadia/domain';
 import { AdmittedBillingStore, PaidAccessGate } from '../src';
 import type { AccountIdentityReaderInterface, BillingStoreInterface } from '../src';
 

@@ -7,7 +7,7 @@ import {
   type AchievementId,
   type AchievementRulesInterface,
   type StreakCalculatorInterface,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import type { ProgressStoreInterface } from './interfaces/account-ports.interface';
 import type {
   AchievementCountsInterface,

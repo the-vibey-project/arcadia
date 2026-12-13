@@ -1,6 +1,6 @@
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { describe, expect, it } from 'vitest';
-import type { LessonText, PracticeDraft } from '@learn/application';
+import type { LessonText, PracticeDraft } from '@arcadia/application';
 import {
   CHOICES,
   MAX_LENGTH_TELL_SHARE,
@@ -11,7 +11,7 @@ import {
   MIN_QUIZ_HOURS,
   MIN_QUOTE_WORDS,
   type QuizDraft,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import {
   ClaudeCodeEnricher,
   ClaudeEnricher,

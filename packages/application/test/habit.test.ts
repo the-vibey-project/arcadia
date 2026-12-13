@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { instant, isoDate, type Instant, type IsoDate } from '@learn/domain';
+import { instant, isoDate, type Instant, type IsoDate } from '@arcadia/domain';
 import {
   DescribeHabit,
   EarnXp,

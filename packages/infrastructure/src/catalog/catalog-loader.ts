@@ -2,15 +2,15 @@
 // something silently ignored, because a typo in `exclude` would otherwise stage files that
 // were meant to stay out. Absolute paths never appear in committed files: each path names
 // a root (`private-drive`), and only this machine knows where that root is, from
-// `content/sources/roots.local.yaml` (gitignored) or a `LEARN_ROOT_PRIVATE_DRIVE` variable.
+// `content/sources/roots.local.yaml` (gitignored) or a `ARCADIA_ROOT_PRIVATE_DRIVE` variable.
 import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
-import { isoDate, type BookRights } from '@learn/domain';
-import type { StageEntry } from '@learn/application';
-import { confineToRoot } from '@learn/platform';
+import { isoDate, type BookRights } from '@arcadia/domain';
+import type { StageEntry } from '@arcadia/application';
+import { confineToRoot } from '@arcadia/platform';
 import type {
   BookDetails,
   BookConfig,
@@ -32,7 +32,7 @@ const RelativePath = z
 const Rooted = z.strictObject({ root: Slug, path: RelativePath });
 
 const CatalogFile = z.strictObject({
-  contract: z.literal('learn.source-catalog/v1'),
+  contract: z.literal('arcadia.source-catalog/v1'),
   books: z.record(
     Slug,
     z
@@ -285,8 +285,8 @@ export class CatalogLoader implements CatalogLoaderInterface {
     }
     const fromEnv: [string, string][] = [];
     for (const [key, value] of Object.entries(this.env)) {
-      if (!key.startsWith('LEARN_ROOT_') || !value) continue;
-      fromEnv.push([key.slice('LEARN_ROOT_'.length).toLowerCase().replace(/_/g, '-'), value]);
+      if (!key.startsWith('ARCADIA_ROOT_') || !value) continue;
+      fromEnv.push([key.slice('ARCADIA_ROOT_'.length).toLowerCase().replace(/_/g, '-'), value]);
     }
     if ('repo' in local || fromEnv.some(([name]) => name === 'repo')) {
       throw new RangeError('root "repo" is reserved: it is always this repository');
@@ -297,7 +297,7 @@ export class CatalogLoader implements CatalogLoaderInterface {
   #resolve(rooted: RootedPath, roots: Record<string, string>): string {
     const base = roots[rooted.root];
     if (base === undefined) {
-      const variable = `LEARN_ROOT_${rooted.root.toUpperCase().replace(/-/g, '_')}`;
+      const variable = `ARCADIA_ROOT_${rooted.root.toUpperCase().replace(/-/g, '_')}`;
       throw new RangeError(
         `root "${rooted.root}" is not set on this machine: add it to content/sources/roots.local.yaml or set ${variable}`,
       );

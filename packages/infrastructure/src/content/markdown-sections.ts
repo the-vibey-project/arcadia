@@ -1,6 +1,6 @@
 // ATX headings only (`# Title`): the manuscripts use them, and pandoc is asked for them.
 // A `#` inside a fenced code block is a comment, not a heading, so fences are tracked.
-import type { Section } from '@learn/domain';
+import type { Section } from '@arcadia/domain';
 import type { MarkdownSectionParserInterface } from './interfaces/markdown-sections.interface';
 
 const HEADING = /^(#{1,6})[ \t]+(.*)$/;

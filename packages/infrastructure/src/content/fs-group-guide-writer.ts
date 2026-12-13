@@ -1,7 +1,7 @@
 // Writes content/generated/<book>/group.json beside the manifest, for review in the import PR.
 import { mkdir, writeFile } from 'node:fs/promises';
-import type { GroupGuide, GroupGuideWriterInterface } from '@learn/application';
-import { confineToRoot } from '@learn/platform';
+import type { GroupGuide, GroupGuideWriterInterface } from '@arcadia/application';
+import { confineToRoot } from '@arcadia/platform';
 import { keepDateIfUnchanged } from './kept-date';
 
 export class FsGroupGuideWriter implements GroupGuideWriterInterface {

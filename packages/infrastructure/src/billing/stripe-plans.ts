@@ -2,7 +2,7 @@
 // stripe:setup moves a lookup key to a new price when an amount changes, and the old price,
 // which existing members keep paying, is left with none. So a price is read by its product
 // and interval, which never move; its lookup key is the fallback for a price made elsewhere.
-import { PLAN_OFFERS, type PaidPlan, type PlanOffer } from '@learn/domain';
+import { PLAN_OFFERS, type PaidPlan, type PlanOffer } from '@arcadia/domain';
 
 /** This site's Stripe products. Their IDs are chosen by stripe:setup, never generated. */
 /**

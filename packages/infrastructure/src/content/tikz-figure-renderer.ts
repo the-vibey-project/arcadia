@@ -11,9 +11,9 @@ import { createHash } from 'node:crypto';
 import { access, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { LatexFigure } from '@learn/domain';
-import type { FigureRendererInterface, FigureRenderResult } from '@learn/application';
-import { confineToRoot } from '@learn/platform';
+import type { LatexFigure } from '@arcadia/domain';
+import type { FigureRendererInterface, FigureRenderResult } from '@arcadia/application';
+import { confineToRoot } from '@arcadia/platform';
 import type { CommandRunnerInterface } from '../system/interfaces/command-runner.interface';
 
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');

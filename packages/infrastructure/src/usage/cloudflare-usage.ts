@@ -1,8 +1,8 @@
 // The Cloudflare account's free-plan meters per UTC day, from the GraphQL Analytics API (M6
 // usage alarms): one query for a date range, each dataset summed per day. It needs an API token
 // with Account Analytics: Read and the account id, both production secrets.
-import type { UsageMeterInterface } from '@learn/application';
-import type { IsoDate, Usage } from '@learn/domain';
+import type { UsageMeterInterface } from '@arcadia/application';
+import type { IsoDate, Usage } from '@arcadia/domain';
 
 export const ANALYTICS_ENDPOINT = 'https://api.cloudflare.com/client/v4/graphql';
 

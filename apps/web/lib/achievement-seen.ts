@@ -3,7 +3,7 @@
 // what is earned silently (no flood of celebrations after signing in), and only later ones
 // celebrate. Kept per account, in localStorage.
 
-export const seenKey = (userId: string): string => `learn:achievements:${userId}`;
+export const seenKey = (userId: string): string => `arcadia:achievements:${userId}`;
 
 /** What to celebrate now and what to remember. Something seen stays seen, so none repeats. */
 export function newlyEarned(

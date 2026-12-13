@@ -9,8 +9,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
-import { isGradedCourse } from '@learn/application';
-import { CourseLoader, YamlOutlineStore } from '@learn/infrastructure';
+import { isGradedCourse } from '@arcadia/application';
+import { CourseLoader, YamlOutlineStore } from '@arcadia/infrastructure';
 
 const web = fileURLToPath(new URL('../apps/web', import.meta.url));
 const catalogFile = join(web, '.content/catalog.json');

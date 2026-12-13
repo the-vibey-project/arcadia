@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { instant, type Completion } from '@learn/domain';
+import { instant, type Completion } from '@arcadia/domain';
 import { EarnXp, OpenFinal, SubmitFinal, type ProgressStoreInterface } from '../src';
 import { FakeClock, MemoryActivity, MemoryLearners } from './habit.test';
 import {

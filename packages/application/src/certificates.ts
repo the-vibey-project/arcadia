@@ -7,7 +7,7 @@ import {
   GradePolicy,
   type CertificateNameInterface,
   type GradePolicyInterface,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import type {
   InstantClockInterface,
   ProgressStoreInterface,

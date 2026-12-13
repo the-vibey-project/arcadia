@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { LessonDeck } from '@learn/domain';
+import type { LessonDeck } from '@arcadia/domain';
 import { DeckDraftKind, DraftSlides } from '../src/draft-slides';
 import type {
   DeckDraft,

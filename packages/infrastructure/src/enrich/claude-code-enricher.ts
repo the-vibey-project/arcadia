@@ -9,14 +9,14 @@ import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
-import type { CourseworkOutline, QuizDraft } from '@learn/domain';
+import type { CourseworkOutline, QuizDraft } from '@arcadia/domain';
 import type {
   DeckDraft,
   DraftOutcome,
   EnricherInterface,
   LessonText,
   PracticeDraft,
-} from '@learn/application';
+} from '@arcadia/application';
 import type { ClaudeCliInterface, CliResult } from './interfaces/claude-cli.interface';
 import {
   DEFAULT_MODEL,
@@ -175,17 +175,17 @@ export function createClaudeCodeEnricher(model?: string): ClaudeCodeEnricher {
   return new ClaudeCodeEnricher(new NodeClaudeCli(), model);
 }
 
-/** Slide decks through Claude Code (learn slides). */
+/** Slide decks through Claude Code (arcadia slides). */
 export function createDeckEnricher(model?: string): ClaudeCodeEnricher<DeckDraft> {
   return new ClaudeCodeEnricher(new NodeClaudeCli(), model, DECK_SPEC);
 }
 
-/** Course outlines through Claude Code (learn coursework, first stage). */
+/** Course outlines through Claude Code (arcadia coursework, first stage). */
 export function createOutlineEnricher(model?: string): ClaudeCodeEnricher<CourseworkOutline> {
   return new ClaudeCodeEnricher(new NodeClaudeCli(), model, OUTLINE_SPEC);
 }
 
-/** One quiz per outlined unit through Claude Code (learn coursework, second stage). */
+/** One quiz per outlined unit through Claude Code (arcadia coursework, second stage). */
 export function createQuizEnricher(model?: string): ClaudeCodeEnricher<QuizDraft> {
   return new ClaudeCodeEnricher(new NodeClaudeCli(), model, QUIZ_SPEC);
 }

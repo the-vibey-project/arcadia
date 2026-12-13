@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PLAN_OFFERS, type PlanOffer } from '@learn/domain';
+import { PLAN_OFFERS, type PlanOffer } from '@arcadia/domain';
 import { FOUNDING_MEMBER } from '../../lib/flags';
 import { formatDollars } from '../../lib/money';
 import { CheckoutNotice } from '../../components/checkout-notice';

@@ -1,6 +1,6 @@
-// Drafts the slide decks a book is missing (learn slides): DraftBook with the deck checks,
+// Drafts the slide decks a book is missing (arcadia slides): DraftBook with the deck checks,
 // so a deck is kept only when it covers every section of its lesson (DeckPolicy).
-import { DeckPolicy, type DeckPolicyInterface } from '@learn/domain';
+import { DeckPolicy, type DeckPolicyInterface } from '@arcadia/domain';
 import { DraftBook } from './draft-book';
 import type {
   DeckDraft,

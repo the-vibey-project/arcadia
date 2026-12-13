@@ -1,5 +1,5 @@
 // Ports for the Pro podcast feed (M6, docs/superpowers/specs/2026-12-12-podcast-feed-design.md).
-import type { Entitlement } from '@learn/domain';
+import type { Entitlement } from '@arcadia/domain';
 
 /** Signs and reads a member's feed token: who they are and which link version it carries. */
 export interface PodcastTokensInterface {

@@ -1,9 +1,9 @@
 # The importer reads ONLY the folders listed here (AGENTS.md, "Content: privacy and rights").
 # Paths are relative to a named root; each machine maps roots to real folders in
-# roots.local.yaml (gitignored) or LEARN_ROOT_<NAME> variables. `learn check` and
+# roots.local.yaml (gitignored) or ARCADIA_ROOT_<NAME> variables. `arcadia check` and
 # test/catalog-privacy.test.ts refuse any path in a personal, legal, medical, financial
-# or client folder, and `learn stage` re-checks every file before copying it.
-contract: learn.source-catalog/v1
+# or client folder, and `arcadia stage` re-checks every file before copying it.
+contract: arcadia.source-catalog/v1
 books:
   sample-book:
     manuscript: { root: private-drive, path: manuscripts/sample-book }

@@ -1,6 +1,6 @@
-// Ports for drafting a book's coursework (learn coursework): the outline, then one assignment
+// Ports for drafting a book's coursework (arcadia coursework): the outline, then one assignment
 // per outlined unit, each written into course.yaml unreviewed.
-import type { CourseworkOutline, QuizDraft } from '@learn/domain';
+import type { CourseworkOutline, QuizDraft } from '@arcadia/domain';
 import type { Course } from './assignment-ports.interface';
 
 /** Each lesson's practice summary by lesson id, for the outline's prompt. */

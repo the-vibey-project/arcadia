@@ -3,8 +3,8 @@
 // sections' `sourceKey`, which is how audiobook tracks find their chapters later.
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { basename, extname, join } from 'node:path';
-import type { Section, SourceDocument } from '@learn/domain';
-import type { SourceReaderInterface } from '@learn/application';
+import type { Section, SourceDocument } from '@arcadia/domain';
+import type { SourceReaderInterface } from '@arcadia/application';
 import { MarkdownSectionParser } from './markdown-sections';
 import type { MarkdownSectionParserInterface } from './interfaces/markdown-sections.interface';
 

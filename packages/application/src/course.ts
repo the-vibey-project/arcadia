@@ -1,7 +1,7 @@
 // A book's coursework: where each assignment's private file lives, which assignments publish,
-// and the checks `learn check` runs on a course.yaml beyond its schema. When the book has a
+// and the checks `arcadia check` runs on a course.yaml beyond its schema. When the book has a
 // coursework outline, every quiz it asks for must sit in its week of course.yaml before the book
-// is graded or passes `learn check`: a quiz that failed QuizPolicy twice is never written, and a
+// is graded or passes `arcadia check`: a quiz that failed QuizPolicy twice is never written, and a
 // dropped one takes its unit with it, so course.yaml alone cannot tell a skipped week. The rule
 // is for checking and publishing only; drafting fills course.yaml one unit at a time.
 import {
@@ -9,7 +9,7 @@ import {
   FINAL_MIN_ITEMS_FOR_CREDIT,
   HOURS_PER_CREDIT,
   type CourseworkOutline,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import type { AssignmentKey, Course } from './interfaces/assignment-ports.interface';
 
 /** Where a book's challenge bank (its reviewed checks) lives in the private bucket. */
@@ -97,7 +97,7 @@ export class CheckCourse {
         const at = String(week);
         problems.push(
           listedUnder === undefined
-            ? `${book}: course.yaml has no week ${at} quiz ${id}, which coursework-outline.yaml asks for; draft it (learn coursework ${book}) or the book is not graded`
+            ? `${book}: course.yaml has no week ${at} quiz ${id}, which coursework-outline.yaml asks for; draft it (arcadia coursework ${book}) or the book is not graded`
             : `${book}: ${id} is outlined for week ${at} but course.yaml lists it under week ${String(listedUnder)}; move it to week ${at} or the book is not graded`,
         );
       }

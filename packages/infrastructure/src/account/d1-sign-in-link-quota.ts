@@ -2,8 +2,8 @@
 // atomic statement: the first link of a day inserts the row, later ones raise it only while
 // it is under the limit, and RETURNING says which happened. Keys are taken in order and the
 // first refusal stops, so a refused request counts only up to the key that refused it.
-import type { QuotaKey, SignInLinkQuotaInterface } from '@learn/application';
-import type { IsoDate } from '@learn/domain';
+import type { QuotaKey, SignInLinkQuotaInterface } from '@arcadia/application';
+import type { IsoDate } from '@arcadia/domain';
 import type { D1Like } from './d1-progress-store';
 
 const TAKE = `INSERT INTO sign_in_link_day (day, key, sent) VALUES (?, ?, 1)

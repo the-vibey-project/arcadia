@@ -12,8 +12,8 @@
 // A session takes in its subsections. Sections that are not sessions ("How to Use This
 // Guide") are skipped.
 import { readFile } from 'node:fs/promises';
-import type { GuideSessionSource, Section } from '@learn/domain';
-import type { StudyGuideReaderInterface } from '@learn/application';
+import type { GuideSessionSource, Section } from '@arcadia/domain';
+import type { StudyGuideReaderInterface } from '@arcadia/application';
 import { MarkdownSectionParser } from './markdown-sections';
 
 const SESSION = /^session\s+[\w-]+\s*:\s*(.+)$/i;

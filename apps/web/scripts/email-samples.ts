@@ -3,7 +3,7 @@
 // can be checked in real inboxes: Gmail, Apple Mail and Outlook, light and dark, desktop and phone.
 // Each is built by its real use case from made-up data (no learner, no database), and its subject
 // starts "[Sample]". Five emails count against Brevo's 300 a day.
-//   BREVO_API_KEY=… npm run email:samples -w @learn/web -- --to <address> [--site preview|production]
+//   BREVO_API_KEY=… npm run email:samples -w @arcadia/web -- --to <address> [--site preview|production]
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import {
@@ -12,9 +12,9 @@ import {
   SendDailyEmails,
   SendSignInLink,
   type EmailSenderInterface,
-} from '@learn/application';
-import { instant, isoDate, type IsoDate, type Usage } from '@learn/domain';
-import { BrevoEmailSender } from '@learn/infrastructure/edge';
+} from '@arcadia/application';
+import { instant, isoDate, type IsoDate, type Usage } from '@arcadia/domain';
+import { BrevoEmailSender } from '@arcadia/infrastructure/edge';
 import { PRODUCTION_HOST, SITE_NAME } from '../lib/site';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

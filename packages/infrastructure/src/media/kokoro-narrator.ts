@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import type { AudioEncoderInterface, NarrationJob, NarratorInterface } from '@learn/application';
+import type { AudioEncoderInterface, NarrationJob, NarratorInterface } from '@arcadia/application';
 import type { CommandRunnerInterface } from '../system/interfaces/command-runner.interface';
 
 /** Changes when the voice does, so every narration is remade in the new voice. */

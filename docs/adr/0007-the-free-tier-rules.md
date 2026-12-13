@@ -28,7 +28,7 @@ Past a D1 limit the site does not get a bill; its queries fail.
   (ADR 0002), no OG images rendered at the edge.
 - **Heavy server code loads at startup, not in a request.** `apps/web/worker/index.ts` builds
   Better Auth while the Worker starts; routes that do not need a heavy import never load it
-  (`lib/sign-in-config.ts`, the separate `@learn/infrastructure/stripe` entry).
+  (`lib/sign-in-config.ts`, the separate `@arcadia/infrastructure/stripe` entry).
 - **A size gate under the limit.** `npm run size` (`scripts/check-worker-size.mjs`) fails above
   2.8 MiB gzipped. Heavy client libraries (Pyodide, editors, confetti) are lazy chunks.
 - **Lean D1.** Keep reads lean and batch writes; bound what any one account can write (one

@@ -1,6 +1,6 @@
 // "Manage billing" posts here: Stripe's Customer Portal, where a member changes plan, updates
 // their card, sees invoices or cancels (at the end of the paid period).
-import { OpenBillingPortal } from '@learn/application';
+import { OpenBillingPortal } from '@arcadia/application';
 import { currentUser } from '../../../../lib/auth';
 import { billingStore, paidAccess, sameOrigin, seeOther } from '../../../../lib/billing';
 import { paymentsReady, stripeGateway } from '../../../../lib/stripe';

@@ -12,7 +12,7 @@ apps/web/.next
 apps/web/.vinext
 apps/web/.wrangler
 apps/web/next-env.d.ts
-# Verbatim copies of the author's originals, staged by `learn stage`; never reformat.
+# Verbatim copies of the author's originals, staged by `arcadia stage`; never reformat.
 content/sources/*/manuscript
 content/sources/*/audio-index.json
 
@@ -21,7 +21,7 @@ apps/web/.content
 apps/web/public/pyodide
 apps/web/public/_lessons
 apps/web/public/_figures
-# Machine-managed draft caches written by `learn enrich`, `learn slides` and `learn coursework`.
+# Machine-managed draft caches written by `arcadia enrich`, `arcadia slides` and `arcadia coursework`.
 content/sources/*/enrich-cache.json
 content/sources/*/slides-cache.json
 content/sources/*/quiz-cache.json

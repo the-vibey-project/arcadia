@@ -1,7 +1,7 @@
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { LatexFigure } from '@learn/domain';
+import type { LatexFigure } from '@arcadia/domain';
 import { TikzFigureRenderer } from '../src/content/tikz-figure-renderer';
 import type { CommandRunnerInterface } from '../src/system/interfaces/command-runner.interface';
 import { tempDir } from './helpers';

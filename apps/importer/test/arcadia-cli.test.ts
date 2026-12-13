@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { LearnCli } from '../src/learn-cli';
+import { LearnCli } from '../src/arcadia-cli';
 
 const words = (count: number) => Array.from({ length: count }, (_, i) => `w${String(i)}`).join(' ');
 const silentWav = (seconds: number) => {
@@ -37,7 +37,7 @@ const setup = async () => {
   await mkdir(join(repo, 'content/sources/b'), { recursive: true });
   await writeFile(
     join(repo, 'content/sources/catalog.yaml'),
-    `contract: learn.source-catalog/v1
+    `contract: arcadia.source-catalog/v1
 books:
   b:
     manuscript: { root: drive, path: book }
@@ -56,7 +56,7 @@ books:
   const lines: string[] = [];
   const cli = new LearnCli(
     repo,
-    { LEARN_ROOT_DRIVE: drive },
+    { ARCADIA_ROOT_DRIVE: drive },
     {
       log: (l) => lines.push(l),
       error: (l) => lines.push(`ERR ${l}`),
@@ -124,6 +124,6 @@ describe('learn', () => {
     expect(lines.at(-1)).toMatch(/missing\/book\.yaml/);
     expect(await cli.main(['import'])).toBe(2);
     expect(await cli.main(['import', 'b', '--all'])).toBe(2);
-    expect(lines.at(-1)).toMatch(/^ERR usage: learn check/);
+    expect(lines.at(-1)).toMatch(/^ERR usage: arcadia check/);
   });
 });

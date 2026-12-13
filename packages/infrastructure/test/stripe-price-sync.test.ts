@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PLAN_OFFERS, type PlanOffer } from '@learn/domain';
+import { PLAN_OFFERS, type PlanOffer } from '@arcadia/domain';
 import {
   StripePriceSync,
   type PriceCreate,

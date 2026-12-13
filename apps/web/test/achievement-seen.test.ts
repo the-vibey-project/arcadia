@@ -25,7 +25,7 @@ describe('newlyEarned', () => {
   });
 
   it('keys the seen list by account', () => {
-    expect(seenKey('u1')).toBe('learn:achievements:u1');
+    expect(seenKey('u1')).toBe('arcadia:achievements:u1');
   });
 });
 

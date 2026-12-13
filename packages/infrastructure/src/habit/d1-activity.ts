@@ -1,8 +1,8 @@
 // XP per learner per local day in D1's `activity_day` (migrations/0008): one row a day, so a
 // year of daily use is 365 rows. A day counts toward the streak once anything that counts
 // lands on it; a check alone adds XP but leaves the flag as it was.
-import type { ActivityStoreInterface } from '@learn/application';
-import { isoDate, type IsoDate } from '@learn/domain';
+import type { ActivityStoreInterface } from '@arcadia/application';
+import { isoDate, type IsoDate } from '@arcadia/domain';
 import type { D1Like } from '../account/d1-progress-store';
 
 const ADD = `INSERT INTO activity_day (userId, day, xp, streak, reviews) VALUES (?, ?, ?, ?, ?)

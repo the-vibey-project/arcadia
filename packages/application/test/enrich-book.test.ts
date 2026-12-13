@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PracticePolicy, type LessonPractice } from '@learn/domain';
+import { PracticePolicy, type LessonPractice } from '@arcadia/domain';
 import {
   EnrichBook,
   type DraftOutcome,

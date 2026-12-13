@@ -5,7 +5,7 @@ import {
   PaidAccessList,
   type AccountIdentity,
   type Entitlement,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import { ComplimentaryBillingStore, StartCheckout } from '../src';
 import type {
   AccountIdentityReaderInterface,

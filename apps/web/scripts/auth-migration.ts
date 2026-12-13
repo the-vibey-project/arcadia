@@ -1,5 +1,5 @@
 // Generates the D1 migration for Better Auth's tables from Better Auth's own schema planner,
-// using Node's built-in SQLite (D1 is SQLite). Run: npm run db:auth-migration -w @learn/web
+// using Node's built-in SQLite (D1 is SQLite). Run: npm run db:auth-migration -w @arcadia/web
 // Re-run whenever lib/auth-options.ts changes; it writes the next numbered migration.
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';

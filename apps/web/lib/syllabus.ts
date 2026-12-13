@@ -8,7 +8,7 @@ import {
   GRADE_WEIGHTS,
   PASS_PERCENT,
   RETAKE_HOURS,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import { assignmentHref } from './assignment-view';
 import type { SiteBook } from './catalog-types';
 

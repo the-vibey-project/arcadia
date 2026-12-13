@@ -6,7 +6,7 @@
 // dispute through its charge, a Checkout payment through its line items), never through
 // metadata, and the site maps that Customer to a learner in its own table.
 import type Stripe from 'stripe';
-import type { BillingEvent } from '@learn/application';
+import type { BillingEvent } from '@arcadia/application';
 import { planOfPrice, type PricedLike } from './stripe-plans';
 
 /** The slice of the Stripe client this adapter calls, so tests can pass a double. */

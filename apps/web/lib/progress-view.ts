@@ -1,6 +1,6 @@
 // What the /account progress panel shows, worked out from what its APIs return: how far into
 // the current level the learner is, a course's finished lessons, and a course grade's label.
-import { LevelCurve, type GradeGap, type Letter } from '@learn/domain';
+import { LevelCurve, type GradeGap, type Letter } from '@arcadia/domain';
 
 export interface LevelProgress {
   readonly level: number;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isoDate, type Entitlement } from '@learn/domain';
+import { isoDate, type Entitlement } from '@arcadia/domain';
 import { PodcastAccess } from '../src';
 
 const LIFETIME: Entitlement = { plan: 'founding_lifetime', activeThrough: null };

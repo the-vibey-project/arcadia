@@ -9,13 +9,13 @@ How a change travels from a branch to production, and what to do when a deploy g
    production build and the Worker size. The PR template asks which docs the change touched.
 2. **Merged into `develop`: the preview deploy** (`deploy-preview.yml`, after CI passes on
    `develop`):
-   1. apply D1 migrations to `learn-preview`;
+   1. apply D1 migrations to `arcadia-preview`;
    2. check the R2 budget (every bucket under 8 GB together);
-   3. build the content and upload changed premium files to `learn-premium-preview`;
+   3. build the content and upload changed premium files to `arcadia-premium-preview`;
    4. build and deploy the Worker with `--env preview`;
    5. run `scripts/smoke-test.sh` against https://preview.arcadia.example.com.
 3. **Check the preview by hand** when the change is something a person sees: the page, the
-   email (`npm run email:samples -w @learn/web -- --to <you>`), the paid path with an
+   email (`npm run email:samples -w @arcadia/web -- --to <you>`), the paid path with an
    allow-listed account. `docs/m5-exit-test.md` is the full learning-loop test.
 4. **The release PR, `develop` → `main`.** Open it when preview is good:
 
@@ -29,7 +29,7 @@ How a change travels from a branch to production, and what to do when a deploy g
    rewrite `main`.
 
 5. **Merged into `main`: the production deploy** (`deploy.yml`): the same steps against `learn`
-   and `learn-premium`, the smoke test against production, then IndexNow is told which URLs
+   and `arcadia-premium`, the smoke test against production, then IndexNow is told which URLs
    changed (only when the `INDEXNOW_KEY` variable is set).
 
 Content changes take the same path: `import.yml` rebuilds `content/generated/` on pushes to

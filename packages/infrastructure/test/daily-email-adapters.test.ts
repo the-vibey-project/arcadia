@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { instant, isoDate } from '@learn/domain';
+import { instant, isoDate } from '@arcadia/domain';
 import { D1DailyEmails } from '../src/edge';
 import { SqliteD1 } from './sqlite-d1';
 

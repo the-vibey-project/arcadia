@@ -1,5 +1,5 @@
 // The account page's question: which plan, open through when, and is there billing to manage.
-import { DescribeAccountPlan } from '@learn/application';
+import { DescribeAccountPlan } from '@arcadia/application';
 import { currentUser } from '../../../../lib/auth';
 import { accessStore, clock } from '../../../../lib/billing';
 

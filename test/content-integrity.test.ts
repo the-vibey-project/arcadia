@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EXCERPT_FRACTION, SegmentationPolicy } from '@learn/domain';
+import { EXCERPT_FRACTION, SegmentationPolicy } from '@arcadia/domain';
 
 const generated = fileURLToPath(new URL('../content/generated', import.meta.url));
 const books = readdirSync(generated).filter((b) => existsSync(join(generated, b, 'manifest.json')));

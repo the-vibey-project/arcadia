@@ -3,7 +3,7 @@
 // GradeCheck checks access before it reads a key, so a locked lesson's answers never leave
 // the bucket, and keeps only a signed-in learner's first attempt at each check: the one a
 // grade can count.
-import { AccessPolicy, type AccessPolicyInterface, type LessonPractice } from '@learn/domain';
+import { AccessPolicy, type AccessPolicyInterface, type LessonPractice } from '@arcadia/domain';
 import { isLessonId } from './billing';
 import type {
   BillingClockInterface,

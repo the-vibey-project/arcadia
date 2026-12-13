@@ -5,7 +5,7 @@
 // already on the old price keep it, and keep their plan: a subscriber's plan is read from the
 // price's product and interval (stripe-plans.ts), which a replacement leaves alone. Only new
 // checkouts see the new price.
-import type { PlanOffer } from '@learn/domain';
+import type { PlanOffer } from '@arcadia/domain';
 import type {
   PriceSyncOutcome,
   StripePriceLike,

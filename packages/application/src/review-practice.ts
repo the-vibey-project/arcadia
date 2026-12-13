@@ -1,10 +1,10 @@
-// learn review: the author approves, edits or drops each drafted entry. Approval and edits are
+// arcadia review: the author approves, edits or drops each drafted entry. Approval and edits are
 // checked by the same PracticePolicy the build uses, so nothing approved here can fail the
 // build later. Approving what is on screen saves any unsaved edit with it, so what the author
 // sees is what gets approved; an untouched draft only has its flag flipped, which keeps any
 // comments inside the entry. Dropping a draft also forgets its cached copy, so the next
-// learn enrich drafts the lesson afresh instead of restoring what was rejected.
-import type { LessonPractice, PracticePolicyInterface } from '@learn/domain';
+// arcadia enrich drafts the lesson afresh instead of restoring what was rejected.
+import type { LessonPractice, PracticePolicyInterface } from '@arcadia/domain';
 import type {
   EnrichCacheInterface,
   LessonSourceInterface,

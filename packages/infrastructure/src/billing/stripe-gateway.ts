@@ -11,8 +11,8 @@ import type {
   CheckoutRequest,
   GatewaySubscription,
   PaymentGatewayInterface,
-} from '@learn/application';
-import { isoDate, type IsoDate, type SubscriptionPlan } from '@learn/domain';
+} from '@arcadia/application';
+import { isoDate, type IsoDate, type SubscriptionPlan } from '@arcadia/domain';
 import { planOfPrice } from './stripe-plans';
 
 /** Tags this site's sessions in the Dashboard, so checkout flows can be compared. */

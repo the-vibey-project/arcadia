@@ -67,7 +67,7 @@ export default tseslint.config(
   },
   {
     // Importer adapters: every path comes from the committed catalog or the repo layout and
-    // goes through confineToRoot (@learn/platform) before it is read or written.
+    // goes through confineToRoot (@arcadia/platform) before it is read or written.
     files: ['packages/infrastructure/src/**/*.ts', 'apps/importer/src/**/*.ts'],
     languageOptions: { globals: { process: 'readonly', console: 'readonly' } },
     rules: { 'security/detect-non-literal-fs-filename': 'off' },

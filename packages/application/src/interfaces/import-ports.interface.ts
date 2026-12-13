@@ -10,7 +10,7 @@ import type {
   OutlineRules,
   RightsDecision,
   SourceDocument,
-} from '@learn/domain';
+} from '@arcadia/domain';
 
 /** "Today" for rights dates; the composition root wires the real calendar. */
 export interface ClockInterface {
@@ -43,7 +43,7 @@ export interface BookAccess {
 }
 
 export interface BookManifest {
-  readonly contract: 'learn.content-manifest/v1';
+  readonly contract: 'arcadia.content-manifest/v1';
   readonly bookSlug: string;
   readonly title: string;
   readonly generatedOn: IsoDate;

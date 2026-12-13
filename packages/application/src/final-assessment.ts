@@ -10,7 +10,7 @@ import {
   type AssessmentPolicyInterface,
   type Instant,
   type SeededOrderInterface,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import { answersFor } from './challenge';
 import type { EarnXp } from './habit';
 import type {

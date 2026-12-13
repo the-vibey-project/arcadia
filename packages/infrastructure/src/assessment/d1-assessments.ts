@@ -2,8 +2,8 @@
 // A challenge is stored once a week (INSERT … DO NOTHING); a final or quiz attempt is recorded
 // only when the last one is at least a day old, checked and written in the same statement, so two tabs
 // submitting at once cannot both count.
-import type { AssessmentStoreInterface } from '@learn/application';
-import { instant, type Instant } from '@learn/domain';
+import type { AssessmentStoreInterface } from '@arcadia/application';
+import { instant, type Instant } from '@arcadia/domain';
 import type { D1Like } from '../account/d1-progress-store';
 
 const boss = (week: string) => `boss:${week}`;

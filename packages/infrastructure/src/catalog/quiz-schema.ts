@@ -1,13 +1,13 @@
 // A quiz assignment's shape, as course.yaml holds it (CourseLoader) and, with its id and book,
 // as the private bucket does (R2AssignmentKeys). No Node imports, so the Worker can load it.
 import { z } from 'zod';
-import { MAX_QUESTIONS, MIN_QUESTIONS } from '@learn/domain';
+import { MAX_QUESTIONS, MIN_QUESTIONS } from '@arcadia/domain';
 
 const Text = z.string().min(1);
 
 /**
  * Shape, and that each answer points at one of its choices: a hand-edited index past the last
- * choice fails `learn check` and reads as "not open" in the bucket. Whether the quotes are in the
+ * choice fails `arcadia check` and reads as "not open" in the bucket. Whether the quotes are in the
  * unit is QuizPolicy's to judge. The check sits on each question, so the quiz object stays
  * extendable (R2AssignmentKeys adds the id and book).
  */

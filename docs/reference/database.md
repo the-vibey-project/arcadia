@@ -3,12 +3,12 @@
 Every table, the migration that made it, and what the site keeps in it.
 `test/docs-reference.test.ts` fails when a migration or a table is missing here.
 
-- **Databases:** `learn` (production), `learn-preview` (preview), a local SQLite copy for
-  `npm run dev` (`npm run db:migrate:local -w @learn/web`).
+- **Databases:** `learn` (production), `arcadia-preview` (preview), a local SQLite copy for
+  `npm run dev` (`npm run db:migrate:local -w @arcadia/web`).
 - **Migrations** live in `migrations/` and only ever add. The deploy workflows apply them before
   the Worker deploys, so new code never meets an old schema. Writes to the preview and production
   databases are the operator's.
-- **Better Auth's tables** come from `npm run db:auth-migration -w @learn/web` after
+- **Better Auth's tables** come from `npm run db:auth-migration -w @arcadia/web` after
   `lib/auth-options.ts` changes; commit the new migration.
 - **Free-plan limits:** reads and writes past the daily limits fail, so routes read lean and
   batch writes. The usage alarms email at 70% of each meter.

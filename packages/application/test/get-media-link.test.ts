@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isoDate } from '@learn/domain';
+import { isoDate } from '@arcadia/domain';
 import { GetMediaLink, MEDIA_LINK_SECONDS, audioKey } from '../src/get-media-link';
 import type { MediaEntry } from '../src/interfaces/media-ports.interface';
 

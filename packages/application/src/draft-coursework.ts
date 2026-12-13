@@ -1,4 +1,4 @@
-// Drafts a book's coursework (learn coursework) in two stages, each a DraftBook run: first a
+// Drafts a book's coursework (arcadia coursework) in two stages, each a DraftBook run: first a
 // course outline (units of lessons, one assignment brief each, OutlinePolicy), then one quiz
 // per outlined unit that course.yaml does not settle yet (QuizPolicy, against the text of that
 // unit's lessons and the prompts of their practice checks). A reviewed quiz is settled, and so
@@ -14,7 +14,7 @@ import {
   type OutlinePolicyInterface,
   type QuizDraft,
   type QuizPolicyInterface,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import { DraftBook } from './draft-book';
 import type { AssignmentKey } from './interfaces/assignment-ports.interface';
 import type {
@@ -48,7 +48,7 @@ async function outlineOf(
 ): Promise<CourseworkOutline> {
   const outline = await outlines.load(bookSlug);
   if (!outline) {
-    throw new Error(`${bookSlug}: no outline yet; run learn coursework ${bookSlug} first`);
+    throw new Error(`${bookSlug}: no outline yet; run arcadia coursework ${bookSlug} first`);
   }
   return outline;
 }
@@ -250,7 +250,7 @@ export class QuizDraftKind implements DraftKindInterface<QuizDraft> {
   }
 }
 
-/** One quiz per outlined unit that course.yaml does not settle yet (learn coursework). */
+/** One quiz per outlined unit that course.yaml does not settle yet (arcadia coursework). */
 export class DraftQuizzes extends DraftBook<QuizDraft> {
   constructor(
     lessons: LessonSourceInterface,

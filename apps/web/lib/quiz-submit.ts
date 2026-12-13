@@ -3,7 +3,7 @@
 // with a result, or a refusal status from their Pro gate (lib/assessment-routes.ts). Only a set
 // the server refused (`invalid`: expired, tampered or another learner's) needs a reload; a lost
 // connection, a lost session or a server error leave the answers on the page to send again.
-import type { FinalResult, QuizResult } from '@learn/application';
+import type { FinalResult, QuizResult } from '@arcadia/application';
 
 type Scored = Extract<FinalResult | QuizResult, { status: 'scored' }>;
 
@@ -66,7 +66,7 @@ export interface DraftStore {
   removeItem(key: string): void;
 }
 
-const draftKey = (endpoint: string): string => `learn:quiz-draft:${endpoint}`;
+const draftKey = (endpoint: string): string => `arcadia:quiz-draft:${endpoint}`;
 
 /**
  * Keeps the answers chosen so far on this device, so a sign-in by Google or an email link, which

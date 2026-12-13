@@ -5,7 +5,7 @@ import {
   type Entitlement,
   type Instant,
   type LessonPractice,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import { GradeCheck, practiceKeyOf, practiceKeyPath } from '../src/practice';
 import type {
   CheckAttemptsInterface,

@@ -4,7 +4,7 @@
 // every tag is prerendered. Canonicals name production in every build: preview is kept out of
 // search by its noindex header, not by its URLs.
 import type { Metadata } from 'next';
-import { PLAN_OFFERS, SearchText } from '@learn/domain';
+import { PLAN_OFFERS, SearchText } from '@arcadia/domain';
 import type { SiteBook, SiteChapter, SiteLesson, SiteSession } from './catalog-types';
 import { SELLER } from './legal';
 import { PRODUCTION_HOST, SITE_NAME } from './site';

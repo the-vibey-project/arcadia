@@ -1,6 +1,6 @@
 // When each kind of notice to the site owner last went out (migrations/0011, `notice_log`).
-import type { NoticeLogInterface } from '@learn/application';
-import { instant, type Instant } from '@learn/domain';
+import type { NoticeLogInterface } from '@arcadia/application';
+import { instant, type Instant } from '@arcadia/domain';
 import type { D1Like } from '../account/d1-progress-store';
 
 export class D1NoticeLog implements NoticeLogInterface {

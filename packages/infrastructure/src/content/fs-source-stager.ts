@@ -1,8 +1,8 @@
 // Copies allow-listed manuscript files into content/sources/<book>/manuscript/. The folder
 // is replaced whole, so a file removed or excluded upstream disappears from the repo too.
 import { copyFile, mkdir, readdir, rm } from 'node:fs/promises';
-import type { SourceStagerInterface, StagedFile } from '@learn/application';
-import { confineToRoot } from '@learn/platform';
+import type { SourceStagerInterface, StagedFile } from '@arcadia/application';
+import { confineToRoot } from '@arcadia/platform';
 import { GlobMatcher } from './glob-matcher';
 import { naturalOrder } from './markdown-reader';
 import type { GlobMatcherInterface } from './interfaces/markdown-sections.interface';

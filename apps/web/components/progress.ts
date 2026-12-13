@@ -8,8 +8,8 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import { habitChanged } from './habit-events';
 
-const KEY = 'learn.progress.v1';
-const CHANGED = 'learn:progress';
+const KEY = 'arcadia.progress.v1';
+const CHANGED = 'arcadia:progress';
 const ENDPOINT = '/api/progress';
 
 interface Stored {

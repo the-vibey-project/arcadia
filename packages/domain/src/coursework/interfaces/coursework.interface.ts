@@ -1,4 +1,4 @@
-/** The assignment an outlined unit asks for; `learn coursework` drafts it as a quiz. */
+/** The assignment an outlined unit asks for; `arcadia coursework` drafts it as a quiz. */
 export interface OutlineAssignment {
   readonly id: string;
   readonly title: string;

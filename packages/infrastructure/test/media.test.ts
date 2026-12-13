@@ -70,7 +70,7 @@ describe('FsAudioIndex', () => {
     await index.write('b', [{ file: '01-00-a.mp3', durationSeconds: 12.5 }]);
     expect(await index.read('b')).toEqual([{ file: '01-00-a.mp3', durationSeconds: 12.5 }]);
     expect(await readFile(join(root, 'b/audio-index.json'), 'utf8')).toContain(
-      '"contract": "learn.audio-index/v1"',
+      '"contract": "arcadia.audio-index/v1"',
     );
   });
 

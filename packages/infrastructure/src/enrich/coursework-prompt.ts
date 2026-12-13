@@ -1,4 +1,4 @@
-// The instructions Claude drafts a course's coursework from (learn coursework): first an
+// The instructions Claude drafts a course's coursework from (arcadia coursework): first an
 // outline of weekly units with one assignment brief each, then each unit's quiz in full. Each
 // prompt states the exact rules its policy checks afterwards (OutlinePolicy, QuizPolicy), taking
 // the numbers from the policies themselves, so a draft the model believes is right is one the
@@ -14,7 +14,7 @@ import {
   MIN_QUIZ_HOURS,
   MIN_QUOTE_WORDS,
   MIN_UNITS,
-} from '@learn/domain';
+} from '@arcadia/domain';
 import { PLAUSIBLE_WRONG_CHOICES, QUOTE_EXACTLY } from './prompt';
 
 const n = String;

@@ -3,8 +3,8 @@
 // writes nothing. So an account writes at most one row per lesson, ever, and no stream of
 // requests can spend D1's free daily writes (SyncProgress also drops unknown lessons). A
 // guest's whole record lands in one batch: one round trip, all or nothing.
-import type { ProgressStoreInterface } from '@learn/application';
-import type { Completion, Instant } from '@learn/domain';
+import type { ProgressStoreInterface } from '@arcadia/application';
+import type { Completion, Instant } from '@arcadia/domain';
 
 /** The slice of Workers' D1 prepared statement this adapter needs, so tests can pass SQLite. */
 export interface D1StatementLike {
