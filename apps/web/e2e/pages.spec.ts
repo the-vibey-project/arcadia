@@ -15,9 +15,17 @@ async function expectAccessible(page: Page) {
   ).toEqual([]);
 }
 
+// Cloudflare Turnstile, which the contact form loads when its keys are set (`npm run setup` writes
+// Cloudflare's test keys): its widget keeps polling, so a page holding it never goes network-idle.
+// A stand-in that renders nothing keeps every run deterministic, offline or not.
+const TURNSTILE_STUB = 'window.turnstile = { render: () => "stub", reset: () => {} };';
+
 async function open(page: Page, path: string) {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  await page.route('https://challenges.cloudflare.com/**', (route) =>
+    route.fulfill({ contentType: 'text/javascript', body: TURNSTILE_STUB }),
+  );
   const response = await page.goto(path, { waitUntil: 'networkidle' });
   return { status: response?.status(), errors };
 }
