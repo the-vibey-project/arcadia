@@ -91,6 +91,7 @@ await writeFile(
 );
 // The site's colours: CSS variables for app/globals.css, and the favicon.
 await writeFile(join(repo, 'apps/web/.content/theme.css'), themeCss(checkedSite.theme));
+await mkdir(join(repo, 'apps/web/public'), { recursive: true });
 await writeFile(join(repo, 'apps/web/public/favicon.svg'), faviconSvg(checkedSite.theme));
 const generated = join(repo, 'content/generated');
 const out = join(repo, 'apps/web/.content/catalog.json');
