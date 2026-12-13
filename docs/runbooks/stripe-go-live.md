@@ -1,15 +1,18 @@
 # Stripe go-live
 
-Turning on real payments in production. Until this is done, production uses no live key and the
-billing routes say payments are not open. Do every step in the Stripe Dashboard's **live mode**
-unless it says sandbox. Why access works this way is in ADR 0004.
+Turning on real payments on your production site (here `courses.example.org`). Until this is
+done, production has no live key and the billing routes say payments are not open; everything
+else works. What is on sale, at what price and in which currency is `billing` in
+`arcadia.config.ts`. Do every step in the Stripe Dashboard's **live mode** unless it says
+sandbox. Why access works this way is in ADR 0004.
 
 ## Before you start
 
-- The terms, privacy and refund pages are final (a lawyer has read them).
+- The terms, privacy and refund pages are final (a lawyer has read them). They take the seller,
+  governing law, minimum age and refund window from `legal` in `arcadia.config.ts`.
 - The tax decision is made (see "Stripe Tax" below).
-- The paid path has been tested on preview with the sandbox: checkout, the webhook granting Pro,
-  the Customer Portal, cancelling, and a refund.
+- The paid path has been tested on preview with the sandbox: checkout, the webhook granting the
+  paid tier, the Customer Portal, cancelling, and a refund.
 
 ## 1. A restricted key for the Worker
 
@@ -34,7 +37,8 @@ npx wrangler secret put STRIPE_RESTRICTED_KEY      # the rk_live_ key
 
 `npm run stripe:setup` creates the products and the prices the site finds by lookup key
 (`<prefix>_monthly`, `<prefix>_annual`, `<prefix>_lifetime`, from `billing` in
-`arcadia.config.ts`), for the plans on sale, tax code and tax behaviour included. It needs Products and Prices write access, so use a separate key you delete afterwards:
+`arcadia.config.ts`), for the plans on sale, in `billing.currency`, tax code and tax behaviour
+included. It needs Products and Prices write access, so use a separate key you delete afterwards:
 
 ```bash
 npm run stripe:setup -w @arcadia/web -- --live   # with STRIPE_SETUP_KEY exported
@@ -48,11 +52,12 @@ the command. Delete the setup key in Stripe when done.
 
 Developers → Webhooks → Add endpoint:
 
-- URL: `https://arcadia.example.com/api/stripe/webhook`
+- URL: `https://courses.example.org/api/stripe/webhook`
 - Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
   `checkout.session.async_payment_failed`, `customer.subscription.created`,
   `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`,
-  `invoice.payment_failed`, `charge.refunded`, `charge.dispute.created`
+  `invoice.payment_failed`, `charge.refunded`, `charge.dispute.created`,
+  `radar.early_fraud_warning.created`
 
 Then put its signing secret:
 
@@ -63,13 +68,13 @@ npx wrangler secret put STRIPE_WEBHOOK_SECRET      # whsec_…
 ## 4. The Customer Portal
 
 Settings → Billing → Customer portal: allow cancelling and switching plans, and set the
-plan-switching list to the Pro monthly and annual prices `stripe:setup` made. The list holds price
+plan-switching list to the monthly and annual prices `stripe:setup` made. The list holds price
 ids, so whenever `stripe:setup` replaces a price, update this list too.
 
 ## 5. Stripe Tax
 
-Prices are before tax and both products carry `txcd_20060358` (written online courses). To
-collect tax:
+Prices are before tax and both products carry `billing.taxCode` (by default `txcd_20060358`,
+written online courses). To collect tax:
 
 1. Settings → Tax: set the head office address.
 2. Add a registration for every place you must collect (your tax advisor decides which). Wait
@@ -77,17 +82,18 @@ collect tax:
 3. Set `"STRIPE_TAX": "on"` in the production `vars` of `apps/web/wrangler.jsonc` and release.
 
 Never turn it on before step 2: with no registration, Stripe collects nothing while the site
-says tax is added.
+says tax is added. `wrangler.jsonc` ships with `"STRIPE_TAX": ""` in both environments, which
+keeps Stripe Tax off; any value other than `on` does.
 
 ## 6. Check it
 
 1. Release (see [releasing](releasing.md)); the smoke test must pass.
-2. Buy the monthly plan with your own card. Within seconds, `/account` shows Pro: that came
-   from the webhook, not the success page.
+2. Buy the monthly plan with your own card. Within seconds, `/account` shows the paid tier:
+   that came from the webhook, not the success page.
 3. Developers → Webhooks → the endpoint: every event shows 200.
 4. Open the Customer Portal from `/account`, cancel, and check access lasts until the period ends.
 5. Refund the payment in Stripe. A refund alone does not end a subscription: cancel it in Stripe
-   too (cancel immediately), then check `/account` no longer shows Pro. A full refund of a
+   too (cancel immediately), then check `/account` no longer shows the paid tier. A full refund of a
    lifetime plan ends that plan by itself.
 
 ## Optional: the lifetime plan

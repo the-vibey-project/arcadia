@@ -4,8 +4,8 @@
 
 ## Context
 
-The habit loop has a daily streak with freezes, and about a dozen achievements. The plan's
-first data model gave them their own D1 tables (`xp_event`, `streak`, `achievement`). Stored
+The habit loop has a daily streak with freezes, and about a dozen achievements. The first
+data model gave them their own D1 tables (`xp_event`, `streak`, `achievement`). Stored
 counters can drift out of step with what a learner actually did, and every change to them costs
 a D1 write against the free plan's 100,000 a day.
 
@@ -18,8 +18,8 @@ a D1 write against the free plan's 100,000 a day.
   - every learner starts with one freeze, earns one per 7 streak days, and holds at most 2;
   - a missed day spends a freeze automatically; only a missed day with none left resets it;
   - today never breaks a streak: it is still open.
-- **Freezes are derived, not stored.** No table holds a streak or a freeze count (M5 Plan 4,
-  ruling 1: "Nothing can drift out of step, and no write is spent on freezes").
+- **Freezes are derived, not stored.** No table holds a streak or a freeze count, so nothing can
+  drift out of step and no write is spent on freezes.
 - **Twelve achievements** (`ACHIEVEMENTS`, `AchievementRules` in
   `packages/domain/src/habit/achievement-rules.ts`) are decided on every read from
   `lesson_progress`, `activity_day` (the best streak, freezes applied, and the reviews),
@@ -42,5 +42,4 @@ a D1 write against the free plan's 100,000 a day.
 
 ## Alternatives considered
 
-- **Stored `streak` and `achievement` tables**, as the plan's first data model listed. Not
-  built.
+- **Stored `streak` and `achievement` tables**, as the first data model listed. Not built.

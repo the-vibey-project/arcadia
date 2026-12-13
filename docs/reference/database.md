@@ -4,10 +4,12 @@ Every table, the migration that made it, and what the site keeps in it.
 `test/docs-reference.test.ts` fails when a migration or a table is missing here.
 
 - **Databases:** `arcadia` (production), `arcadia-preview` (preview), a local SQLite copy for
-  `npm run dev` (`npm run db:migrate:local -w @arcadia/web`).
+  `npm run dev` (`npm run db:migrate:local -w @arcadia/web`). The names and ids are in
+  `apps/web/wrangler.jsonc`: create each database with `npx wrangler d1 create <name>` and paste
+  its id there.
 - **Migrations** live in `migrations/`. `0001_baseline.sql` makes the whole schema in one go; every
-  migration after it only ever adds. The deploy workflows apply them before
-  the Worker deploys, so new code never meets an old schema. Writes to the preview and production
+  migration after it only ever adds. The deploy workflows apply them before the Worker deploys,
+  so new code never meets an old schema. Writes to the preview and production
   databases are the operator's.
 - **Better Auth's tables** come from `npm run db:auth-migration -w @arcadia/web` after
   `lib/auth-options.ts` changes; commit the new migration.
@@ -49,12 +51,12 @@ Every table, the migration that made it, and what the site keeps in it.
 
 ## Payments
 
-| Table               | Keeps                                                                                                       |
-| ------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `billing_customer`  | Each learner's Stripe customer id.                                                                          |
-| `entitlement`       | The learner's plan and how long it lasts. Only the Stripe webhook writes it, after re-reading the customer. |
-| `lifetime_purchase` | Lifetime plan payments, and refunds, which count the seats sold.                                            |
-| `stripe_event`      | Webhook event ids already handled, so a repeated event changes nothing.                                     |
+| Table               | Keeps                                                                                                                                                             |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `billing_customer`  | Each learner's Stripe customer id.                                                                                                                                |
+| `entitlement`       | The learner's plan (`free`, `pro_monthly`, `pro_annual`, `lifetime`) and the last day paid for. Only the Stripe webhook writes it, after re-reading the customer. |
+| `lifetime_purchase` | Lifetime plan payments and their refunds. Unrefunded rows count the seats sold against `billing.lifetime.seats`.                                                  |
+| `stripe_event`      | Webhook event ids already handled, so a repeated event changes nothing.                                                                                           |
 
 ## Rations and notices
 

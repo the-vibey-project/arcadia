@@ -4,8 +4,8 @@
 
 ## Context
 
-Hosting must cost $0 a month on Cloudflare's free plan. The plan's research found these limits,
-and ADR 0001 measured the site against them:
+An Arcadia site must be able to run for $0 a month on Cloudflare's free plan. These are the
+limits it lives inside; ADR 0001 measured the site against them:
 
 | Limit           | Free plan                                                        |
 | --------------- | ---------------------------------------------------------------- |
@@ -14,7 +14,7 @@ and ADR 0001 measured the site against them:
 | Worker requests | 100,000 a day                                                    |
 | D1              | 5M rows read and 100k rows written a day; queries fail past them |
 | KV              | 1,000 writes a day                                               |
-| R2              | 10 GB stored                                                     |
+| R2              | 10 GB stored (and a payment card on file before R2 turns on)     |
 
 Past a D1 limit the site does not get a bill; its queries fail.
 
@@ -34,15 +34,21 @@ Past a D1 limit the site does not get a bill; its queries fail.
 - **Lean D1.** Keep reads lean and batch writes; bound what any one account can write (one
   progress row per lesson, 200 card ratings a day).
 - **No KV.** The scaffold turned vinext's KV data cache off.
-- **Nothing premium in `ASSETS`** (ADR 0005), and R2 kept under 8 GB.
+- **R2 is optional.** By default the private files are bundled into the Worker
+  (`storage.privateFiles: 'worker'`, ADR 0005), so a site needs no R2 and no card on file. With
+  `r2`, nothing premium goes in `ASSETS` and R2 is kept under 8 GB.
+- **Every external service is optional.** Without its key a feature switches itself off and
+  says so: no Stripe key, payments are not open; no Brevo key, no email sign-in links; no
+  Turnstile keys, no contact form; no analytics token, no usage alarms.
 
 ## Consequences
 
 - Warm requests mostly stay under 10 ms; a fresh isolate's first request often does not. ADR
   0001's "CPU per route" table has the measurements; re-measure after changes to startup,
   imports in the Worker entry or routing.
-- Upgrading to Workers Paid ($5 a month) is the plan's answer when requests near 70k a day, D1
-  reads near 3.5M a day, or Containers or Queues are needed. The usage alarms (ADR 0011) warn
-  at 70%.
-- The rules are written for agents in `AGENTS.md` ("Free-tier rules"), and gates 7 and 8 of
+- In `worker` mode the private files count toward the size gate. A catalog that outgrows it
+  moves to `r2`.
+- Workers Paid ($5 a month) is the answer when requests near 70k a day, D1 reads near 3.5M a
+  day, or Containers or Queues are needed. The usage alarms (ADR 0011) warn at 70%.
+- The rules are written for agents in `AGENTS.md` ("Free-tier rules"), and the last two steps of
   `npm run gates` check size and prerendering.

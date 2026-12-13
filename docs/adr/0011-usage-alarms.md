@@ -5,8 +5,8 @@
 ## Context
 
 The site runs on Cloudflare's free plan for $0 (ADR 0007). Past a daily free limit, D1 queries
-fail rather than bill, so the site would break quietly. The owner wants an email before that
-happens, and a weekly confirmation that the bill is still $0, which is M6's exit criterion. The
+fail rather than bill, so the site would break quietly. The operator wants an email before
+that happens, and a weekly confirmation that the bill is still $0. The
 limits belong to the whole Cloudflare account, shared by preview and production.
 
 ## Decision
@@ -40,15 +40,16 @@ limits belong to the whole Cloudflare account, shared by preview and production.
 ## Consequences
 
 - A spike is caught within the hour it crosses 70%, the same day.
-- About 8 emails a month at most, well inside Brevo's share.
+- About 8 emails a month at most, inside what the email budget split leaves spare
+  (ADR 0003).
 - A failed read or send is logged and tried again the next hour.
 - The Workers AI meter stays even though nothing spends neurons since essay grading went
   (ADR 0009).
-- The plan's upgrade trigger for Workers Paid sits at about 70% of the request and D1 read
+- The point to move to Workers Paid (ADR 0007) sits at about 70% of the request and D1 read
   limits, the same line the alarms warn at.
 
 ## Alternatives considered
 
-- **A weekly GitHub Action**, as the plan first described: it would only report, missing
+- **A weekly GitHub Action**, as first designed: it would only report, missing
   spikes, and would need a second copy of the Brevo key. The Worker cron checks every hour and
   reuses Brevo and `notice_log`.

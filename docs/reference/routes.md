@@ -12,8 +12,10 @@ Rules that hold for all of them:
 - **Nothing private is cached.** Answers about a learner say `private, no-store`.
 - **Every response** leaves with the headers in `lib/security-headers.ts`, and off production
   with `x-robots-tag: noindex`.
-- "Pro" means an entitlement read from D1 (`lib/billing.ts`); on preview, only the accounts in
-  `PAID_ACCESS_ALLOWLIST` have one.
+- "Pro" means the paid tier, whatever `billing.tierName` calls it: an entitlement read from D1
+  (`lib/billing.ts`). On preview, only the accounts in `PAID_ACCESS_ALLOWLIST` have one.
+- "Private files" are the answer keys, banks, quizzes and paid lesson bodies: bundled into the
+  Worker by default, or in the R2 bucket with `storage.privateFiles: 'r2'` (ADR 0005).
 
 ## Pages
 
@@ -33,15 +35,15 @@ answered by the Worker with the prerendered 404 (`lib/missing-page.ts`), without
 
 ## Learning
 
-| Route                                    | Methods   | Who                                 | Cache               | What it does                                                                                       |
-| ---------------------------------------- | --------- | ----------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------- |
-| `/api/lessons/<book>/<chapter>/<lesson>` | GET       | Pro                                 | `private, no-store` | A premium lesson's body, from the private bucket. The page itself is prerendered locked.           |
-| `/api/media/<book>/<chapter>/<lesson>`   | GET       | anyone for a free chapter, else Pro | not cached          | A lesson's narration: a redirect to a ten-minute R2 link (the object itself in local development). |
-| `/api/progress`                          | GET, POST | signed in                           | `private, no-store` | Finished lessons. A guest's local record merges into the account that signs in.                    |
-| `/api/practice/check`                    | POST      | anyone; Pro for a premium lesson    | `private, no-store` | Grades one practice check against the private answer key. A first-attempt correct answer earns XP. |
-| `/api/review`                            | GET, POST | signed in                           | `private, no-store` | The daily review: up to 20 due cards and 5 new ones, scheduled by FSRS; POST rates a card.         |
-| `/api/habit`                             | GET       | signed in                           | `private, no-store` | XP, level, streak and freezes, worked out from `activity_day` on every read.                       |
-| `/api/achievements`                      | GET       | signed in                           | not cached          | The twelve achievements, derived on every read.                                                    |
+| Route                                    | Methods   | Who                                 | Cache               | What it does                                                                                                                             |
+| ---------------------------------------- | --------- | ----------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/lessons/<book>/<chapter>/<lesson>` | GET       | Pro                                 | `private, no-store` | A premium lesson's body, from the private files. The page itself is prerendered locked.                                                  |
+| `/api/media/<book>/<chapter>/<lesson>`   | GET       | anyone for a free chapter, else Pro | not cached          | A lesson's narration: a redirect to a ten-minute R2 link (the object itself without the R2 signing keys). `r2` mode only; otherwise 404. |
+| `/api/progress`                          | GET, POST | signed in                           | `private, no-store` | Finished lessons. A guest's local record merges into the account that signs in.                                                          |
+| `/api/practice/check`                    | POST      | anyone; Pro for a premium lesson    | `private, no-store` | Grades one practice check against the private answer key. A first-attempt correct answer earns XP.                                       |
+| `/api/review`                            | GET, POST | signed in                           | `private, no-store` | The daily review: up to 20 due cards and 5 new ones, scheduled by FSRS; POST rates a card.                                               |
+| `/api/habit`                             | GET       | signed in                           | `private, no-store` | XP, level, streak and freezes, worked out from `activity_day` on every read.                                                             |
+| `/api/achievements`                      | GET       | signed in                           | not cached          | The twelve achievements, derived on every read.                                                                                          |
 
 ## Assessment and certificates
 
@@ -58,7 +60,7 @@ answered by the Worker with the prerendered 404 (`lib/missing-page.ts`), without
 
 | Route                                            | Methods | Who               | Cache               | What it does                                                                                       |
 | ------------------------------------------------ | ------- | ----------------- | ------------------- | -------------------------------------------------------------------------------------------------- |
-| `/api/podcast`                                   | GET     | signed in, Pro    | `private, no-store` | The learner's private feed links, one per narrated course.                                         |
+| `/api/podcast`                                   | GET     | signed in, Pro    | `private, no-store` | The learner's private feed links, one per narrated course (narration needs `r2` mode).             |
 | `/api/podcast/reset`                             | POST    | signed in         | not cached          | "Reset my podcast links": bumps `learner.podcastVersion`, so every old link stops working.         |
 | `/api/podcast/<book>/<token>`                    | GET     | a valid link, Pro | `private, no-store` | A course's feed (`.xml`). Answers 304 to a matching `If-None-Match`, weak tags and lists included. |
 | `/api/podcast/<book>/<token>/<chapter>/<lesson>` | GET     | a valid link, Pro | not cached          | An episode (`.m4a`): a redirect to a ten-minute R2 link.                                           |
@@ -73,8 +75,8 @@ answered by the Worker with the prerendered 404 (`lib/missing-page.ts`), without
 
 ## Site
 
-| Route                    | Methods   | Who           | Cache               | What it does                                                                                                   |
-| ------------------------ | --------- | ------------- | ------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `/api/contact`           | GET, POST | anyone        | `private, no-store` | GET: whether the form is open, and the Turnstile site key. POST: one message, verified by Turnstile; 40 a day. |
-| `/api/email/unsubscribe` | GET, POST | a signed link | not cached          | Turns off the daily email. POST is the one-click unsubscribe mail apps send (RFC 8058).                        |
-| `/api/health`            | GET       | anyone        | not cached          | One D1 read; the smoke test calls it.                                                                          |
+| Route                    | Methods   | Who           | Cache               | What it does                                                                                                                                                     |
+| ------------------------ | --------- | ------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/contact`           | GET, POST | anyone        | `private, no-store` | GET: whether the form is open, and the Turnstile site key. POST: one message, verified by Turnstile; at most its share of `email.dailyBudget` a day (40 at 300). |
+| `/api/email/unsubscribe` | GET, POST | a signed link | not cached          | Turns off the daily email. POST is the one-click unsubscribe mail apps send (RFC 8058).                                                                          |
+| `/api/health`            | GET       | anyone        | not cached          | One D1 read; the smoke test calls it.                                                                                                                            |

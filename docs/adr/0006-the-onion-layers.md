@@ -4,10 +4,10 @@
 
 ## Context
 
-The plan asks for an onion architecture, applying the vibey architecture rules to TypeScript.
-The same rules (which policy is free, what Pro opens, when a streak breaks) run in two places:
-the Worker and the `learn` CLI. Tests must reach 100% coverage without Cloudflare, Stripe or a
-model behind them.
+The project uses an onion architecture, applying the vibey architecture rules to TypeScript.
+The same rules (which lessons are free, what the paid tier opens, when a streak breaks) run in
+two places: the Worker and the `arcadia` CLI. Tests must reach 100% coverage without Cloudflare,
+Stripe or a model behind them.
 
 ## Decision
 
@@ -47,13 +47,17 @@ An npm-workspaces monorepo in layers, with dependencies pointing inward:
 ## Consequences
 
 - A new rule goes in the domain with its tests first; the web and the CLI then share it.
+- The site's settings (`arcadia.config.ts`) follow the same layers: the domain describes and
+  resolves them (`resolveSiteConfig`, no I/O), infrastructure validates the file, and the
+  composition roots pass each value to the class that needs it as a constructor option
+  (ADR 0012).
 - Infrastructure has separate entries so the Worker bundles only what it needs:
   `@arcadia/infrastructure/edge` (Web-API-only adapters), `/stripe` (billing routes only) and
   `/enrich` (the CLI only; the Anthropic SDK never reaches the Worker).
 - `packages/platform` exists because vibey-bootstrap is Python-only, a capability gap stated in
   each file header. `ActionTokenSigner` stays wire-compatible with `vibey_bootstrap.tokens`; a
   golden vector produced by the Python implementation tests it.
-- The plan named one per-request `composition.ts` in the web app; the code instead keeps one
-  small composition module per feature in `apps/web/lib/`, so a route loads only its own wiring:
-  `billing.ts` keeps the Stripe SDK out of the lesson and media routes, and `habit.ts` keeps
-  `ts-fsrs` out of every route but the habit ones.
+- The first design named one per-request `composition.ts` in the web app; the code instead
+  keeps one small composition module per feature in `apps/web/lib/`, so a route loads only its
+  own wiring: `billing.ts` keeps the Stripe SDK out of the lesson and media routes, and
+  `habit.ts` keeps `ts-fsrs` out of every route but the habit ones.
