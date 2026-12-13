@@ -35,7 +35,7 @@ describe('the search files', () => {
         }
       }
     }
-    expect(files).not.toContain('/courses/learn-demo');
+    expect(files).not.toContain('/courses/demo');
   });
 
   it('puts no premium text in them', () => {

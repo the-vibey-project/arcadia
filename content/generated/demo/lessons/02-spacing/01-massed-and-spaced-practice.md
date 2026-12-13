@@ -1,5 +1,5 @@
 ---
-id: learn-demo/spacing/massed-and-spaced-practice
+id: demo/spacing/massed-and-spaced-practice
 title: "Massed and spaced practice"
 chapter: "Spacing"
 words: 290

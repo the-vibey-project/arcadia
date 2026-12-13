@@ -109,26 +109,26 @@ retry "the daily review page renders" page_ok /review
 retry "the daily review asks a guest to sign in (401)" status_is 401 GET /api/review
 retry "the habit summary asks a guest to sign in (401)" status_is 401 GET /api/habit
 retry "the demo assignment page loads (200)" \
-  status_is 200 GET /courses/learn-demo/assignments/explain-retrieval-practice
+  status_is 200 GET /courses/demo/assignments/explain-retrieval-practice
 retry "the weekly challenge page loads (200)" status_is 200 GET /challenge
 retry "the weekly challenge needs a sign-in (401)" status_is 401 GET /api/challenge
-retry "the demo final assessment page loads (200)" status_is 200 GET /courses/learn-demo/assessment
-retry "the final assessment needs a sign-in (401)" status_is 401 GET /api/assessment/learn-demo
+retry "the demo final assessment page loads (200)" status_is 200 GET /courses/demo/assessment
+retry "the final assessment needs a sign-in (401)" status_is 401 GET /api/assessment/demo
 retry "an unknown certificate is not found (404)" status_is 404 GET /api/verify/00000000000000000000000000000000
 retry "the verify page loads (200)" status_is 200 GET /verify/00000000000000000000000000000000
 retry "achievements need a sign-in (401)" status_is 401 GET /api/achievements
 retry "the demo quiz asks a guest to sign in (401)" \
-  status_is 401 GET /api/assignments/learn-demo/explain-retrieval-practice
+  status_is 401 GET /api/assignments/demo/explain-retrieval-practice
 retry "the daily email switch asks a guest to sign in (401)" status_is 401 GET /api/account/daily-email
 retry "the demo quiz refuses a cross-site post (403)" \
-  post_is 403 https://example.com /api/assignments/learn-demo/explain-retrieval-practice '{"token":"t","answers":[]}'
+  post_is 403 https://example.com /api/assignments/demo/explain-retrieval-practice '{"token":"t","answers":[]}'
 retry "review ratings refuse a cross-site post (403)" \
   post_is 403 https://example.com /api/review '{"ratings":[]}'
 # The Pro podcast feed: the link list needs a sign-in, a forged feed link finds nothing, and
 # "Reset my podcast links" refuses another site's post.
 retry "the podcast link list asks a guest to sign in (401)" status_is 401 GET /api/podcast
 retry "a forged podcast feed link is not found (404)" \
-  status_is 404 GET /api/podcast/learn-demo/not-a-token.xml
+  status_is 404 GET /api/podcast/demo/not-a-token.xml
 retry "resetting podcast links refuses a cross-site post (403)" \
   post_is 403 https://example.com /api/podcast/reset '{}'
 retry "the contact form refuses a cross-site post (403)" \

@@ -30,7 +30,7 @@ type Sending =
   { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind: 'error'; message: string };
 
 const inputClass =
-  'mt-2 w-full rounded-xl border border-line bg-bg px-3 py-2 text-ink placeholder:text-faint focus:border-bridge focus:outline-none';
+  'mt-2 w-full rounded-xl border border-line bg-bg px-3 py-2 text-ink placeholder:text-faint focus:border-accent-3 focus:outline-none';
 
 export function ContactForm(props: {
   readonly topics: Readonly<Record<string, string>>;
@@ -135,7 +135,7 @@ export function ContactForm(props: {
   }
   if (sending.kind === 'sent') {
     return (
-      <p role="status" className="mt-10 rounded-2xl border border-bridge bg-surface p-5 text-ink">
+      <p role="status" className="mt-10 rounded-2xl border border-accent-3 bg-surface p-5 text-ink">
         Thank you. Your message is on its way, and the reply will come to the email address you
         gave.
       </p>
@@ -193,11 +193,11 @@ export function ContactForm(props: {
         <button
           type="submit"
           disabled={sending.kind === 'sending'}
-          className="rounded-xl bg-gradient-to-r from-faith to-bridge px-5 py-2 font-semibold text-on-accent disabled:opacity-60"
+          className="rounded-xl bg-gradient-to-r from-accent-1 to-accent-3 px-5 py-2 font-semibold text-on-accent disabled:opacity-60"
         >
           {sending.kind === 'sending' ? 'Sending…' : 'Send message'}
         </button>
-        <p aria-live="polite" className="text-sm text-faith">
+        <p aria-live="polite" className="text-sm text-accent-1">
           {sending.kind === 'error' ? sending.message : null}
         </p>
       </div>

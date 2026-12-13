@@ -26,7 +26,7 @@ export default async function GroupPage({ params }: Params) {
   return (
     <div className="mx-auto max-w-3xl px-6 pb-20">
       <header className="rise pt-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-faith">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-1">
           Small-group mode
         </p>
         <h1 className="mt-3 font-display text-5xl leading-tight">
@@ -80,7 +80,7 @@ export default async function GroupPage({ params }: Params) {
                   <li key={c.href}>
                     <Link
                       href={c.href}
-                      className="inline-block rounded-full border border-line px-3 py-1 text-sm hover:border-bridge"
+                      className="inline-block rounded-full border border-line px-3 py-1 text-sm hover:border-accent-3"
                     >
                       {c.title}
                     </Link>

@@ -4,7 +4,7 @@
 
 contract: arcadia.practice/v2
 lessons:
-  learn-demo/retrieval-practice/why-rereading-feels-better-than-it-works:
+  demo/retrieval-practice/why-rereading-feels-better-than-it-works:
     reviewed: true
     summary:
       Rereading feels productive because familiar text is easy to recognise, but recognising is
@@ -68,7 +68,7 @@ lessons:
         answer: 2
         explain: Close the book before you check yourself, so the answer has to come from memory.
         quote: Close the book before you check yourself.
-  learn-demo/spacing/massed-and-spaced-practice:
+  demo/spacing/massed-and-spaced-practice:
     reviewed: true
     summary:
       Cramming works for a day; the same hours spread over a week leave far more behind. Spacing

@@ -30,7 +30,7 @@ Write the outline:
 - lessons: every lesson id of the book appears in exactly one unit, copied exactly from the message. Taken one unit after another, the lists give the lessons in the book's order. Leave none out and add none.
 - title: a short name for what the unit covers.
 - assignment: one per unit, with:
-  - id: "<book slug>/<slug>", where the slug is the assignment's title in lowercase words joined by hyphens, such as "learn-demo/apply-retrieval-practice". No two ids alike.
+  - id: "<book slug>/<slug>", where the slug is the assignment's title in lowercase words joined by hyphens, such as "demo/apply-retrieval-practice". No two ids alike.
   - title: a short name for the quiz that says what the learner shows they can do, such as "Apply retrieval practice to a study plan".
   - brief: 2 to 4 sentences that set the quiz the second step drafts. Name the unit's ideas the questions must test, and a concrete situation, case or problem the questions can apply them to (someone to advise, a decision to make, a case to diagnose, a plan to judge). The questions test whether the learner can use the ideas, not whether they remember the wording. Do not set the same situation twice: vary it from week to week.
 

@@ -173,7 +173,7 @@ export function ReviewSession() {
         <button
           type="button"
           onClick={openSignIn}
-          className="rounded-full bg-bridge px-5 py-2.5 font-medium text-on-accent"
+          className="rounded-full bg-accent-3 px-5 py-2.5 font-medium text-on-accent"
         >
           Sign in
         </button>
@@ -197,7 +197,7 @@ export function ReviewSession() {
         </p>
         <Link
           href="/#courses"
-          className="rounded-full border border-line px-5 py-2.5 hover:border-bridge"
+          className="rounded-full border border-line px-5 py-2.5 hover:border-accent-3"
         >
           Choose a lesson
         </Link>
@@ -260,7 +260,7 @@ export function ReviewSession() {
                 rate(rating);
               }}
               aria-keyshortcuts={String(rating)}
-              className="rounded-2xl border border-line px-4 py-3 text-left hover:border-bridge"
+              className="rounded-2xl border border-line px-4 py-3 text-left hover:border-accent-3"
             >
               <span className="block font-medium">
                 {label} <kbd className="ml-1 text-xs text-faint">{rating}</kbd>
@@ -276,7 +276,7 @@ export function ReviewSession() {
             setRevealed(true);
           }}
           aria-keyshortcuts="Space"
-          className="rounded-full bg-bridge px-6 py-3 font-medium text-on-accent"
+          className="rounded-full bg-accent-3 px-6 py-3 font-medium text-on-accent"
         >
           Show answer <kbd className="ml-1 text-xs opacity-70">space</kbd>
         </button>

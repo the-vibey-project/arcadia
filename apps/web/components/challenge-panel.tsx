@@ -12,7 +12,7 @@ const ENDPOINT = '/api/challenge';
 type Load = ChallengeView | 'loading' | 'error';
 
 const card = 'rise rounded-3xl border border-line bg-surface p-8';
-const primary = 'rounded-full bg-bridge px-5 py-2.5 font-medium text-on-accent';
+const primary = 'rounded-full bg-accent-3 px-5 py-2.5 font-medium text-on-accent';
 
 export function ChallengePanel() {
   const account = useAccount();
@@ -59,7 +59,10 @@ export function ChallengePanel() {
           The challenge draws on the lessons you finished in the last 4 weeks. You have {view.have}{' '}
           question{view.have === 1 ? '' : 's'} so far; it needs {view.need}.
         </p>
-        <Link href="/" className="rounded-full border border-line px-5 py-2.5 hover:border-bridge">
+        <Link
+          href="/"
+          className="rounded-full border border-line px-5 py-2.5 hover:border-accent-3"
+        >
           Find a lesson
         </Link>
       </div>
@@ -100,7 +103,7 @@ export function ChallengePanel() {
             return (
               <li key={q.id}>
                 <p className="font-medium">{q.prompt}</p>
-                <p className={r?.correct ? 'text-bridge' : 'text-muted'}>
+                <p className={r?.correct ? 'text-accent-3' : 'text-muted'}>
                   {r?.correct ? 'Right: ' : 'The answer: '}
                   {q.choices[r?.answer ?? 0]}
                 </p>
@@ -148,7 +151,7 @@ export function ChallengePanel() {
               setAnswers(all);
               if (all.length === view.questions.length) void submit(all);
             }}
-            className="rounded-2xl border border-line px-5 py-3 text-left hover:border-bridge"
+            className="rounded-2xl border border-line px-5 py-3 text-left hover:border-accent-3"
           >
             {choice}
           </button>

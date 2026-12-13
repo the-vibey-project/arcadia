@@ -91,7 +91,7 @@ const essays: SiteBook = {
   lessonCount: 2,
   chapters: [ch],
 };
-const demo: SiteBook = { ...own, slug: 'learn-demo', title: 'Demo', listed: false };
+const demo: SiteBook = { ...own, slug: 'demo', title: 'Demo', listed: false };
 const card = (url: string) => [{ url, width: 1200, height: 630 }];
 
 describe('page metadata', () => {
@@ -126,7 +126,7 @@ describe('page metadata', () => {
     expect(meta.robots).toEqual(NOINDEX.robots);
   });
 
-  it('keeps every learn-demo page out of search', () => {
+  it('keeps every demo page out of search', () => {
     expect(courseMeta(demo).robots).toEqual(NOINDEX.robots);
     expect(lessonMeta(demo, c1, freeLesson).robots).toEqual(NOINDEX.robots);
     expect(groupMeta(demo).robots).toEqual(NOINDEX.robots);

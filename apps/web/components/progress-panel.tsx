@@ -29,10 +29,10 @@ type CourseRow =
   | { readonly kind: 'error' };
 
 const card = 'rise rounded-3xl border border-line bg-surface p-8';
-const eyebrow = 'text-xs font-semibold uppercase tracking-[0.2em] text-bridge';
+const eyebrow = 'text-xs font-semibold uppercase tracking-[0.2em] text-accent-3';
 const tile = 'rounded-2xl border border-line bg-surface-2 p-4';
 const gradient = {
-  background: 'linear-gradient(110deg, var(--faith), #ff7a9c 45%, var(--bridge))',
+  background: 'linear-gradient(110deg, var(--accent-1), #ff7a9c 45%, var(--accent-3))',
 };
 
 function Stat({
@@ -163,7 +163,9 @@ export function ProgressPanel({ courses }: { courses: readonly CourseBook[] }) {
               <li
                 key={a.id}
                 className={`flex items-start gap-3 rounded-2xl border p-4 ${
-                  a.earned ? 'border-bridge/40 bg-bridge/10' : 'border-line bg-surface-2 opacity-60'
+                  a.earned
+                    ? 'border-accent-3/40 bg-accent-3/10'
+                    : 'border-line bg-surface-2 opacity-60'
                 }`}
               >
                 <span
@@ -206,7 +208,7 @@ export function ProgressPanel({ courses }: { courses: readonly CourseBook[] }) {
                   className={`${tile} flex flex-wrap items-center justify-between gap-3`}
                 >
                   <span>
-                    <Link href={`/courses/${c.slug}`} className="font-medium hover:text-bridge">
+                    <Link href={`/courses/${c.slug}`} className="font-medium hover:text-accent-3">
                       {c.title}
                     </Link>
                     <span className="block text-sm text-muted">
@@ -217,7 +219,7 @@ export function ProgressPanel({ courses }: { courses: readonly CourseBook[] }) {
                     {row?.kind === 'graded' && (
                       <Link
                         href={`/courses/${c.slug}/assessment`}
-                        className="rounded-full border border-line px-3 py-1 text-sm hover:border-bridge"
+                        className="rounded-full border border-line px-3 py-1 text-sm hover:border-accent-3"
                       >
                         {gradeLabel(row.view.grade)}
                       </Link>

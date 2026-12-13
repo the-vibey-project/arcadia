@@ -3,6 +3,6 @@ import { assignmentHref } from '../lib/assignment-view';
 
 describe('assignment view helpers', () => {
   it('links an assignment id to its page', () => {
-    expect(assignmentHref('learn-demo/explain')).toBe('/courses/learn-demo/assignments/explain');
+    expect(assignmentHref('demo/explain')).toBe('/courses/demo/assignments/explain');
   });
 });

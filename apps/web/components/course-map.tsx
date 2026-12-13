@@ -59,8 +59,8 @@ export function CourseMap({
       >
         <defs>
           <linearGradient id="trail-lit" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--faith)" />
-            <stop offset="1" stopColor="var(--bridge)" />
+            <stop offset="0" stopColor="var(--accent-1)" />
+            <stop offset="1" stopColor="var(--accent-3)" />
           </linearGradient>
         </defs>
         <path
@@ -91,7 +91,7 @@ export function CourseMap({
               {state !== 'locked' && (
                 <circle
                   r="24"
-                  fill={state === 'done' ? 'var(--faith)' : 'var(--bridge)'}
+                  fill={state === 'done' ? 'var(--accent-1)' : 'var(--accent-3)'}
                   opacity="0.18"
                 />
               )}
@@ -99,7 +99,7 @@ export function CourseMap({
                 r="15"
                 fill={
                   state === 'done'
-                    ? 'var(--faith)'
+                    ? 'var(--accent-1)'
                     : state === 'open'
                       ? 'var(--surface-2)'
                       : 'var(--surface)'
@@ -108,8 +108,8 @@ export function CourseMap({
                   state === 'locked'
                     ? 'var(--line)'
                     : state === 'done'
-                      ? 'var(--faith)'
-                      : 'var(--bridge)'
+                      ? 'var(--accent-1)'
+                      : 'var(--accent-3)'
                 }
                 strokeWidth="2.5"
               />
@@ -146,7 +146,7 @@ export function CourseMap({
               href={c.href}
               className={`group block w-full rounded-2xl border px-4 py-3 transition hover:-translate-y-0.5 ${
                 c.free
-                  ? 'border-line bg-surface hover:border-bridge'
+                  ? 'border-line bg-surface hover:border-accent-3'
                   : 'border-transparent hover:border-line hover:bg-surface'
               }`}
             >

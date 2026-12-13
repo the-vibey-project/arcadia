@@ -94,7 +94,7 @@ export function AccountButton() {
             setOpen(true);
           }}
           // Until the browser knows, keep the space but do not offer a button that may vanish.
-          className={`rounded-full border border-line px-4 py-1.5 text-sm text-ink transition hover:border-bridge ${account.status === 'unknown' ? 'invisible' : ''}`}
+          className={`rounded-full border border-line px-4 py-1.5 text-sm text-ink transition hover:border-accent-3 ${account.status === 'unknown' ? 'invisible' : ''}`}
         >
           Sign in
         </button>
@@ -116,7 +116,7 @@ export function AccountButton() {
           setMenu((m) => !m);
           setMessage('');
         }}
-        className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-faith to-bridge font-semibold text-on-accent"
+        className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-accent-1 to-accent-3 font-semibold text-on-accent"
       >
         {initial}
       </button>

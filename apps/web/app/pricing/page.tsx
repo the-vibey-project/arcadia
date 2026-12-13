@@ -78,7 +78,7 @@ export default function PricingPage() {
     <section className="mx-auto max-w-5xl px-6 pb-24 pt-10">
       <CheckoutNotice />
       <header className="rise max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bridge">Pricing</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-3">Pricing</p>
         <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">
           One plan opens every course.
         </h1>
@@ -100,7 +100,7 @@ export default function PricingPage() {
         {CARDS.map((card) => (
           <article
             key={card.offer.plan}
-            className={`rise flex flex-col rounded-3xl border bg-surface p-6 ${card.featured ? 'border-bridge' : 'border-line'}`}
+            className={`rise flex flex-col rounded-3xl border bg-surface p-6 ${card.featured ? 'border-accent-3' : 'border-line'}`}
           >
             <h2 className="font-display text-2xl">{card.name}</h2>
             <p className="mt-4">

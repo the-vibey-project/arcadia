@@ -216,19 +216,19 @@ describe.runIf(existsSync(catalogFile))('premium boundary', () => {
     const paths = readdirSync(join(web, 'public'), { recursive: true }).map(String);
     expect(paths.filter((p) => /(^|\/)(challenge|exam)(\/|$)/.test(p))).toEqual([]);
     const challenge = JSON.parse(
-      readFileSync(join(web, '.content/challenge/learn-demo.json'), 'utf8'),
+      readFileSync(join(web, '.content/challenge/demo.json'), 'utf8'),
     ) as Record<string, { id: string; answer: number }[]>;
     const ids = Object.values(challenge)
       .flat()
       .map((c) => c.id);
     expect(ids).toHaveLength(6);
-    for (const id of ids) expect(id).toMatch(/^learn-demo\/.+#\d+$/);
-    const exam = JSON.parse(readFileSync(join(web, '.content/exam/learn-demo.json'), 'utf8')) as {
+    for (const id of ids) expect(id).toMatch(/^demo\/.+#\d+$/);
+    const exam = JSON.parse(readFileSync(join(web, '.content/exam/demo.json'), 'utf8')) as {
       id: string;
       prompt: string;
     }[];
     expect(exam).toHaveLength(4);
-    for (const item of exam) expect(item.id).toMatch(/^learn-demo\/.+#e\d+$/);
+    for (const item of exam) expect(item.id).toMatch(/^demo\/.+#e\d+$/);
     for (const dir of bodyDirs) {
       for (const file of jsonFiles(dir)) {
         const body = readFileSync(file, 'utf8');
@@ -245,7 +245,7 @@ describe.runIf(existsSync(catalogFile))('premium boundary', () => {
           course?: { checks: number; examItems: number; hours: number; lessonIds: string[] };
         }[];
       }
-    ).books.find((b) => b.slug === 'learn-demo');
+    ).books.find((b) => b.slug === 'demo');
     expect(demo?.course).toMatchObject({ checks: 6, examItems: 4 });
     expect(demo?.course?.lessonIds).toHaveLength(2);
     expect(demo?.course?.hours).toBeGreaterThan(2);

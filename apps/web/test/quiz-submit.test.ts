@@ -130,7 +130,7 @@ function memory(broken = false) {
 }
 
 describe('unsent answers kept on this device', () => {
-  const quiz = '/api/assignments/learn-demo/explain-retrieval-practice';
+  const quiz = '/api/assignments/demo/explain-retrieval-practice';
 
   it('come back after a sign-in that left the page', () => {
     const store = memory();
@@ -150,7 +150,7 @@ describe('unsent answers kept on this device', () => {
   it('belong to one quiz', () => {
     const store = memory();
     saveDraft(store, quiz, { 'q#0': 2 });
-    expect(loadDraft(store, '/api/assessment/learn-demo', ['q#0'])).toEqual({});
+    expect(loadDraft(store, '/api/assessment/demo', ['q#0'])).toEqual({});
   });
 
   it('are forgotten once the attempt counts', () => {

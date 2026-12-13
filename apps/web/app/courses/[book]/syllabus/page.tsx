@@ -136,7 +136,7 @@ export default async function SyllabusPage({ params }: Params) {
         <p className="mt-6">
           <Link
             href="/pricing"
-            className="rounded-full border border-line px-5 py-2.5 hover:border-bridge"
+            className="rounded-full border border-line px-5 py-2.5 hover:border-accent-3"
           >
             Quizzes, grades and certificates come with Pro
           </Link>

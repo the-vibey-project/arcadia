@@ -38,7 +38,10 @@
     },
   ],
   // Private bucket: premium lessons and audio. Nothing premium ever goes into ASSETS.
-  "r2_buckets": [{ "binding": "PREMIUM", "bucket_name": "arcadia-premium" }],
+  // The private bucket, only with storage.privateFiles: 'r2' in arcadia.config.ts (needed for
+  // narrated audio). Create it with `npx wrangler r2 bucket create arcadia-premium`, then
+  // uncomment this line (and the preview one below). Without it the Worker bundles the files.
+  // "r2_buckets": [{ "binding": "PREMIUM", "bucket_name": "arcadia-premium" }],
   "vars": {
     "SITE_ENV": "production",
     "AUTH_URL": "https://arcadia.example.com",
@@ -86,7 +89,7 @@
           "migrations_dir": "../../migrations",
         },
       ],
-      "r2_buckets": [{ "binding": "PREMIUM", "bucket_name": "arcadia-premium-preview" }],
+      // "r2_buckets": [{ "binding": "PREMIUM", "bucket_name": "arcadia-premium-preview" }],
       "vars": {
         "SITE_ENV": "preview",
         "AUTH_URL": "https://preview.arcadia.example.com",

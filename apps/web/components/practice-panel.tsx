@@ -53,7 +53,7 @@ export function PracticePanel(props: { readonly lessonId: string; readonly pract
   return (
     <div className="max-w-[68ch] space-y-6">
       {practice.draft && (
-        <p className="rounded-2xl border border-dashed border-faith px-5 py-3 text-sm text-muted">
+        <p className="rounded-2xl border border-dashed border-accent-1 px-5 py-3 text-sm text-muted">
           Draft for review. This practice is not published until it is marked reviewed.
         </p>
       )}
@@ -89,7 +89,7 @@ export function PracticePanel(props: { readonly lessonId: string; readonly pract
             onClick={() => {
               setStates(empty());
             }}
-            className="rounded-full border border-line px-4 py-2 text-sm hover:border-bridge"
+            className="rounded-full border border-line px-4 py-2 text-sm hover:border-accent-3"
           >
             Practise again
           </button>
@@ -129,12 +129,12 @@ function Check(props: {
             return (
               <label
                 key={choice}
-                className={`flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-bridge ${
+                className={`flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent-3 ${
                   isAnswer
-                    ? 'border-code bg-code/10'
+                    ? 'border-accent-2 bg-accent-2/10'
                     : isWrongPick
-                      ? 'border-faith bg-faith/10'
-                      : 'border-line hover:border-bridge'
+                      ? 'border-accent-1 bg-accent-1/10'
+                      : 'border-line hover:border-accent-3'
                 } ${locked ? 'cursor-default' : ''}`}
               >
                 <input
@@ -146,10 +146,10 @@ function Check(props: {
                   onChange={() => {
                     onSelect(i);
                   }}
-                  className="mt-1.5 accent-[var(--bridge)]"
+                  className="mt-1.5 accent-[var(--accent-3)]"
                 />
                 <span>{choice}</span>
-                {isAnswer && <span className="ml-auto text-sm text-code">Answer</span>}
+                {isAnswer && <span className="ml-auto text-sm text-accent-2">Answer</span>}
               </label>
             );
           })}
@@ -160,7 +160,7 @@ function Check(props: {
           type="button"
           disabled={selected === undefined || locked}
           onClick={onCheck}
-          className="mt-4 rounded-full border border-line px-4 py-2 text-sm hover:border-bridge disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-4 rounded-full border border-line px-4 py-2 text-sm hover:border-accent-3 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Check
         </button>

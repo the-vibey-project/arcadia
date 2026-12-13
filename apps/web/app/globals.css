@@ -2,9 +2,11 @@
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
+/* --accent-1..3, from arcadia.config.ts (theme): written by `npm run content`. */
+@import '../.content/theme.css';
 
 /*
- * Design tokens. Components use only these (bg-surface, text-muted, text-faith…), never raw
+ * Design tokens. Components use only these (bg-surface, text-muted, text-accent-1…), never raw
  * hex, so the light theme and any future rebrand change here and nowhere else.
  * Dark "lab at night" is the default; light follows the reader's system setting.
  * Every text/background pair below meets WCAG AA (4.5:1) at body size.
@@ -18,9 +20,6 @@
   --ink: #eef0ff;
   --muted: #a9aed3;
   --faint: #7e84ad;
-  --faith: #f5b552;
-  --code: #46d9c8;
-  --bridge: #b3a1ff;
   --on-accent: #12101c;
 }
 
@@ -34,9 +33,6 @@
     --ink: #1b1a24;
     --muted: #55525f;
     --faint: #6f6c7c;
-    --faith: #8a5206;
-    --code: #0b6e64;
-    --bridge: #5b3fd0;
     --on-accent: #ffffff;
   }
 }
@@ -49,9 +45,9 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
-  --color-faith: var(--faith);
-  --color-code: var(--code);
-  --color-bridge: var(--bridge);
+  --color-accent-1: var(--accent-1);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
   --color-on-accent: var(--on-accent);
   --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
@@ -72,12 +68,12 @@ body {
   background:
     radial-gradient(
       60rem 40rem at 85% -10%,
-      color-mix(in oklab, var(--bridge) 14%, transparent),
+      color-mix(in oklab, var(--accent-3) 14%, transparent),
       transparent 70%
     ),
     radial-gradient(
       50rem 30rem at -10% 10%,
-      color-mix(in oklab, var(--faith) 10%, transparent),
+      color-mix(in oklab, var(--accent-1) 10%, transparent),
       transparent 70%
     ),
     var(--bg);
@@ -87,13 +83,13 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--bridge);
+  outline: 2px solid var(--accent-3);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 .glow-text {
-  background: linear-gradient(110deg, var(--faith), #ff7a9c 45%, var(--bridge));
+  background: linear-gradient(110deg, var(--accent-1), #ff7a9c 45%, var(--accent-3));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -121,12 +117,12 @@ body {
   font-size: 1.3rem;
 }
 .lesson-prose a {
-  color: var(--bridge);
+  color: var(--accent-3);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .lesson-prose blockquote {
-  border-left: 3px solid var(--faith);
+  border-left: 3px solid var(--accent-1);
   padding-left: 1rem;
   color: var(--muted);
   font-style: italic;
@@ -267,7 +263,7 @@ body {
 /* A manuscript callout: the sentence a lesson builds toward, set apart from the prose. */
 .lesson-prose .callout {
   border: 1px solid var(--line);
-  border-left: 4px solid var(--faith);
+  border-left: 4px solid var(--accent-1);
   border-radius: 1rem;
   background: var(--surface-2);
   padding: 1.25rem 1.5rem;

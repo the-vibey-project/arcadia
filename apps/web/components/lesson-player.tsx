@@ -178,7 +178,7 @@ function SlideDeck({ slides }: { readonly slides: readonly Slide[] }) {
             <li key={point} className="flex gap-3">
               <span
                 aria-hidden="true"
-                className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-faith"
+                className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-1"
               />
               <span>{point}</span>
             </li>
@@ -235,7 +235,7 @@ function Finish({ lessonId, next, previous, mapHref }: LessonPlayerProps) {
             setCelebrate(true);
           }}
           disabled={finished}
-          className="rounded-full bg-gradient-to-r from-faith to-bridge px-6 py-3 font-semibold text-on-accent shadow-lg shadow-black/20 transition hover:brightness-110 disabled:cursor-default disabled:opacity-70"
+          className="rounded-full bg-gradient-to-r from-accent-1 to-accent-3 px-6 py-3 font-semibold text-on-accent shadow-lg shadow-black/20 transition hover:brightness-110 disabled:cursor-default disabled:opacity-70"
         >
           {finished ? 'Lesson complete ✓' : 'Mark lesson complete'}
         </button>
@@ -248,7 +248,7 @@ function Finish({ lessonId, next, previous, mapHref }: LessonPlayerProps) {
         {previous ? (
           <Link
             href={previous.href}
-            className="rounded-2xl border border-line px-5 py-4 hover:border-bridge"
+            className="rounded-2xl border border-line px-5 py-4 hover:border-accent-3"
           >
             <span className="block text-xs text-faint">Previous</span>
             <span className="font-display">{previous.title}</span>
@@ -256,7 +256,7 @@ function Finish({ lessonId, next, previous, mapHref }: LessonPlayerProps) {
         ) : (
           <Link
             href={mapHref}
-            className="rounded-2xl border border-line px-5 py-4 hover:border-bridge"
+            className="rounded-2xl border border-line px-5 py-4 hover:border-accent-3"
           >
             <span className="block text-xs text-faint">Back to</span>
             <span className="font-display">the course map</span>
@@ -265,7 +265,7 @@ function Finish({ lessonId, next, previous, mapHref }: LessonPlayerProps) {
         {next && (
           <Link
             href={next.href}
-            className="rounded-2xl border border-line px-5 py-4 text-right hover:border-bridge"
+            className="rounded-2xl border border-line px-5 py-4 text-right hover:border-accent-3"
           >
             <span className="block text-xs text-faint">Next</span>
             <span className="font-display">{next.title}</span>
@@ -297,7 +297,7 @@ function SaveNudge() {
       <button
         type="button"
         onClick={openSignIn}
-        className="rounded-full bg-gradient-to-r from-faith to-bridge px-4 py-2 text-sm font-semibold text-on-accent"
+        className="rounded-full bg-gradient-to-r from-accent-1 to-accent-3 px-4 py-2 text-sm font-semibold text-on-accent"
       >
         Save my progress
       </button>

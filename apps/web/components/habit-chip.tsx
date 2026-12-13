@@ -74,14 +74,14 @@ export function HabitChip() {
       href="/review"
       aria-label={label}
       title={label}
-      className="flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-ink hover:border-bridge"
+      className="flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-ink hover:border-accent-3"
     >
       <span aria-hidden="true" className={view.activeToday ? '' : 'opacity-40 grayscale'}>
         🔥
       </span>
       <span aria-hidden="true">{view.streak}</span>
       {view.freezes > 0 && (
-        <span aria-hidden="true" className="text-code">
+        <span aria-hidden="true" className="text-accent-2">
           {'❄'.repeat(view.freezes)}
         </span>
       )}

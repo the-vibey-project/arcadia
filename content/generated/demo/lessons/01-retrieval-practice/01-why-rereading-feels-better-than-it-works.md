@@ -1,5 +1,5 @@
 ---
-id: learn-demo/retrieval-practice/why-rereading-feels-better-than-it-works
+id: demo/retrieval-practice/why-rereading-feels-better-than-it-works
 title: "Why rereading feels better than it works"
 chapter: "Retrieval practice"
 words: 316

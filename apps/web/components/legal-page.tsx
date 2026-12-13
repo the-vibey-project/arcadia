@@ -11,7 +11,7 @@ export function LegalPage(props: {
   return (
     <article className="mx-auto max-w-3xl px-6 pb-24 pt-10">
       <header className="rise">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bridge">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-3">
           {props.kicker}
         </p>
         <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">{props.title}</h1>

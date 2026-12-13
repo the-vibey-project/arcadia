@@ -153,13 +153,13 @@ describe('CourseLoader', () => {
     });
   });
 
-  it("still reads learn-demo's course.yaml", async () => {
+  it("still reads demo's course.yaml", async () => {
     const course = await new CourseLoader(
       join(import.meta.dirname, '../../../content/sources'),
-    ).load('learn-demo');
+    ).load('demo');
     expect(course?.assignments.map((a) => a.id)).toEqual([
-      'learn-demo/explain-retrieval-practice',
-      'learn-demo/schedule-the-next-review',
+      'demo/explain-retrieval-practice',
+      'demo/schedule-the-next-review',
     ]);
   });
 });

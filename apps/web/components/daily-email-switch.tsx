@@ -38,7 +38,7 @@ export function DailyEmailSwitch() {
   };
   return (
     <section className="rise rounded-3xl border border-line bg-surface p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bridge">Email</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-3">Email</p>
       <div className="mt-3 flex items-center justify-between gap-4">
         <label htmlFor={id} className="font-display text-3xl">
           Daily email
@@ -49,14 +49,14 @@ export function DailyEmailSwitch() {
           role="switch"
           checked={on}
           onChange={(e) => void change(e.target.checked)}
-          className="h-5 w-5 accent-bridge"
+          className="h-5 w-5 accent-accent-3"
         />
       </div>
       <p className="mt-3 text-sm text-muted">
         One short email in your morning when there is something to do: cards due, a streak to keep,
         or a new grade. Never lesson text or answers.
       </p>
-      {error && <p className="mt-2 text-sm text-faith">{error}</p>}
+      {error && <p className="mt-2 text-sm text-accent-1">{error}</p>}
     </section>
   );
 }

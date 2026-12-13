@@ -14,10 +14,10 @@ books:
     manuscript: { root: repo, path: content/manuscripts/getting-started }
     include: ['[0-9][0-9]_*.md']
     exclude: []
-  learn-demo:
+  demo:
     # The demo course, a small fixture kept in this repository (content/fixtures): the tests,
     # the smoke test and the graded-course screens use it. It is unlisted.
-    manuscript: { root: repo, path: content/fixtures/learn-demo }
+    manuscript: { root: repo, path: content/fixtures/demo }
     include: ['[0-9][0-9]_*.md']
     exclude: []
   # my-course:

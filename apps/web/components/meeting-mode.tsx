@@ -88,7 +88,7 @@ export function MeetingMode({ sessionNumber, agenda, text }: MeetingModeProps) {
             aria-valuenow={Math.min(elapsed, budget)}
           >
             <div
-              className={`h-full rounded-full motion-safe:transition-[width] motion-safe:duration-1000 ${over ? 'bg-faith' : 'bg-bridge'}`}
+              className={`h-full rounded-full motion-safe:transition-[width] motion-safe:duration-1000 ${over ? 'bg-accent-1' : 'bg-accent-3'}`}
               style={{ width: `${String(Math.min(100, (100 * elapsed) / budget))}%` }}
             />
           </div>
@@ -110,7 +110,7 @@ export function MeetingMode({ sessionNumber, agenda, text }: MeetingModeProps) {
             onClick={() => {
               setRunning((r) => !r);
             }}
-            className="rounded-full bg-gradient-to-r from-faith to-bridge px-6 py-3 font-semibold text-on-accent"
+            className="rounded-full bg-gradient-to-r from-accent-1 to-accent-3 px-6 py-3 font-semibold text-on-accent"
           >
             {running ? 'Pause' : elapsed > 0 ? 'Resume' : 'Start'}
           </button>

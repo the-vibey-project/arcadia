@@ -6,17 +6,17 @@ units:
   - week: 1
     title: Retrieval practice
     lessons:
-      - learn-demo/retrieval-practice/why-rereading-feels-better-than-it-works
+      - demo/retrieval-practice/why-rereading-feels-better-than-it-works
     assignments:
-      - learn-demo/explain-retrieval-practice
+      - demo/explain-retrieval-practice
   - week: 2
     title: Spacing
     lessons:
-      - learn-demo/spacing/massed-and-spaced-practice
+      - demo/spacing/massed-and-spaced-practice
     assignments:
-      - learn-demo/schedule-the-next-review
+      - demo/schedule-the-next-review
 assignments:
-  learn-demo/explain-retrieval-practice:
+  demo/explain-retrieval-practice:
     kind: quiz
     reviewed: true
     title: 'Retrieval practice: why it beats rereading'
@@ -84,7 +84,7 @@ assignments:
         quote:
           Space your quizzes out rather than repeating the same question five times in a row, and
           always look at the answer afterwards.
-  learn-demo/schedule-the-next-review:
+  demo/schedule-the-next-review:
     kind: quiz
     reviewed: true
     title: 'Spacing: when to come back to an idea'

@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compileLesson } from './lesson-markdown';
+import { faviconSvg, themeCss } from './theme';
 import { slidesFor } from './slides';
 import { coverSvg, feedTemplate } from './podcast-feed';
 import { ogCardSvg } from './og-card';
@@ -88,6 +89,9 @@ await writeFile(
   join(repo, 'apps/web/.content/site.json'),
   `${JSON.stringify(checkedSite, null, 2)}\n`,
 );
+// The site's colours: CSS variables for app/globals.css, and the favicon.
+await writeFile(join(repo, 'apps/web/.content/theme.css'), themeCss(checkedSite.theme));
+await writeFile(join(repo, 'apps/web/public/favicon.svg'), faviconSvg(checkedSite.theme));
 const generated = join(repo, 'content/generated');
 const out = join(repo, 'apps/web/.content/catalog.json');
 const mediaOut = join(repo, 'apps/web/.content/media.json');

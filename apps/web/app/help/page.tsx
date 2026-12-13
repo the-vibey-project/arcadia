@@ -13,7 +13,7 @@ export default function HelpPage() {
   return (
     <article className="mx-auto max-w-3xl px-6 pb-24 pt-10">
       <header className="rise">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bridge">Help</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-3">Help</p>
         <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">How it works</h1>
         <p className="mt-4 text-muted">
           Streaks, XP, the daily review, quizzes, grades and certificates, in a few lines each.

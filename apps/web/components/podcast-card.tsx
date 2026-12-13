@@ -12,7 +12,7 @@ interface Feeds {
 }
 
 const button =
-  'rounded-full border border-line px-3 py-1.5 text-sm text-ink transition hover:border-bridge';
+  'rounded-full border border-line px-3 py-1.5 text-sm text-ink transition hover:border-accent-3';
 
 export function PodcastCard() {
   const account = useAccount();
@@ -35,12 +35,12 @@ export function PodcastCard() {
   };
   return (
     <section id="podcast" className="rise rounded-3xl border border-line bg-surface p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bridge">Podcast</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-3">Podcast</p>
       <h2 className="mt-3 font-display text-3xl">Listen as a podcast</h2>
       {!view.pro || view.feeds.length === 0 ? (
         <p className="mt-3 text-sm text-muted">
           Every course as a private podcast is part of{' '}
-          <a href="/pricing" className="text-bridge underline">
+          <a href="/pricing" className="text-accent-3 underline">
             Pro
           </a>
           .
@@ -79,7 +79,7 @@ export function PodcastCard() {
             })}
           </ul>
           <form method="post" action="/api/podcast/reset" className="mt-6">
-            <button type="submit" className="text-sm text-faith underline">
+            <button type="submit" className="text-sm text-accent-1 underline">
               Reset my podcast links
             </button>
             <p className="mt-1 text-xs text-faint">

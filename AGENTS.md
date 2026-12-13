@@ -277,7 +277,7 @@ content` writes `public/robots.txt`, `sitemap.xml`, `llms.txt` and a 1200×630 c
   (`original:` in `book.yaml`; an essay is matched by its front-matter title and the build fails
   unless that is exactly one file; after retitling an essay, run `arcadia stage` and
   `arcadia import` for its book so the lesson title follows, and keep every essay's title unique).
-  Those, locked lessons and sessions, and `learn-demo` stay out of the sitemap and `llms.txt`.
+  Those, locked lessons and sessions, and `demo` stay out of the sitemap and `llms.txt`.
   Every page's title, description, canonical, card and noindex come from `lib/seo.ts` (the
   static pages' descriptions are in `lib/static-pages.ts`); a locked lesson's description is its
   outline, never its summary. The build fails when a prerendered page

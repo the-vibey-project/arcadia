@@ -94,7 +94,7 @@ export function AccountPlan() {
   if (view === null) return <p className="text-muted">Loading your plan…</p>;
   return (
     <div className="rise rounded-3xl border border-line bg-surface p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bridge">Your plan</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-3">Your plan</p>
       <h2 className="mt-3 font-display text-3xl">{nameOf(view)}</h2>
       <p className="mt-3 text-muted">{describe(view)}</p>
       <div className="mt-6 flex flex-wrap gap-3">
@@ -111,7 +111,7 @@ export function AccountPlan() {
         {view.pro ? null : (
           <Link
             href="/pricing"
-            className="rounded-full border border-line px-5 py-2.5 text-sm hover:border-bridge"
+            className="rounded-full border border-line px-5 py-2.5 text-sm hover:border-accent-3"
           >
             See plans
           </Link>

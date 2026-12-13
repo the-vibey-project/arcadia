@@ -18,20 +18,20 @@ describe('the smoke script', () => {
 
   it('checks the demo assignment page itself', () => {
     const at = lines.findIndex((l) => l.includes('the demo assignment page loads (200)'));
-    expect(lines[at + 1]).toMatch(/^\s+status_is 200 GET \/courses\/learn-demo\/assignments\//);
+    expect(lines[at + 1]).toMatch(/^\s+status_is 200 GET \/courses\/demo\/assignments\//);
   });
 
   it('checks the quiz route as a guest and from another site, and no grading route', () => {
     const text = lines.join('\n');
-    expect(text).toContain('status_is 401 GET /api/assignments/learn-demo/');
-    expect(text).toContain('post_is 403 https://example.com /api/assignments/learn-demo/');
+    expect(text).toContain('status_is 401 GET /api/assignments/demo/');
+    expect(text).toContain('post_is 403 https://example.com /api/assignments/demo/');
     expect(text).not.toMatch(/\/api\/(grading|admin)\//);
   });
 
   it('checks the podcast feed as a guest, with a forged link and from another site', () => {
     const text = lines.join('\n');
     expect(text).toContain('status_is 401 GET /api/podcast\n');
-    expect(text).toContain('status_is 404 GET /api/podcast/learn-demo/not-a-token.xml');
+    expect(text).toContain('status_is 404 GET /api/podcast/demo/not-a-token.xml');
     expect(text).toContain('post_is 403 https://example.com /api/podcast/reset');
   });
 

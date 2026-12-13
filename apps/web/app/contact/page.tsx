@@ -10,7 +10,7 @@ export default function ContactPage() {
   return (
     <section className="mx-auto max-w-2xl px-6 pb-24 pt-10">
       <header className="rise">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bridge">Contact</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-3">Contact</p>
         <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Write to us.</h1>
         <p className="mt-4 text-muted">
           Questions about a course, billing and refunds, privacy requests, or something that is not

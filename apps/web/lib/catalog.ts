@@ -52,7 +52,7 @@ export const lessonHref = (book: string, chapter: string, lesson: string) =>
   `/courses/${book}/${chapter}/${lesson}`;
 
 /** The text colour of each accent (theme.accents in arcadia.config.ts). */
-export const ACCENT_TEXT = ['text-faith', 'text-code', 'text-bridge'] as const;
+export const ACCENT_TEXT = ['text-accent-1', 'text-accent-2', 'text-accent-3'] as const;
 
 /** The site's categories, in the order the home page shows them. */
 export const categories: readonly SiteCategory[] = SITE.categories;

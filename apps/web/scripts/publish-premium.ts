@@ -55,6 +55,16 @@ const TARGETS = {
   '--production': { bucket: 'arcadia-premium', where: ['--remote'], parallel: 6 },
 } as const;
 
+// A site that keeps its private files in the Worker (storage.privateFiles: worker, the
+// default) has no bucket to fill: the build already bundled them.
+const site = JSON.parse(await readFile(join(web, '.content/site.json'), 'utf8')) as {
+  storage: { privateFiles: 'worker' | 'r2' };
+};
+if (site.storage.privateFiles !== 'r2') {
+  console.log('premium:publish: private files are bundled into the Worker; nothing to upload');
+  process.exit(0);
+}
+
 const flag = process.argv.find((a): a is keyof typeof TARGETS => a in TARGETS);
 if (!flag) {
   console.error(`usage: publish-premium ${Object.keys(TARGETS).join(' | ')}`);

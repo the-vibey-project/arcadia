@@ -1,6 +1,6 @@
-// After `npm run content`: the catalog's search fields (SEO spec). Essays credit the portfolio,
-// the copied docs credit GitHub, every other lesson is its own; only free lessons carry a
-// summary, so nothing premium can reach a description.
+// After `npm run content`: the catalog's search fields (SEO spec). A course whose book.yaml
+// names an `original` credits it (packages/domain original-urls); the sample courses are their
+// own. Only free lessons carry a summary, so nothing premium can reach a description.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -21,25 +21,9 @@ const lessons = (slug: string) => book(slug).chapters.flatMap((c) => c.lessons);
 const all = catalog.books.flatMap((b) => b.chapters.flatMap((c) => c.lessons));
 
 describe('the catalog’s search fields', () => {
-  it('points every essay to its portfolio original', () => {
-    const essays = lessons('essay-collection');
-    expect(essays).toHaveLength(100);
-    for (const l of essays) {
-      expect(l.original).toMatch(/^https:\/\/blog\.example\.com\/essays\/[a-z0-9-]+$/);
-    }
-    expect(new Set(essays.map((l) => l.original)).size).toBe(100);
-  });
-
-  it('points the copied docs to GitHub', () => {
-    for (const slug of ['docs-course-two', 'paper-course']) {
-      for (const l of lessons(slug)) {
-        expect(l.original).toMatch(/^https:\/\/github\.com\/.+\.md$/);
-      }
-    }
-  });
-
-  it('keeps every other book its own', () => {
-    for (const slug of ['sample-book', 'docs-course', 'second-book']) {
+  it('keeps the sample courses their own: no lesson claims an original elsewhere', () => {
+    for (const slug of ['getting-started', 'demo']) {
+      expect(lessons(slug).length).toBeGreaterThan(0);
       for (const l of lessons(slug)) expect(l.original).toBeUndefined();
     }
   });

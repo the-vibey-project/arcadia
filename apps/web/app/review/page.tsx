@@ -20,7 +20,7 @@ export default function ReviewPage() {
       <p className="mt-10 text-muted">
         <Link
           href="/challenge"
-          className="underline decoration-line underline-offset-4 hover:decoration-bridge"
+          className="underline decoration-line underline-offset-4 hover:decoration-accent-3"
         >
           This week’s challenge
         </Link>

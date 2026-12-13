@@ -22,7 +22,7 @@ function CourseCard({ book }: { readonly book: SiteBook }) {
   const kind = category.kind;
   const offer = freeOffer(book);
   return (
-    <article className="rise group relative flex flex-col rounded-3xl border border-line bg-surface p-6 transition hover:-translate-y-1 hover:border-faith">
+    <article className="rise group relative flex flex-col rounded-3xl border border-line bg-surface p-6 transition hover:-translate-y-1 hover:border-accent-1">
       <p
         className={`text-xs font-semibold uppercase tracking-[0.18em] ${ACCENT_TEXT[category.accent]}`}
       >
@@ -85,7 +85,7 @@ export default function Home() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="#courses"
-            className="rounded-full bg-gradient-to-r from-faith to-bridge px-6 py-3 font-semibold text-on-accent"
+            className="rounded-full bg-gradient-to-r from-accent-1 to-accent-3 px-6 py-3 font-semibold text-on-accent"
           >
             Browse courses
           </Link>

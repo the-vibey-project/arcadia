@@ -127,7 +127,7 @@ export default function SignInDialog({
 
   const badge = (method: string) =>
     lastUsed === method ? (
-      <span className="ml-auto rounded-full bg-bridge/15 px-2 py-0.5 text-xs text-bridge">
+      <span className="ml-auto rounded-full bg-accent-3/15 px-2 py-0.5 text-xs text-accent-3">
         Last used
       </span>
     ) : null;
@@ -166,7 +166,7 @@ export default function SignInDialog({
               type="button"
               disabled={busy}
               onClick={() => void social(provider)}
-              className="flex items-center gap-3 rounded-2xl border border-line px-4 py-3 text-left font-medium transition hover:border-bridge disabled:opacity-60"
+              className="flex items-center gap-3 rounded-2xl border border-line px-4 py-3 text-left font-medium transition hover:border-accent-3 disabled:opacity-60"
             >
               <ProviderMark provider={provider} />
               <span>
@@ -182,7 +182,7 @@ export default function SignInDialog({
               type="button"
               disabled={busy}
               onClick={() => void passkey()}
-              className="flex items-center gap-3 rounded-2xl border border-line px-4 py-3 text-left font-medium transition hover:border-bridge disabled:opacity-60"
+              className="flex items-center gap-3 rounded-2xl border border-line px-4 py-3 text-left font-medium transition hover:border-accent-3 disabled:opacity-60"
             >
               <KeyMark />
               <span>
@@ -214,12 +214,12 @@ export default function SignInDialog({
                   setEmail(e.target.value);
                 }}
                 placeholder="you@example.com"
-                className="min-w-0 flex-1 rounded-xl border border-line bg-bg px-3 py-2 text-ink placeholder:text-faint focus:border-bridge focus:outline-none"
+                className="min-w-0 flex-1 rounded-xl border border-line bg-bg px-3 py-2 text-ink placeholder:text-faint focus:border-accent-3 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={busy}
-                className="rounded-xl bg-gradient-to-r from-faith to-bridge px-4 py-2 font-semibold text-on-accent disabled:opacity-60"
+                className="rounded-xl bg-gradient-to-r from-accent-1 to-accent-3 px-4 py-2 font-semibold text-on-accent disabled:opacity-60"
               >
                 {status.kind === 'busy' && status.method === 'magic-link' ? 'Sending…' : 'Send'}
               </button>
@@ -229,11 +229,11 @@ export default function SignInDialog({
 
         <p aria-live="polite" className="mt-5 min-h-5 text-sm">
           {status.kind === 'sent' ? (
-            <span className="text-code">
+            <span className="text-accent-2">
               Check your inbox at {status.email}. The link works once, for 10 minutes.
             </span>
           ) : status.kind === 'error' ? (
-            <span className="text-faith">{status.message}</span>
+            <span className="text-accent-1">{status.message}</span>
           ) : null}
         </p>
       </div>
@@ -243,7 +243,7 @@ export default function SignInDialog({
 
 function KeyMark() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 text-bridge" fill="none">
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 text-accent-3" fill="none">
       <circle cx="8" cy="8" r="4.5" stroke="currentColor" strokeWidth="2" />
       <path
         d="M11.5 11.5 20 20m-3-3 2-2m-4.5-.5 2-2"

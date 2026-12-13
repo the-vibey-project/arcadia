@@ -75,7 +75,7 @@ export default function CodeRunner(props: {
             }}
             disabled={busy}
             aria-keyshortcuts="Control+Enter Meta+Enter"
-            className="rounded-full bg-code px-4 py-1 text-sm font-semibold text-on-accent disabled:opacity-60"
+            className="rounded-full bg-accent-2 px-4 py-1 text-sm font-semibold text-on-accent disabled:opacity-60"
           >
             {busy ? 'Running…' : 'Run'}
           </button>
@@ -97,7 +97,7 @@ export default function CodeRunner(props: {
             void run();
           }
         }}
-        className="block w-full resize-y bg-transparent px-4 py-3 font-mono [font-variant-ligatures:none] text-sm leading-relaxed text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bridge"
+        className="block w-full resize-y bg-transparent px-4 py-3 font-mono [font-variant-ligatures:none] text-sm leading-relaxed text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-3"
       />
       <pre
         role="log"
@@ -107,7 +107,7 @@ export default function CodeRunner(props: {
         {lines.map((line, i) => (
           <span
             key={i}
-            className={`block ${line.kind === 'err' ? 'text-faith' : line.kind === 'note' ? 'text-faint' : 'text-ink'}`}
+            className={`block ${line.kind === 'err' ? 'text-accent-1' : line.kind === 'note' ? 'text-faint' : 'text-ink'}`}
           >
             {line.text}
           </span>

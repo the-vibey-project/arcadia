@@ -22,7 +22,7 @@ import { openSignIn, useAccount } from './account';
 import { habitChanged } from './habit-events';
 
 const card = 'rise rounded-3xl border border-line bg-surface p-8';
-const primary = 'rounded-full bg-bridge px-5 py-2.5 font-medium text-on-accent';
+const primary = 'rounded-full bg-accent-3 px-5 py-2.5 font-medium text-on-accent';
 type Served = FinalView | QuizView;
 type Load = Served | 'loading' | 'pro' | 'error';
 type Locked = Extract<FinalView, { status: 'locked' }>;

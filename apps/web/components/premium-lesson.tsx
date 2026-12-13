@@ -47,7 +47,7 @@ export function PremiumLesson(props: Shell) {
   }
   return (
     <section className="rise max-w-xl rounded-3xl border border-line bg-surface p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bridge">Pro lesson</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-3">Pro lesson</p>
       <h2 className="mt-3 font-display text-2xl">This lesson opens with Pro.</h2>
       <p className="mt-3 text-muted">
         {state === 'loading'
@@ -67,14 +67,14 @@ export function PremiumLesson(props: Shell) {
           <button
             type="button"
             onClick={openSignIn}
-            className="rounded-full border border-line px-5 py-2.5 text-sm hover:border-bridge"
+            className="rounded-full border border-line px-5 py-2.5 text-sm hover:border-accent-3"
           >
             I have Pro: sign in
           </button>
         ) : null}
         <Link
           href={props.mapHref}
-          className="rounded-full border border-line px-5 py-2.5 text-sm hover:border-bridge"
+          className="rounded-full border border-line px-5 py-2.5 text-sm hover:border-accent-3"
         >
           Back to the course map
         </Link>

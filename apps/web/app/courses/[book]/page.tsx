@@ -49,7 +49,7 @@ export default async function CoursePage({ params }: Params) {
     <div className="mx-auto max-w-3xl px-6 pb-20">
       <JsonLd data={courseJsonLd(book)} />
       <header className="rise pt-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-faith">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-1">
           {categoryOf(book).label} · {categoryOf(book).kind.label}
         </p>
         <h1 className="mt-3 font-display text-5xl leading-tight">{book.title}</h1>
@@ -62,7 +62,7 @@ export default async function CoursePage({ params }: Params) {
           {start && (
             <Link
               href={start.href}
-              className="inline-flex rounded-full bg-gradient-to-r from-faith to-bridge px-6 py-3 font-semibold text-on-accent"
+              className="inline-flex rounded-full bg-gradient-to-r from-accent-1 to-accent-3 px-6 py-3 font-semibold text-on-accent"
             >
               {freeOffer(book).start}
             </Link>
@@ -70,7 +70,7 @@ export default async function CoursePage({ params }: Params) {
           {book.group && (
             <Link
               href={groupHref(book.slug)}
-              className="inline-flex rounded-full border border-line px-6 py-3 font-semibold hover:border-bridge"
+              className="inline-flex rounded-full border border-line px-6 py-3 font-semibold hover:border-accent-3"
             >
               Study it as a group
             </Link>
@@ -90,7 +90,7 @@ export default async function CoursePage({ params }: Params) {
               <li key={a.id}>
                 <Link
                   href={assignmentHref(a.id)}
-                  className="flex items-baseline justify-between gap-4 rounded-2xl border border-line bg-surface p-5 hover:border-bridge"
+                  className="flex items-baseline justify-between gap-4 rounded-2xl border border-line bg-surface p-5 hover:border-accent-3"
                 >
                   <span className="font-display text-xl">{a.title}</span>
                   <span className="shrink-0 text-sm text-faint">
@@ -106,14 +106,14 @@ export default async function CoursePage({ params }: Params) {
               {book.syllabus && (
                 <Link
                   href={`/courses/${book.slug}/syllabus`}
-                  className="inline-block rounded-full border border-line px-5 py-2.5 hover:border-bridge"
+                  className="inline-block rounded-full border border-line px-5 py-2.5 hover:border-accent-3"
                 >
                   Syllabus and grading
                 </Link>
               )}
               <Link
                 href={`/courses/${book.slug}/assessment`}
-                className="inline-block rounded-full border border-line px-5 py-2.5 hover:border-bridge"
+                className="inline-block rounded-full border border-line px-5 py-2.5 hover:border-accent-3"
               >
                 Final assessment and grade
               </Link>

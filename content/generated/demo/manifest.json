@@ -1,14 +1,14 @@
 {
   "contract": "arcadia.content-manifest/v1",
-  "bookSlug": "learn-demo",
+  "bookSlug": "demo",
   "title": "Learning to Learn (demo)",
-  "generatedOn": "2026-12-12",
+  "generatedOn": "2026-12-13",
   "rights": {
     "text": "full",
     "audio": "none"
   },
   "access": {
-    "free": "all"
+    "free": "first-chapter"
   },
   "stats": {
     "totalWords": 606,
@@ -16,12 +16,12 @@
   },
   "chapters": [
     {
-      "id": "learn-demo/retrieval-practice",
+      "id": "demo/retrieval-practice",
       "index": 0,
       "title": "Retrieval practice",
       "lessons": [
         {
-          "id": "learn-demo/retrieval-practice/why-rereading-feels-better-than-it-works",
+          "id": "demo/retrieval-practice/why-rereading-feels-better-than-it-works",
           "index": 0,
           "title": "Why rereading feels better than it works",
           "words": 316,
@@ -32,12 +32,12 @@
       "sourceKey": "01"
     },
     {
-      "id": "learn-demo/spacing",
+      "id": "demo/spacing",
       "index": 1,
       "title": "Spacing",
       "lessons": [
         {
-          "id": "learn-demo/spacing/massed-and-spaced-practice",
+          "id": "demo/spacing/massed-and-spaced-practice",
           "index": 0,
           "title": "Massed and spaced practice",
           "words": 290,

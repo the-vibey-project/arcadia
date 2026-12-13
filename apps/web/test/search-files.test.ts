@@ -80,7 +80,7 @@ const fixture: SiteCatalog = {
       ],
     }),
     book({
-      slug: 'learn-demo',
+      slug: 'demo',
       title: 'Demo',
       listed: false,
       chapters: [{ slug: 'd', index: 1, title: 'D', free: true, lessons: [lesson('d1', true)] }],
@@ -155,7 +155,7 @@ describe('llmsDoc', () => {
     const text = JSON.stringify(doc);
     expect(text).not.toContain('/courses/essays/');
     expect(text).not.toContain('/c2/');
-    expect(text).not.toContain('learn-demo');
+    expect(text).not.toContain('demo');
   });
 
   it('closes with pricing, the legal pages and help', () => {

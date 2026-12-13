@@ -16,7 +16,7 @@ export function PlanButton(props: {
   const form = useRef<HTMLFormElement>(null);
   const style = props.featured
     ? 'bg-ink text-bg hover:opacity-90'
-    : 'border border-line text-ink hover:border-bridge';
+    : 'border border-line text-ink hover:border-accent-3';
   const className = `mt-6 inline-flex w-full justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition ${style}`;
 
   useEffect(() => {

@@ -23,7 +23,7 @@ const PART: { key: keyof CourseGradeView['parts']; label: string; weight: number
 ];
 
 const card = 'rounded-3xl border border-line bg-surface p-8';
-const primary = 'rounded-full bg-bridge px-5 py-2.5 font-medium text-on-accent';
+const primary = 'rounded-full bg-accent-3 px-5 py-2.5 font-medium text-on-accent';
 
 async function download(c: PublicCertificate) {
   const { drawCertificate } = await import('./certificate-canvas');
@@ -44,7 +44,7 @@ function CertificateLinks({ certificate }: { certificate: PublicCertificate }) {
       <button
         type="button"
         onClick={() => void download(certificate)}
-        className="rounded-full border border-line px-5 py-2.5 hover:border-bridge"
+        className="rounded-full border border-line px-5 py-2.5 hover:border-accent-3"
       >
         Download certificate
       </button>
