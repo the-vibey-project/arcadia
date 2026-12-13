@@ -19,7 +19,7 @@ export interface QuickCheckPrompt {
 export interface Practice {
   readonly summary: string;
   readonly checks: readonly QuickCheckPrompt[];
-  /** Unreviewed practice, present only in local previews (LEARN_SHOW_DRAFTS=1). */
+  /** Unreviewed practice, present only in local previews (ARCADIA_SHOW_DRAFTS=1). */
   readonly draft: boolean;
 }
 

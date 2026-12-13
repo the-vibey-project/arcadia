@@ -58,7 +58,6 @@
     "db:migrate:preview": "wrangler d1 migrations apply arcadia-preview --remote --env preview",
     "premium:publish": "node --import tsx scripts/publish-premium.ts",
     "r2:budget": "node --import tsx scripts/r2-budget.ts",
-    "exit-test:seed": "node --import tsx scripts/exit-test-seed.ts",
     "email:samples": "node --import tsx scripts/email-samples.ts",
     "stripe:setup": "node --import tsx scripts/stripe-setup.ts",
     "e2e": "playwright test",

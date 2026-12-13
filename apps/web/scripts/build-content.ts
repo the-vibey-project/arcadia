@@ -158,7 +158,7 @@ function cardsOf(lessonId: string, practice: LessonPractice): Card[] {
   return [...byId.values()];
 }
 // Unreviewed practice never ships; set this only to preview drafts on your own machine.
-const showDrafts = process.env.LEARN_SHOW_DRAFTS === '1';
+const showDrafts = process.env.ARCADIA_SHOW_DRAFTS === '1';
 
 interface ManifestLesson {
   id: string;

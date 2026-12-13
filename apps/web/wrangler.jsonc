@@ -58,7 +58,7 @@
     "COMP_PRO_ACCOUNTS": "",
     // Stripe Tax on Checkout (lib/stripe.ts): `on` once live mode has the head office address and
     // a tax registration that shows as Collecting. Off, Checkout charges no tax.
-    "STRIPE_TAX": "on",
+    "STRIPE_TAX": "",
     // Where the usage alarms go (lib/usage-alarms.ts): counts only, never a learner.
     "ADMIN_NOTIFY_EMAIL": "owner@example.com",
   },
@@ -101,7 +101,7 @@
         // google:<email>, email:<email> (sign-in link), github:<numeric account id>.
         "PAID_ACCESS_ALLOWLIST": "",
         // Stripe Tax in the sandbox: `on` once its own Tax settings have a head office address.
-        "STRIPE_TAX": "on",
+        "STRIPE_TAX": "",
       },
       "workers_dev": false,
       "preview_urls": false,
