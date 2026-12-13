@@ -1,0 +1,81 @@
+name: Deploy preview
+
+# develop, live at https://preview.arcadia.example.com.
+#
+# Runs only after CI has passed on develop (all seven gates), on the commit CI tested, so a
+# red build never ships. workflow_dispatch redeploys the branch it is run on.
+#
+# Secrets of the `preview` environment (Settings → Environments → preview), not repository
+# secrets: an environment secret wins over a repository secret of the same name.
+#   CLOUDFLARE_API_TOKEN   an API token with: Account · Workers Scripts: Edit,
+#                          Account · D1: Edit, Account · Workers R2 Storage: Edit,
+#                          Account · Account Settings: Read,
+#                          Account · Account Analytics: Read (the R2 budget reads sizes),
+#                          Zone (example.com) · Workers Routes: Edit
+#                          (Account Resources must include the account below)
+#   CLOUDFLARE_ACCOUNT_ID  the account that owns the Worker, D1 and R2
+# The Worker's own secrets (R2 signing keys, auth, Stripe) are set once with
+# `wrangler secret put --env preview` and survive deploys.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-preview
+  # Never stop a deploy half way: the next one queues behind it.
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Only a green CI run for a push to this repository's own develop. CI also runs on pull
+    # requests, and the branches filter above matches a head branch by name, so without
+    # these checks a pull request from a branch or fork named develop could reach the
+    # deploy steps, and the secrets, with its own code.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.head_branch == 'develop')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: preview
+      url: https://preview.arcadia.example.com
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: 'false'
+      # Feature flags (apps/web/lib/flags.ts): a GitHub variable set to "on" turns one on.
+      FOUNDING_MEMBER: ${{ vars.FOUNDING_MEMBER }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Before the deploy, so new code never meets an old schema. Migrations only add.
+      - name: Apply D1 migrations (learn-preview)
+        run: npm run db:migrate:preview -w @learn/web
+      # Every bucket on the account together under 8 GB, inside R2's 10 GB free plan
+      # (scripts/r2-budget.ts). Fails only when over; a size it cannot read is a warning.
+      - name: Check the R2 storage budget
+        run: npm run r2:budget -w @learn/web
+      # Premium lesson bodies go to the private bucket before the pages that ask for them.
+      # Needs R2 edit permission on CLOUDFLARE_API_TOKEN; uploads only what changed.
+      - name: Publish premium lessons (learn-premium-preview)
+        run: npm run content -w @learn/web && npm run premium:publish -w @learn/web -- --preview
+      - name: Build and deploy (env preview)
+        run: npm run deploy:preview -w @learn/web
+      - name: Smoke test
+        run: scripts/smoke-test.sh https://preview.arcadia.example.com

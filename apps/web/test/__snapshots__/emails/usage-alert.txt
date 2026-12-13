@@ -1,0 +1,7 @@
+Subject: [Sample] Workers AI neurons at 82% of the free limit
+
+Workers AI neurons today: 8,200 of 10,000 (82%).
+
+The daily allowance resets at 00:00 UTC, in 11 hours. Past the limit, requests fail rather than bill.
+
+Preview and production share this allowance. This note comes at most once a day per meter and names no learner.

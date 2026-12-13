@@ -1,0 +1,15 @@
+Subject: [Sample] Free-plan usage, week to 2026-12-13: still $0
+
+Worker requests: busiest day 22,027 of 100,000 (22%).
+
+D1 rows read: busiest day 64,674 of 5,000,000 (1%).
+
+D1 rows written: busiest day 373 of 100,000 (0%).
+
+Workers AI neurons: busiest day 8,200 of 10,000 (82%).
+
+R2 storage: 1.29 GB of 10.00 GB (12%).
+
+Still on the free plan: $0.
+
+Preview and production share these allowances. This report comes every Monday.

@@ -1,0 +1,39 @@
+# Copy to .dev.vars for local dev (gitignored). Production values: `npx wrangler secret put NAME`.
+BETTER_AUTH_SECRET=generate-with-openssl-rand-base64-32
+# Payments: a restricted key from a Stripe sandbox (rk_test_...). Permissions: Customers,
+# Checkout Sessions, Customer portal and Subscriptions write; Prices, Products and Charges read
+# (plus Products and Prices write to run `npm run stripe:setup`). Leave it empty to keep
+# payments closed. The webhook secret is the endpoint's signing secret (whsec_...).
+STRIPE_RESTRICTED_KEY=
+STRIPE_WEBHOOK_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+MICROSOFT_CLIENT_ID=
+MICROSOFT_CLIENT_SECRET=
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+BREVO_API_KEY=
+# Local sign-in: "development" prints magic links in the terminal (never set it in production),
+# and AUTH_URL must be the address you open locally (npm start serves on 8787).
+SITE_ENV=development
+AUTH_URL=http://localhost:8787
+# Optional: Sign in with Apple needs the Apple Developer Program ($99/yr). Off until set.
+# APPLE_CLIENT_ID=
+# APPLE_CLIENT_SECRET=
+# APPLE_APP_BUNDLE_ID=
+# Contact form: Cloudflare's published Turnstile test keys always pass, and with BREVO_API_KEY
+# empty the message prints in the `npm start` terminal. CONTACT_TO is where messages go.
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+CONTACT_TO=inbox@example.com
+ACTION_TOKEN_SECRET=generate-with-openssl-rand-base64-32
+# Optional, production and preview only: an R2 API token that can read the media bucket.
+# With these set, /api/media redirects the player to a link valid for ten minutes, so audio
+# never streams through the Worker. Leave them out locally: the route streams from the binding.
+# R2_ACCOUNT_ID=
+# R2_ACCESS_KEY_ID=
+# R2_SECRET_ACCESS_KEY=
+# Optional, production only (SITE_ENV=production): the usage alarms read the account's free-plan
+# meters with an API token that has only Account Analytics: Read. Without both they stay off.
+# ANALYTICS_API_TOKEN=
+# CF_ACCOUNT_ID=

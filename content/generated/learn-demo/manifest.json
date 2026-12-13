@@ -1,0 +1,52 @@
+{
+  "contract": "learn.content-manifest/v1",
+  "bookSlug": "learn-demo",
+  "title": "Learning to Learn (demo)",
+  "generatedOn": "2026-12-12",
+  "rights": {
+    "text": "full",
+    "audio": "none"
+  },
+  "access": {
+    "free": "all"
+  },
+  "stats": {
+    "totalWords": 606,
+    "publishedWords": 606
+  },
+  "chapters": [
+    {
+      "id": "learn-demo/retrieval-practice",
+      "index": 0,
+      "title": "Retrieval practice",
+      "lessons": [
+        {
+          "id": "learn-demo/retrieval-practice/why-rereading-feels-better-than-it-works",
+          "index": 0,
+          "title": "Why rereading feels better than it works",
+          "words": 316,
+          "minutes": 2,
+          "file": "lessons/01-retrieval-practice/01-why-rereading-feels-better-than-it-works.md"
+        }
+      ],
+      "sourceKey": "01"
+    },
+    {
+      "id": "learn-demo/spacing",
+      "index": 1,
+      "title": "Spacing",
+      "lessons": [
+        {
+          "id": "learn-demo/spacing/massed-and-spaced-practice",
+          "index": 0,
+          "title": "Massed and spaced practice",
+          "words": 290,
+          "minutes": 2,
+          "file": "lessons/02-spacing/01-massed-and-spaced-practice.md"
+        }
+      ],
+      "sourceKey": "02"
+    }
+  ],
+  "audio": []
+}

@@ -1,0 +1,27 @@
+node_modules/
+coverage/
+dist/
+.wrangler/
+.vinext/
+.dev.vars
+.env*
+!.dev.vars.example
+!.env.example
+*.log
+.DS_Store
+# Staged sources are copied in by `learn stage` from an allow-list; originals never live here.
+content/sources/**/*.m4b
+content/sources/**/*.mp3
+*.tsbuildinfo
+# Where this machine keeps each catalog root (absolute paths stay out of git).
+content/sources/roots.local.yaml
+
+# Plan-execution scratch (superpowers): ledgers and briefs, never committed
+.superpowers/
+
+# The Kokoro narration environment (uv creates it on the first learn audio run).
+tools/kokoro/.venv/
+
+# Playwright
+apps/web/test-results/
+apps/web/playwright-report/

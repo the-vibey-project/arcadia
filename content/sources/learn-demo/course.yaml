@@ -1,0 +1,159 @@
+# The demo course's coursework (learn.course/v2): two quizzes, hand-written and reviewed.
+# Each question rests on a sentence its unit's lesson really contains (QuizPolicy).
+
+contract: learn.course/v2
+units:
+  - week: 1
+    title: Retrieval practice
+    lessons:
+      - learn-demo/retrieval-practice/why-rereading-feels-better-than-it-works
+    assignments:
+      - learn-demo/explain-retrieval-practice
+  - week: 2
+    title: Spacing
+    lessons:
+      - learn-demo/spacing/massed-and-spaced-practice
+    assignments:
+      - learn-demo/schedule-the-next-review
+assignments:
+  learn-demo/explain-retrieval-practice:
+    kind: quiz
+    reviewed: true
+    title: 'Retrieval practice: why it beats rereading'
+    hours: 0.25
+    scenario: A friend is studying for an exam by rereading their notes three times. Answer each
+      question as you would to help them understand why that is not working as well as they think.
+    questions:
+      - prompt: According to the lesson, why does rereading a chapter feel like it is working?
+        choices:
+          - Each pass makes you pull the whole argument back out of memory unaided
+          - The text becomes familiar, and that fluency is a poor judge of memory
+          - Rereading strengthens the path back to each memory a little every time
+          - Research shows that rereading beats testing yourself on the same material
+        answer: 1
+        quote: That feeling is fluency, and fluency is a poor judge of memory.
+      - prompt: Which statement correctly separates recognising from recalling?
+        choices:
+          - Recognising is easy with familiar text; recalling brings the idea back with the book closed
+          - They are one and the same ability, just measured at two different points in your study
+          - Recalling is easier than recognising, because the familiar text on the page prompts the idea
+          - Recognising an idea on the page proves that you could explain it to someone without help
+        answer: 0
+        quote: Familiar text is easy to recognise; recognising is not the same as recalling.
+      - prompt: What does retrieval practice have you do instead of reading your notes again?
+        choices:
+          - Highlight the key passages in a different colour for each topic
+          - Copy the notes out again, neatly, so they are easier to reread
+          - Close them, then try to bring the idea back from memory alone
+          - Read them aloud, slowly, so each sentence has time to sink in
+        answer: 2
+        quote: Instead of reading the notes again, you close them and try to bring the idea back
+      - prompt: What did the Rowland (2014) meta-analysis find?
+        choices:
+          - Restudying beat retrieval practice, as long as the material was read at least twice
+          - There was no reliable difference between retrieval practice and restudying the material
+          - Retrieval practice helped in laboratory studies but made no difference in real classrooms
+          - Retrieval practice beat restudying the same material by about half a standard deviation
+        answer: 3
+        quote:
+          A meta-analysis by Rowland (2014) found that practising retrieval beats restudying the same
+          material by a moderate margin, about half a standard deviation.
+      - prompt: When a retrieval attempt fails, what does the lesson say still makes it worthwhile?
+        choices:
+          - 'Nothing: only correct answers teach anything'
+          - Seeing the right answer after the attempt
+          - Trying the same question again straight away
+          - Waiting a week before checking the answer
+        answer: 1
+        quote: the benefit holds even when the attempt fails, provided you then see the right answer
+      - prompt: Which kind of retrieval does the lesson say helps more?
+        choices:
+          - A question you can answer by glancing at the page
+          - A question repeated five times in a row
+          - A question that makes you reconstruct the idea
+          - A question whose answer is shown before you try
+        answer: 2
+        quote: effortful retrieval helps more than easy retrieval
+      - prompt: Which way of quizzing yourself follows the lesson’s advice?
+        choices:
+          - Space the quizzes out, and always look at the answer afterwards
+          - Repeat the same question five times in a row until it feels easy
+          - Ask only quick what-questions, so that every answer comes easily
+          - Skip checking the answers, so that your mistakes are not reinforced
+        answer: 0
+        quote:
+          Space your quizzes out rather than repeating the same question five times in a row, and
+          always look at the answer afterwards.
+  learn-demo/schedule-the-next-review:
+    kind: quiz
+    reviewed: true
+    title: 'Spacing: when to come back to an idea'
+    hours: 0.25
+    scenario:
+      You are setting up a review schedule for a new deck of flashcards. Answer each question
+      the way the lesson would advise.
+    questions:
+      - prompt: What does the lesson mean by spacing?
+        choices:
+          - Studying in a quiet room, away from phones and other distractions
+          - Going over material again straight away while it is still fresh
+          - Returning to material after a gap, once it has begun to fade
+          - Shortening each session so that it fits between your other tasks
+        answer: 2
+        quote:
+          'The difference is spacing: returning to material after a gap, when it has begun to fade,
+          rather than going over it again while it is still fresh.'
+      - prompt: What happens to material crammed the night before a test?
+        choices:
+          - You may pass the test, but a week later most of it is gone
+          - You keep most of it for at least a month, as long as you passed
+          - You fail the test, but you remember the material better a week later
+          - You remember it better than material spread over a week
+        answer: 0
+        quote:
+          Study a topic for three hours the night before a test and you may well pass it. A week later
+          most of it is gone.
+      - prompt: Why does the gap between reviews do the work?
+        choices:
+          - Time passing makes a memory stronger on its own, even if you never review it
+          - A rest lets you forget the wrong answers, so that only the right ones are left
+          - A gap gives you time to find better notes and rewrite the ones you have
+          - Retrieving a half-forgotten memory takes effort, and the effort makes it last
+        answer: 3
+        quote:
+          Retrieving something you have half forgotten takes effort, and that effort is what makes the
+          memory last.
+      - prompt: What rule does the lesson give for how long to wait between reviews?
+        choices:
+          - Always review at one fixed interval
+          - The gap should grow as the memory grows
+          - The gap should shrink as the memory grows
+          - One best gap suits every learner
+        answer: 1
+        quote: There is no single best gap. A useful rule is that the gap should grow as the memory grows
+      - prompt: What should happen to a card after a failed review?
+        choices:
+          - Its wait doubles
+          - It is retired from the deck
+          - It comes back soon
+          - It waits a month
+        answer: 2
+        quote: Each successful review earns a longer wait; a failed one brings the card back soon.
+      - prompt: What does FSRS do in this course’s daily review?
+        choices:
+          - It predicts when you would forget each card and shows it just before then
+          - It shows the cards you find hardest first, every day, until you get them right
+          - It shows every card in the deck once a day, at the same fixed time
+          - It removes a card from the deck once you have answered it correctly twice
+        answer: 0
+        quote:
+          estimates how likely you are to remember each card and brings it back just before you would
+          forget it
+      - prompt: How do spacing and retrieval work together?
+        choices:
+          - Spacing replaces retrieval once the gaps between reviews grow long
+          - Spacing decides when you come back to an idea; retrieval decides how
+          - Retrieval matters only at the first review; spacing takes over after
+          - They compete, so each study session should use only one of them
+        answer: 1
+        quote: Spacing decides when you come back to an idea; retrieval decides how.

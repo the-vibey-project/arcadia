@@ -1,0 +1,27 @@
+// When each kind of notice to the site owner last went out (migrations/0011, `notice_log`).
+import type { NoticeLogInterface } from '@learn/application';
+import { instant, type Instant } from '@learn/domain';
+import type { D1Like } from '../account/d1-progress-store';
+
+export class D1NoticeLog implements NoticeLogInterface {
+  constructor(private readonly db: D1Like) {}
+
+  async lastSent(kind: string): Promise<Instant | null> {
+    const { results } = await this.db
+      .prepare('SELECT sentAt FROM notice_log WHERE kind = ?')
+      .bind(kind)
+      .all();
+    const row = results[0] as { sentAt: string } | undefined;
+    return row ? instant(row.sentAt) : null;
+  }
+
+  async recordSent(kind: string, at: Instant): Promise<void> {
+    await this.db
+      .prepare(
+        `INSERT INTO notice_log (kind, sentAt) VALUES (?, ?)
+         ON CONFLICT (kind) DO UPDATE SET sentAt = excluded.sentAt`,
+      )
+      .bind(kind, at)
+      .all();
+  }
+}

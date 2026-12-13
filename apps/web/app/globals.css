@@ -1,0 +1,280 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+/*
+ * Design tokens. Components use only these (bg-surface, text-muted, text-faith…), never raw
+ * hex, so the light theme and any future rebrand change here and nowhere else.
+ * Dark "lab at night" is the default; light follows the reader's system setting.
+ * Every text/background pair below meets WCAG AA (4.5:1) at body size.
+ */
+:root {
+  color-scheme: dark;
+  --bg: #0a0b14;
+  --surface: #12142a;
+  --surface-2: #1a1d3a;
+  --line: #2a2e57;
+  --ink: #eef0ff;
+  --muted: #a9aed3;
+  --faint: #7e84ad;
+  --faith: #f5b552;
+  --code: #46d9c8;
+  --bridge: #b3a1ff;
+  --on-accent: #12101c;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #fbf8f2;
+    --surface: #ffffff;
+    --surface-2: #f3eee4;
+    --line: #e2dbcc;
+    --ink: #1b1a24;
+    --muted: #55525f;
+    --faint: #6f6c7c;
+    --faith: #8a5206;
+    --code: #0b6e64;
+    --bridge: #5b3fd0;
+    --on-accent: #ffffff;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-faith: var(--faith);
+  --color-code: var(--code);
+  --color-bridge: var(--bridge);
+  --color-on-accent: var(--on-accent);
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(
+      60rem 40rem at 85% -10%,
+      color-mix(in oklab, var(--bridge) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      50rem 30rem at -10% 10%,
+      color-mix(in oklab, var(--faith) 10%, transparent),
+      transparent 70%
+    ),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bridge);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.glow-text {
+  background: linear-gradient(110deg, var(--faith), #ff7a9c 45%, var(--bridge));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Lesson prose: compiled Markdown, so styled by element rather than by class. */
+.lesson-prose {
+  font-size: 1.125rem;
+  line-height: 1.85;
+  max-width: 68ch;
+}
+.lesson-prose > * + * {
+  margin-top: 1.25em;
+}
+.lesson-prose h2,
+.lesson-prose h3 {
+  font-family: var(--font-display);
+  line-height: 1.25;
+  margin-top: 2em;
+}
+.lesson-prose h2 {
+  font-size: 1.6rem;
+}
+.lesson-prose h3 {
+  font-size: 1.3rem;
+}
+.lesson-prose a {
+  color: var(--bridge);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lesson-prose blockquote {
+  border-left: 3px solid var(--faith);
+  padding-left: 1rem;
+  color: var(--muted);
+  font-style: italic;
+}
+.lesson-prose ul,
+.lesson-prose ol {
+  padding-left: 1.4rem;
+}
+.lesson-prose ul {
+  list-style: disc;
+}
+.lesson-prose ol {
+  list-style: decimal;
+}
+.lesson-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface-2);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+}
+.lesson-prose pre {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+}
+.lesson-prose pre code {
+  background: none;
+  padding: 0;
+}
+/* Tables (the Code & AI docs): a wide one scrolls inside the column, never the page. */
+.lesson-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.lesson-prose th,
+.lesson-prose td {
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.lesson-prose th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+/* MathML compiled at build time (books with math: true). The essentials of temml's own
+   stylesheet: the system's math fonts (nothing to download), block display, and the cell
+   alignment and row spacing its arrays and cases rely on. A wide formula scrolls. */
+.lesson-prose math {
+  font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', math;
+  font-style: normal;
+  font-weight: normal;
+  letter-spacing: normal;
+}
+.lesson-prose math.tml-display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.25rem 0;
+}
+.lesson-prose .tml-left {
+  text-align: left;
+}
+.lesson-prose .tml-right {
+  text-align: right;
+}
+.lesson-prose mtd {
+  padding-top: 0.5ex;
+  padding-bottom: 0.5ex;
+}
+
+/* A paper's figure, drawn at import from its TeX. The drawings have white fills, so they sit
+   on a light card in either theme; the image links to the full-size SVG. */
+.lesson-prose .lesson-figure {
+  margin: 1.75rem 0;
+}
+.lesson-prose .lesson-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0.75rem;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 0.75rem;
+}
+.lesson-prose .lesson-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9em;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Locked map nodes shimmer: a hint of what Pro opens, never motion for those who opt out. */
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+.node-locked {
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+/* Motion only, never opacity: the main text is visible from the first frame, so it counts
+   for Largest Contentful Paint and never stays hidden in a throttled background tab. */
+@keyframes rise {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}
+/* A manuscript callout: the sentence a lesson builds toward, set apart from the prose. */
+.lesson-prose .callout {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--faith);
+  border-radius: 1rem;
+  background: var(--surface-2);
+  padding: 1.25rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+.lesson-prose .callout > * + * {
+  margin-top: 0.75em;
+}

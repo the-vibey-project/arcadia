@@ -1,0 +1,40 @@
+{
+  "name": "arcadia",
+  "private": true,
+  "type": "module",
+  "description": "arcadia.example.com \u2014 courses built from an author's books and code, on Cloudflare's free tier.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run content -w @learn/web && tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/web/tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "arch": "depcruise packages apps --config .dependency-cruiser.cjs",
+    "audit": "npm audit --audit-level=high",
+    "gates": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run arch && npm run audit && npm run build:web && npm run size",
+    "build:web": "npm run build -w @learn/web",
+    "size": "node scripts/check-worker-size.mjs",
+    "learn": "node --import tsx apps/importer/src/main.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^5.1.2",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-security": "^4.2.1",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,32 @@
+// The Stripe client, gateway and webhook reader, built once per isolate from the Worker's
+// secrets. Only the billing routes import this file, so only they bundle the Stripe SDK.
+import { env } from 'cloudflare:workers';
+import {
+  createStripeClient,
+  createWebhookCrypto,
+  StripeEventReader,
+  StripeGateway,
+} from '@learn/infrastructure/stripe';
+
+/** Payments stay off until the restricted key is a secret; the routes then say so. */
+export const paymentsReady = () => Boolean(env.STRIPE_RESTRICTED_KEY);
+
+let client: ReturnType<typeof createStripeClient> | undefined;
+let gateway: StripeGateway | undefined;
+
+function stripe() {
+  client ??= createStripeClient(env.STRIPE_RESTRICTED_KEY);
+  return client;
+}
+
+/** One per isolate: it caches each price's ID after the first lookup. */
+export function stripeGateway(): StripeGateway {
+  // Stripe Tax stays off until STRIPE_TAX is `on` (wrangler.jsonc): it needs the account's head
+  // office and a registration first, or Checkout would fail or collect nothing.
+  const tax: string = env.STRIPE_TAX;
+  gateway ??= new StripeGateway(stripe(), { automaticTax: tax === 'on' });
+  return gateway;
+}
+
+export const webhookReader = () =>
+  new StripeEventReader(stripe(), env.STRIPE_WEBHOOK_SECRET, createWebhookCrypto());

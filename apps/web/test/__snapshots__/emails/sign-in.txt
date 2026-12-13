@@ -1,0 +1,12 @@
+Subject: [Sample] Your sign-in link for Arcadia
+
+Sign in to Arcadia:
+
+https://learn.example/api/auth/magic-link/verify?token=sample&callbackURL=%2F
+
+It works once and expires in 10 minutes.
+If you did not ask to sign in, ignore this email: nothing happens without the link.
+
+--
+Arcadia · https://learn.example
+You are getting this because this address was entered to sign in at learn.example.

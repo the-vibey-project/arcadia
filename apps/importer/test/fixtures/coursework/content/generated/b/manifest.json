@@ -1,0 +1,70 @@
+{
+  "contract": "learn.content-manifest/v1",
+  "bookSlug": "b",
+  "chapters": [
+    {
+      "id": "b/end",
+      "index": 2,
+      "title": "End",
+      "lessons": [
+        {
+          "id": "b/end/done",
+          "index": 1,
+          "title": "Done",
+          "minutes": 2,
+          "file": "lessons/03-end/02-done.md"
+        },
+        {
+          "id": "b/end/tests",
+          "index": 0,
+          "title": "Tests",
+          "minutes": 2,
+          "file": "lessons/03-end/01-tests.md"
+        }
+      ]
+    },
+    {
+      "id": "b/middle",
+      "index": 1,
+      "title": "Middle",
+      "lessons": [
+        {
+          "id": "b/middle/lists",
+          "index": 1,
+          "title": "Lists",
+          "minutes": 2,
+          "file": "lessons/02-middle/02-lists.md"
+        },
+        {
+          "id": "b/middle/loops",
+          "index": 0,
+          "title": "Loops",
+          "minutes": 2,
+          "file": "lessons/02-middle/01-loops.md"
+        }
+      ]
+    },
+    {
+      "id": "b/basics",
+      "index": 0,
+      "title": "Basics",
+      "lessons": [
+        {
+          "id": "b/basics/terms",
+          "index": 1,
+          "title": "Terms",
+          "minutes": 2,
+          "file": "lessons/01-basics/02-terms.md"
+        },
+        {
+          "id": "b/basics/start",
+          "index": 0,
+          "title": "Start",
+          "minutes": 2,
+          "file": "lessons/01-basics/01-start.md"
+        }
+      ]
+    }
+  ],
+  "audio": []
+}

@@ -1,0 +1,73 @@
+contract: learn.course/v2
+credits: 3
+units:
+  - week: 1
+    title: Remembering
+    lessons: [demo/c/a]
+    assignments: [demo/recall-quiz]
+  - week: 2
+    title: Spacing
+    lessons: []
+    assignments: [demo/spacing-quiz]
+assignments:
+  demo/recall-quiz:
+    kind: quiz
+    reviewed: true
+    title: Retrieval quiz
+    hours: 0.5
+    scenario: A study group tests itself.
+    questions:
+      - prompt: Question 1?
+        choices: [First, Second, Third]
+        answer: 1
+        quote: Quote 1.
+      - prompt: Question 2?
+        choices: [First, Second, Third]
+        answer: 2
+        quote: Quote 2.
+      - prompt: Question 3?
+        choices: [First, Second, Third]
+        answer: 0
+        quote: Quote 3.
+      - prompt: Question 4?
+        choices: [First, Second, Third]
+        answer: 1
+        quote: Quote 4.
+      - prompt: Question 5?
+        choices: [First, Second, Third]
+        answer: 2
+        quote: Quote 5.
+      - prompt: Question 6?
+        choices: [First, Second, Third]
+        answer: 0
+        quote: Quote 6.
+  demo/spacing-quiz:
+    kind: quiz
+    reviewed: false
+    title: Spacing quiz
+    hours: 0.5
+    questions:
+      - prompt: Question 1?
+        choices: [First, Second, Third]
+        answer: 1
+        quote: Quote 1.
+      - prompt: Question 2?
+        choices: [First, Second, Third]
+        answer: 2
+        quote: Quote 2.
+      - prompt: Question 3?
+        choices: [First, Second, Third]
+        answer: 0
+        quote: Quote 3.
+      - prompt: Question 4?
+        choices: [First, Second, Third]
+        answer: 1
+        quote: Quote 4.
+      - prompt: Question 5?
+        choices: [First, Second, Third]
+        answer: 2
+        quote: Quote 5.
+      - prompt: Question 6?
+        choices: [First, Second, Third]
+        answer: 0
+        quote: Quote 6.

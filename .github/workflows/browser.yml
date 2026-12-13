@@ -1,0 +1,45 @@
+# Browser tests: Playwright + axe on every page in the sitemap (desktop and mobile), then
+# Lighthouse against the floors in apps/web/lib/lighthouse-floors.ts. They serve the built Worker
+# with `wrangler dev` (local D1 and R2, no Cloudflare login).
+#
+# This repository is private, so Actions minutes are rationed: these run on release pull requests
+# into main and on demand (Actions → Browser tests → Run workflow), not on every push.
+name: Browser tests
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:web
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - run: npm run e2e -w @learn/web
+      - name: Lighthouse
+        run: |
+          npm start -w @learn/web > "$RUNNER_TEMP/wrangler.log" 2>&1 &
+          for _ in $(seq 1 60); do
+            curl -fsS -o /dev/null http://localhost:8787/api/health && break
+            sleep 1
+          done
+          CHROME_PATH="$(node -e "console.log(require('playwright-core').chromium.executablePath())")" \
+            npm run lighthouse -w @learn/web
+      - name: Keep the failure traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: apps/web/test-results
+          retention-days: 7

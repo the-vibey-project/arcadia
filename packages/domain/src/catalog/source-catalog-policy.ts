@@ -1,0 +1,62 @@
+// An author's drives often hold teaching material next to personal, legal, medical and
+// financial folders. The importer only reads the paths in content/sources/catalog.yaml, and
+// this policy refuses any of those that sit in (or are named like) a private folder, so a
+// careless catalog edit fails loudly instead of staging something that must never ship.
+import type {
+  CatalogViolation,
+  SourceCatalogPolicyInterface,
+} from './interfaces/source-catalog-policy.interface';
+
+/** Folder names that hold private material. Matched per path segment, as a whole word. */
+export const DENIED_FOLDERS: readonly string[] = [
+  'Clients',
+  'Court',
+  'Finance',
+  'Financial',
+  'Health',
+  'Legal',
+  'Medical',
+  'Personal',
+  'Photos',
+  'Private',
+  'Taxes',
+  'Work',
+];
+
+const escape = (word: string) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// "Work" or "Work Files" is denied; "workbook" and "a-return-to-what-worked" are not.
+// eslint-disable-next-line security/detect-non-literal-regexp -- built from the escaped constant list above.
+const DENIED_SEGMENT = new RegExp(
+  `^(?:${DENIED_FOLDERS.map(escape).join('|')})(?![\\p{L}\\p{N}])`,
+  'iu',
+);
+// A résumé can sit anywhere, under any folder name ("presumed" is not one).
+const RESUME = /(?:^|[^\p{L}])r[eé]sum[eé](?!\p{L})/iu;
+
+export class SourceCatalogPolicy implements SourceCatalogPolicyInterface {
+  violations(paths: readonly string[]): CatalogViolation[] {
+    const found: CatalogViolation[] = [];
+    for (const path of paths) {
+      const reason = SourceCatalogPolicy.#reason(path);
+      if (reason) found.push({ path, reason });
+    }
+    return found;
+  }
+
+  assertAllowed(paths: readonly string[]): void {
+    const found = this.violations(paths);
+    if (found.length > 0) {
+      const lines = found.map((v) => `  ${v.path}: ${v.reason}`).join('\n');
+      throw new RangeError(`catalog paths refused by the privacy guard:\n${lines}`);
+    }
+  }
+
+  static #reason(path: string): string | undefined {
+    const segments = path.split('/').filter(Boolean);
+    if (segments.includes('..')) return 'climbs out of its folder with ".."';
+    const denied = segments.find((s) => DENIED_SEGMENT.test(s));
+    if (denied) return `"${denied}" is a private folder`;
+    if (segments.some((s) => RESUME.test(s))) return 'looks like a résumé';
+    return undefined;
+  }
+}

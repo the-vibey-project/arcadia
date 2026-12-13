@@ -1,0 +1,5 @@
+contract: learn.source-catalog/v1
+books:
+  b:
+    manuscript: { root: drive, path: book }
+    include: ['*.md']

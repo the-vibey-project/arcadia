@@ -1,0 +1,14 @@
+[project]
+name = "learn-kokoro"
+version = "0.1.0"
+description = "Kokoro narration for lessons no audiobook covers (learn audio)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "mlx-audio",
+  "misaki[en]",
+  "numpy",
+  "soundfile",
+]
+
+[tool.uv]
+package = false

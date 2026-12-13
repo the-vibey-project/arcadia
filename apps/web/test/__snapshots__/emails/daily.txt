@@ -1,0 +1,11 @@
+Subject: [Sample] 12 cards are due for review today
+List-Unsubscribe: <https://learn.example/api/email/unsubscribe?t=sample>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+
+Your streak is 6 days. A lesson or a review today keeps it going.
+
+12 cards are due for review today.
+
+Your daily review: https://learn.example/review
+
+Stop these emails: https://learn.example/api/email/unsubscribe?t=sample

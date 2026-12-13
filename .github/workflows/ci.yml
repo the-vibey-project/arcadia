@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+permissions:
+  contents: read
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The site imports JSON compiled from content/generated (.content, git-ignored), so
+      # lint and the type check need it generated first, as on a laptop after `npm run dev`.
+      - run: npm run content -w @learn/web
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run test:coverage
+      - run: npm run arch
+      - run: npm run audit
+      - run: npm run build:web
+      - run: npm run size

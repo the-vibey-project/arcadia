@@ -1,0 +1,139 @@
+# Practice for the demo course. Claude wrote the demo chapters and this practice together
+# (M5 Plan 5, Task 9; the third checks and the exam items in M5 Plan 6, ruling 10), so it is
+# reviewed with them; it quotes only the demo chapters.
+
+contract: learn.practice/v2
+lessons:
+  learn-demo/retrieval-practice/why-rereading-feels-better-than-it-works:
+    reviewed: true
+    summary:
+      Rereading feels productive because familiar text is easy to recognise, but recognising is
+      not recalling. Retrieval practice closes the notes and brings the idea back from memory,
+      which strengthens the path to it. Research finds it beats restudying by about half a
+      standard deviation, even when the attempt fails, provided you then see the right answer.
+    checks:
+      - prompt: Why does rereading feel more effective than it is?
+        choices:
+          - Familiar text is easy to recognise, and recognising feels like knowing
+          - Rereading uses more of the brain than testing
+          - Notes always contain more than the book
+          - Rereading is slower, so it feels harder
+        answer: 0
+        explain:
+          The lesson calls the feeling fluency. Familiar words are easy to recognise, but in the
+          exam you have to recall them without the page.
+      - prompt: A learner guesses wrong on a practice question. What makes the attempt still useful?
+        choices:
+          - Guessing again until they get it right
+          - Seeing the right answer afterwards
+          - Rereading the chapter three more times first
+          - Nothing; only correct answers help
+        answer: 1
+        explain: The benefit holds even when the attempt fails, provided you then see the right answer.
+      - prompt: Which kind of retrieval helps most?
+        choices:
+          - A question you can answer by glancing at the page
+          - A question that makes you reconstruct the idea
+          - Reading the answer before trying
+          - Repeating the same question five times in a row
+        answer: 1
+        explain: Effortful retrieval helps more than easy retrieval; reconstructing the idea does a lot.
+    cards:
+      - front: What is the difference between rereading and retrieval practice?
+        back: Rereading recognises the page; retrieval brings the idea back without it.
+        quote: recognising is not the same as recalling
+      - front: What does each attempt to recall something do?
+        back: It strengthens the path back to that memory.
+        quote: Each attempt to pull a memory out strengthens the path back to it.
+      - front: Does a wrong answer in a practice test still help?
+        back: Yes, if you see the right answer afterwards.
+        quote: a wrong guess followed by feedback still teaches
+    exam:
+      - prompt: What did Rowland's 2014 meta-analysis find about practising retrieval?
+        choices:
+          - It beats restudying by about half a standard deviation
+          - It helps only in laboratories
+          - It is no better than rereading
+          - It works only when every answer is right
+        answer: 0
+        explain: Rowland found that practising retrieval beats restudying the same material by a
+          moderate margin, about half a standard deviation.
+        quote: about half a standard deviation
+      - prompt: What should you do before checking yourself on a chapter?
+        choices:
+          - Reread it once more
+          - Highlight the key sentences
+          - Close the book
+          - Copy out the summary
+        answer: 2
+        explain: Close the book before you check yourself, so the answer has to come from memory.
+        quote: Close the book before you check yourself.
+  learn-demo/spacing/massed-and-spaced-practice:
+    reviewed: true
+    summary:
+      Cramming works for a day; the same hours spread over a week leave far more behind. Spacing
+      means returning to material after a gap, when it has begun to fade. The gap should grow as
+      the memory grows, and spacing works best with retrieval practice, which decides how you
+      use each return.
+    checks:
+      - prompt: What does the work in spaced practice?
+        choices:
+          - The total number of hours studied
+          - The gap, because recalling something half forgotten takes effort
+          - Studying at the same time each day
+          - Highlighting the important parts
+        answer: 1
+        explain:
+          The gap itself does the work. Retrieving something you have half forgotten takes effort,
+          and that effort makes the memory last.
+      - prompt: A card was remembered after a week. When should it come back?
+        choices:
+          - Tomorrow
+          - In a week again
+          - After a longer gap, such as two weeks or a month
+          - Never
+        answer: 2
+        explain: Each successful review earns a longer wait; a failed one brings the card back soon.
+      - prompt: What does a spaced review that is only rereading do?
+        choices:
+          - It uses all of the gap
+          - It wastes most of the gap
+          - It works better than recalling
+          - It makes the gap shorter
+        answer: 1
+        explain:
+          Spacing decides when you come back and retrieval decides how; rereading wastes most of
+          the gap, while recalling and then checking uses all of it.
+    cards:
+      - front: What makes spaced practice work?
+        back: The gap, because recalling what has begun to fade takes effort.
+        quote: The gap itself does the work.
+      - front: How should review gaps change over time?
+        back: They should grow as the memory grows.
+        quote: the gap should grow as the memory grows
+      - front: How do spacing and retrieval practice divide the work?
+        back: Spacing decides when you return to an idea; retrieval decides how.
+        quote: Spacing decides when you come back to an idea; retrieval decides how.
+    exam:
+      - prompt: What happens a week after cramming for three hours the night before a test?
+        choices:
+          - Most of it is gone
+          - Nearly all of it remains
+          - It has become easier to recall
+          - It has moved into long-term memory
+        answer: 0
+        explain:
+          Cramming works for a day; a week later most of it is gone, while the same hours spread
+          over a week leave far more behind.
+        quote: A week later most of it is gone.
+      - prompt: How does the course's daily review decide when a card comes back?
+        choices:
+          - Every card comes back daily
+          - In a fixed order, one chapter at a time
+          - An algorithm called FSRS brings it back just before you would forget it
+          - At random
+        answer: 2
+        explain:
+          FSRS estimates how likely you are to remember each card and brings it back just before
+          you would forget it.
+        quote: an algorithm called FSRS

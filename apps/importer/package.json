@@ -1,0 +1,19 @@
+{
+  "name": "@learn/importer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The `learn` CLI: stage allow-listed sources and import them into reviewed lessons.",
+  "scripts": {
+    "learn": "node --import tsx src/main.ts"
+  },
+  "dependencies": {
+    "@learn/application": "*",
+    "@learn/domain": "*",
+    "@learn/infrastructure": "*",
+    "@learn/platform": "*"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
+}
