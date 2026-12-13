@@ -41,3 +41,5 @@ export * from './catalog/practice-entry-yaml';
 export * from './catalog/yaml-outline-store';
 export * from './catalog/yaml-course-store';
 export * from './catalog/practice-summaries';
+export * from './config/site-config-loader';
+export type * from './config/interfaces/site-config-loader.interface';

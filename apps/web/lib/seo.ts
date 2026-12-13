@@ -7,10 +7,10 @@ import type { Metadata } from 'next';
 import { PLAN_OFFERS, SearchText } from '@arcadia/domain';
 import type { SiteBook, SiteChapter, SiteLesson, SiteSession } from './catalog-types';
 import { SELLER } from './legal';
-import { PRODUCTION_HOST, SITE_NAME } from './site';
+import { PRODUCTION_HOST, SITE_NAME, SITE_ORIGIN } from './site';
 import { STATIC_PAGES } from './static-pages';
 
-export const SITE_ORIGIN = `https://${PRODUCTION_HOST}`;
+export { SITE_ORIGIN };
 const PORTFOLIO = 'https://blog.example.com';
 
 /** App screens, private pages, locked lessons and the demo: prerendered, never listed. */

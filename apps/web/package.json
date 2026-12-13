@@ -50,6 +50,7 @@
     "db:auth-migration": "node --import tsx scripts/auth-migration.ts",
     "db:migrate:local": "wrangler d1 migrations apply arcadia --local",
     "content": "node --import tsx scripts/build-content.ts",
+    "types": "wrangler types --env-file .dev.vars.example",
     "indexnow": "node --import tsx scripts/indexnow.ts",
     "vendor": "node --import tsx scripts/vendor-pyodide.ts",
     "deploy:preview": "npm run content && npm run vendor && vinext-cloudflare deploy --env preview",

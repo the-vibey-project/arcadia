@@ -19,7 +19,8 @@ import { coverSvg, feedTemplate } from './podcast-feed';
 import { ogCardSvg } from './og-card';
 import { llmsDoc, sitemapEntries } from './search-files';
 import { keyFileToWrite } from './indexnow';
-import { PRODUCTION_HOST } from '../lib/site';
+import { SITE_ORIGIN } from '../lib/site';
+import { SiteConfigLoader } from '@arcadia/infrastructure';
 import sharpModule from 'sharp';
 
 /** The two calls the cover step makes. sharp 0.35's ESM types read as `unknown` here. */
@@ -67,6 +68,8 @@ import {
 } from '@arcadia/application';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+// Fails the build, before anything else, on a misspelt or invalid setting in arcadia.config.ts.
+await new SiteConfigLoader().load(join(repo, 'arcadia.config.ts'));
 const generated = join(repo, 'content/generated');
 const out = join(repo, 'apps/web/.content/catalog.json');
 const mediaOut = join(repo, 'apps/web/.content/media.json');
@@ -81,7 +84,6 @@ const coverTitles = join(repo, 'apps/web/.content/podcast-covers.json');
 const publicOut = join(repo, 'apps/web/public');
 const ogOut = join(repo, 'apps/web/public/og');
 const ogTexts = join(repo, 'apps/web/.content/og-cards.json');
-const SITE_ORIGIN = `https://${PRODUCTION_HOST}`;
 // What the build gate holds the prerendered pages to (lib/seo-check.ts, assertGuarded): private,
 // beside the catalog, never under public/.
 const guardOut = join(repo, 'apps/web/.content/seo-guard.json');

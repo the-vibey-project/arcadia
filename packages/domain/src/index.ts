@@ -59,3 +59,5 @@ export type * from './usage/interfaces/usage.interface';
 export * from './seo/search-text';
 export * from './seo/original-urls';
 export type * from './seo/interfaces/search-text.interface';
+export * from './site/site-config';
+export type * from './site/interfaces/site-config.interface';

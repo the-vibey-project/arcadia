@@ -20,6 +20,7 @@
     "types": ["node"]
   },
   "include": [
+    "arcadia.config.ts",
     "packages/*/src/**/*.ts",
     "packages/*/test/**/*.ts",
     "test/**/*.ts",
