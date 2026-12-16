@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { EpubMarkdownCleaner } from '../src/content/epub-markdown-cleaner';
 import { GlobMatcher } from '../src/content/glob-matcher';
 import { MarkdownReader } from '../src/content/markdown-reader';
 import { MarkdownSectionParser } from '../src/content/markdown-sections';
@@ -98,9 +99,10 @@ describe('MarkdownReader', () => {
 
 class FakeRunner implements CommandRunnerInterface {
   calls: [string, readonly string[]][] = [];
+  output = 'Front matter text\n\n# Chapter\nBody';
   run(command: string, args: readonly string[]): Promise<string> {
     this.calls.push([command, args]);
-    return Promise.resolve('Front matter text\n\n# Chapter\nBody');
+    return Promise.resolve(this.output);
   }
 }
 
@@ -112,6 +114,53 @@ describe('PandocReader', () => {
       ['pandoc', ['/s/book.docx', '--to=gfm', '--wrap=none', '--markdown-headings=atx']],
     ]);
     expect(document.sections.map((s) => s.heading)).toEqual(['.docx', 'Chapter']);
+  });
+
+  it('cleans an EPUB before parsing it, in any letter case', async () => {
+    const runner = new FakeRunner();
+    runner.output = TEX4HT;
+    const document = await new PandocReader(runner).read('/s/Book.EPUB', 'b');
+    expect(document.sections.map((s) => s.heading)).toEqual([
+      'The Call',
+      'A Section',
+      'Already Top',
+    ]);
+  });
+});
+
+const LABEL = '<span class="titlemark">Chapter One</span>';
+const TEX4HT = [
+  '![](cover.jpg)',
+  '<div class="titlepage">',
+  '## <span id="x"></span>Contents',
+  `## ${LABEL}<span id="a"></span>The Call  `,
+  '<!-- l. 28 -->',
+  'Opening <span class="rm">words</span>.',
+  '### <span id="b"></span>A Section',
+  '# Already Top',
+  '</div>',
+  '## <span id="c"></span>About the Author',
+  'Bio.',
+].join('\n');
+
+describe('EpubMarkdownCleaner', () => {
+  const cleaner = new EpubMarkdownCleaner();
+
+  it('keeps only the labelled chapters, promotes headings and strips the markup', () => {
+    expect(cleaner.clean(TEX4HT)).toBe(
+      ['# The Call', '', 'Opening words.', '## A Section', '# Already Top', ''].join('\n'),
+    );
+  });
+
+  it('keeps chapters to the end when no closing page follows', () => {
+    const text = cleaner.clean(`## ${LABEL}One\nBody`);
+    expect(text).toBe('# One\nBody');
+  });
+
+  it('only strips markup when the book labels no chapters', () => {
+    expect(cleaner.clean('Front\n\n## <span id="a"></span>Intro\r\n<div>\nText')).toBe(
+      'Front\n\n## Intro\n\nText',
+    );
   });
 });
 

@@ -13,3 +13,8 @@ export interface MarkdownSectionParserInterface {
 export interface GlobMatcherInterface {
   matches(name: string, pattern: string): boolean;
 }
+
+/** Turns pandoc's Markdown of an EPUB into the plain manuscript Markdown the parser expects. */
+export interface EpubMarkdownCleanerInterface {
+  clean(markdown: string): string;
+}
