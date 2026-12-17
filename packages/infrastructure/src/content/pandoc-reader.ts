@@ -4,8 +4,12 @@
 import { extname } from 'node:path';
 import type { SourceDocument } from '@arcadia/domain';
 import type { SourceReaderInterface } from '@arcadia/application';
+import { EpubMarkdownCleaner } from './epub-markdown-cleaner';
 import { MarkdownSectionParser } from './markdown-sections';
-import type { MarkdownSectionParserInterface } from './interfaces/markdown-sections.interface';
+import type {
+  EpubMarkdownCleanerInterface,
+  MarkdownSectionParserInterface,
+} from './interfaces/markdown-sections.interface';
 import type { CommandRunnerInterface } from '../system/interfaces/command-runner.interface';
 
 export const PANDOC_FILE = /\.(docx|epub|tex|latex|odt|html?|rst)$/i;
@@ -15,6 +19,7 @@ export class PandocReader implements SourceReaderInterface {
     private readonly runner: CommandRunnerInterface,
     private readonly parser: MarkdownSectionParserInterface = new MarkdownSectionParser(),
     private readonly binary = 'pandoc',
+    private readonly epub: EpubMarkdownCleanerInterface = new EpubMarkdownCleaner(),
   ) {}
 
   async read(sourcePath: string, bookSlug: string): Promise<SourceDocument> {
@@ -24,6 +29,8 @@ export class PandocReader implements SourceReaderInterface {
       '--wrap=none',
       '--markdown-headings=atx',
     ]);
-    return { bookSlug, sections: this.parser.parse(markdown, undefined, extname(sourcePath)) };
+    const extension = extname(sourcePath);
+    const text = extension.toLowerCase() === '.epub' ? this.epub.clean(markdown) : markdown;
+    return { bookSlug, sections: this.parser.parse(text, undefined, extension) };
   }
 }
