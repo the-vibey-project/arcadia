@@ -17,6 +17,7 @@ npm ci
 npm run setup
 ```
 
+When setup asks to create databases on Cloudflare, say no for a local trial.
 [Quick start](#quick-start) has the next three commands.
 
 ## What you get
@@ -123,16 +124,18 @@ and stops on a typo.
 You need a free Cloudflare account and a domain on it. The Worker, the Cloudflare program that
 runs your site, answers only at your own domain. The $0 does not include the domain.
 
-1. Push your copy to a GitHub repository of your own.
-2. In `apps/web/wrangler.jsonc`, set `AUTH_URL` to your address, for production and for preview.
+1. Create the two databases on Cloudflare. Run `npm run setup` again and say yes this time. Each
+   deploy creates or updates their tables for you.
+2. Push your copy to a GitHub repository of your own.
+3. In `apps/web/wrangler.jsonc`, set `AUTH_URL` to your address, for production and for preview.
    Setup does not change it.
-3. Set the Worker's secrets. The site cannot run without `BETTER_AUTH_SECRET`. Quizzes, weekly
+4. Set the Worker's secrets. The site cannot run without `BETTER_AUTH_SECRET`. Quizzes, weekly
    challenges and final assessments stay closed without `ACTION_TOKEN_SECRET`.
    [Secrets](docs/runbooks/secrets.md) has the commands.
-4. In GitHub, set the repository variables `SITE_URL` and `PREVIEW_URL`.
-5. In GitHub, create two environments named `preview` and `production`. Give each the secrets
+5. In GitHub, set the repository variables `SITE_URL` and `PREVIEW_URL`.
+6. In GitHub, create two environments named `preview` and `production`. Give each the secrets
    `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-6. Push. The `develop` branch deploys your preview site, and `main` deploys production. Each waits
+7. Push. The `develop` branch deploys your preview site, and `main` deploys production. Each waits
    for the checks to pass.
 
 [Releasing](docs/runbooks/releasing.md) covers the full path and what to do when a deploy fails.
