@@ -17,7 +17,7 @@ npm ci
 npm run setup
 ```
 
-[Try it locally](#try-it-locally) has the next three commands.
+[Quick start](#quick-start) has the next three commands.
 
 ## What you get
 
@@ -59,7 +59,7 @@ Each extra stays off until you set its keys. The site works without any of them.
 
 The [environment reference](docs/reference/environment.md) lists every setting.
 
-## Try it locally
+## Quick start
 
 1. Run `npm run setup`, if you have not yet. It asks for your site's name, address and legal
    names. It can also create your two databases on Cloudflare. Say no to that for a local trial.
